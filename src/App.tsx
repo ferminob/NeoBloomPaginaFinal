@@ -1,6 +1,36 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 const A = `${import.meta.env.BASE_URL}assets`;
+const splineSceneUrl = "https://prod.spline.design/P3klksN04WxGM6pD/scene.splinecode";
+const splineRuntimeUrl = "https://cdn.jsdelivr.net/npm/@splinetool/runtime@2.0.57/build/runtime.js";
+
+type SplineTransform = {
+  rotation: { x: number; y: number; z: number };
+  scale: { x: number; y: number; z: number };
+};
+
+type SplineApplication = {
+  load: (url: string) => Promise<void>;
+  findObjectByName: (name: string) => SplineTransform | undefined;
+  play: () => void;
+  dispose: () => void;
+};
+
+type SplineRuntimeModule = {
+  Application: new (
+    canvas: HTMLCanvasElement,
+    options: { renderMode: "auto" },
+  ) => SplineApplication;
+};
+
+const manifestoPhotos = [
+  { image: "manifesto-slide-01.jpg", alt: "Retrato con implante vegetal en un invernadero" },
+  { image: "manifesto-slide-02.jpg", alt: "Invernadero NeoBloom con esferas vegetales" },
+  { image: "manifesto-slide-03.jpg", alt: "Retrato junto a vegetación integrada en la pared" },
+  { image: "manifesto-slide-04.jpg", alt: "Estructura de vidrio orgánico con plantas" },
+  { image: "manifesto-slide-02.jpg", alt: "Invernadero NeoBloom con esferas vegetales" },
+];
 
 type SectionId =
   | "inicio"
@@ -18,42 +48,89 @@ const navItems: { label: string; id: SectionId }[] = [
   { label: "Nosotros", id: "nosotros" },
 ];
 
-const transmedia = [
+const transmedia: {
+  label: string;
+  title: string;
+  image: string;
+  text: string;
+  detail?: string;
+}[] = [
   {
     label: "01 Póster",
     title: "Póster y primer contacto",
-    image: "dd8a4.png",
+    image: "transmedia-poster.png",
     text: "Póster intervenido con forma de zapatilla eléctrica cuyos tomas contienen brotes con el sticker de NeoBloom, dando inicio al recorrido.",
+    detail:
+      "La elección de este objeto responde a su función cotidiana de distribuir y multiplicar energía. Al invitar a retirar los brotes con la mano, anticipa el gesto de cosecha final, que en nuestro universo es justamente el proceso encargado de generar y abastecer de energía al sistema.",
   },
   {
     label: "02 Flyer",
-    title: "La invitación al ecosistema",
-    image: "2a107.png",
-    text: "Una pieza que funciona como umbral: anticipa el lenguaje visual del universo y acerca las primeras coordenadas del encuentro.",
+    title: "Flyer y anticipo",
+    image: "transmedia-flyer.png",
+    text: "Una pieza digital que presenta la identidad visual de NeoBloom y anticipa el encuentro, acercando al público al universo del proyecto.",
   },
   {
     label: "03 Web",
-    title: "Archivo vivo digital",
-    image: "179e4.png",
-    text: "El recorrido continúa en una experiencia digital que reúne señales, historias y fragmentos del sistema NeoBloom.",
+    title: "Web y exploración",
+    image: "transmedia-web.png",
+    text: "La plataforma digital reúne el manifiesto, el concepto y los biomateriales del universo NeoBloom, ofreciendo un espacio para conocer y explorar sus contenidos.",
   },
   {
     label: "04 Simulador",
-    title: "Exploración del cultivo",
-    image: "d01d1.png",
-    text: "Una interfaz para inspeccionar el comportamiento de las unidades y comprender los vínculos que sostienen el ecosistema.",
+    title: "Simulador y síntesis",
+    image: "transmedia-simulator.png",
+    text: "Un minijuego biotecnológico invita a equilibrar distintas especies y descubrir cómo se relacionan los especímenes del sistema.",
   },
   {
     label: "05 Coordenadas",
-    title: "Rastros en la ciudad",
-    image: "ca9ca.png",
-    text: "Las piezas físicas conectan puntos del recorrido y transforman cada hallazgo en una nueva entrada al universo.",
+    title: "Coordenadas y búsqueda",
+    image: "transmedia-coordinates.png",
+    text: "Las coordenadas y la imagen obtenida durante el juego orientan al usuario hacia un punto específico de la ciudad y la instalación.",
   },
   {
     label: "06 Enlace",
-    title: "Un sistema conectado",
-    image: "cb20d.png",
-    text: "Cada soporte conduce al siguiente y construye una narrativa que se despliega entre lo digital y lo material.",
+    title: "Módulo de enlace",
+    image: "transmedia-link.png",
+    text: "Un tubo intervenido funciona como objeto de hallazgo dentro del espacio físico e integra el lenguaje visual de NeoBloom en el recorrido.",
+  },
+  {
+    label: "07 QR",
+    title: "QR y tráiler",
+    image: "transmedia-qr.png",
+    text: "El código QR incorporado al objeto físico permite acceder al tráiler y enlaza el descubrimiento presencial con la experiencia audiovisual.",
+  },
+  {
+    label: "08 Tráiler",
+    title: "Tráiler y Co-Bloom",
+    image: "transmedia-trailer.png",
+    text: "Un avance audiovisual presenta la identidad y las actividades de La noche del Co-Bloom, anticipando la experiencia del encuentro.",
+  },
+  {
+    label: "09 Entrevista",
+    title: "Entrevista",
+    image: "transmedia-interview.png",
+    text: "Un programa especial explora el universo NeoBloom a través de una entrevista, la presentación del equipamiento y distintos segmentos interactivos.",
+  },
+];
+
+const communityReels = [
+  {
+    image: "community-backstage.jpg",
+    video: "community-backstage.mp4",
+    title: "Preparando el equipamiento de recolección",
+    label: "REEL — BACKSTAGE",
+  },
+  {
+    image: "community-kit.jpg",
+    video: "community-kit.mp4",
+    title: "Kit de supervivencia para el evento",
+    label: "REEL — COMUNIDAD",
+  },
+  {
+    image: "community-humor.jpg",
+    video: "community-humor.mp4",
+    title: "Humor en el universo NeoBloom",
+    label: "REEL — HUMOR",
   },
 ];
 
@@ -61,26 +138,83 @@ const materials = [
   {
     code: "NB-01",
     name: "Membrana Bloom",
-    image: "1036e.png",
+    image: "material-02.jpg",
+    accent: "verde",
     text: "Una piel táctil y sonora que cuida la vida sin cambiarle la esencia.",
     cycle: "14 días",
-    origin: "Huerto sur",
+    origin: "Huerto Sur",
   },
   {
     code: "NB-02",
     name: "Panel Bio-Link",
-    image: "5ea63.png",
+    image: "material-03.jpg",
+    accent: "celeste",
     text: "Tocalo y la presión de tu mano se convierte en energía para la ciudad.",
     cycle: "8 meses",
-    origin: "Torre H",
+    origin: "Torre Húmeda",
   },
   {
     code: "NB-03",
-    name: "Emulador de olor",
-    image: "a60c2.png",
+    name: "Emulador de Olor",
+    image: "material-05.jpg",
+    accent: "verde",
     text: "Un purificador de ambientes donde naturaleza y tecnología trabajan codo a codo.",
     cycle: "72 horas",
-    origin: "Estación C",
+    origin: "Estación Central",
+  },
+  {
+    code: "NB-04",
+    name: "Esferas Moleculares",
+    image: "material-04.jpg",
+    accent: "celeste",
+    text: "Pequeñas piezas de diseño molecular para concentrarte y recargar la cabeza.",
+    cycle: "21 días",
+    origin: "Laboratorio Bio",
+  },
+  {
+    code: "NB-05",
+    name: "Lemon Stream",
+    image: "material-06.jpg",
+    accent: "verde",
+    text: "Una bebida fresca y cítrica, con perfiles botánicos para sorprender al paladar.",
+    cycle: "5 días",
+    origin: "Laboratorio Bio",
+  },
+  {
+    code: "NB-06",
+    name: "Esferas Cognitivas",
+    image: "material-09.jpg",
+    accent: "celeste",
+    text: "Sabores que despejan la mente y le dan un respiro a la fatiga.",
+    cycle: "30 días",
+    origin: "Laboratorio Bio",
+  },
+  {
+    code: "NB-07",
+    name: "Neuroflora",
+    image: "material-08.jpg",
+    accent: "verde",
+    text: "Un rincón para mirar de cerca cómo naturaleza y tecnología conviven en equilibrio.",
+    cycle: "10 días",
+    origin: "Invernadero",
+  },
+  {
+    code: "NB-08",
+    name: "Aroma Menta",
+    image: "material-07.jpg",
+    accent: "celeste",
+    text: "Frescura y aire limpio gracias a plantas híbridas que conducen el aroma.",
+    cycle: "12 días",
+    origin: "Olfativo",
+  },
+  {
+    code: "NB-09",
+    name: "Sistema de Audio Orgánico",
+    image: "material-01.jpg",
+    accent: "verde",
+    text: "Hongos bio-modificados que reinterpretan tu música en tiempo real.",
+    cycle: "2 horas",
+    origin: "Sector Auditivo",
   },
 ];
 
@@ -159,9 +293,17 @@ function Brand({ onClick }: { onClick?: () => void }) {
   );
 }
 
-function Eyebrow({ children, index }: { children: ReactNode; index: string }) {
+function Eyebrow({
+  children,
+  index,
+  delay,
+}: {
+  children: ReactNode;
+  index: string;
+  delay?: string;
+}) {
   return (
-    <div className="eyebrow">
+    <div className="eyebrow" data-reveal data-reveal-delay={delay}>
       <span>{index}</span>
       {children}
     </div>
@@ -171,37 +313,354 @@ function Eyebrow({ children, index }: { children: ReactNode; index: string }) {
 function InlineMedia({
   image,
   title,
+  videoSrc,
   className = "",
   children,
 }: {
   image: string;
   title: string;
+  videoSrc?: string;
   className?: string;
   children?: ReactNode;
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const originRectRef = useRef<DOMRect | null>(null);
+  const originRadiusRef = useRef("20px");
+  const expandAnimationRef = useRef<Animation | null>(null);
+  const expansionFallbackRef = useRef<number | null>(null);
+  const closeFallbackRef = useRef<number | null>(null);
+  const closingRef = useRef(false);
+  const previewAttemptRef = useRef(0);
+  const previewActiveRef = useRef(false);
+  const previewStartTimeoutRef = useRef<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(
+    () => () => {
+      if (previewStartTimeoutRef.current !== null) {
+        window.clearTimeout(previewStartTimeoutRef.current);
+      }
+    },
+    [],
+  );
+
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const origin = originRectRef.current;
+    if (!expanded || !frame || !origin) return;
+
+    const target = frame.getBoundingClientRect();
+    const animation = frame.animate(
+      [
+        {
+          top: `${origin.top}px`,
+          left: `${origin.left}px`,
+          width: `${origin.width}px`,
+          height: `${origin.height}px`,
+          transform: "none",
+          borderRadius: originRadiusRef.current,
+        },
+        {
+          top: "50%",
+          left: "50%",
+          width: `${target.width}px`,
+          height: `${target.height}px`,
+          transform: "translate(-50%, -50%)",
+          borderRadius: "20px",
+        },
+      ],
+      { duration: 420, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" },
+    );
+    expandAnimationRef.current = animation;
+    expansionFallbackRef.current = window.setTimeout(() => {
+      if (!closingRef.current && animation.playState !== "finished") animation.finish();
+      expansionFallbackRef.current = null;
+    }, 500);
+    return () => {
+      if (expansionFallbackRef.current !== null) {
+        window.clearTimeout(expansionFallbackRef.current);
+        expansionFallbackRef.current = null;
+      }
+      if (closeFallbackRef.current !== null) {
+        window.clearTimeout(closeFallbackRef.current);
+        closeFallbackRef.current = null;
+      }
+      animation.cancel();
+      expandAnimationRef.current = null;
+    };
+  }, [expanded]);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeExpanded();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [expanded]);
+
+  const openExpanded = () => {
+    const frame = frameRef.current;
+    if (frame) {
+      originRectRef.current = frame.getBoundingClientRect();
+      originRadiusRef.current = window.getComputedStyle(frame.parentElement ?? frame).borderRadius;
+    }
+    closingRef.current = false;
+    setExpanded(true);
+  };
+
+  const finishClose = () => {
+    if (!closingRef.current) return;
+    if (closeFallbackRef.current !== null) {
+      window.clearTimeout(closeFallbackRef.current);
+      closeFallbackRef.current = null;
+    }
+    const video = videoRef.current;
+    if (video && videoSrc) {
+      video.pause();
+      video.currentTime = 0;
+      video.load();
+    }
+    setPlaying(false);
+    closingRef.current = false;
+    setExpanded(false);
+  };
+
+  const closeExpanded = () => {
+    if (!expanded || closingRef.current) return;
+    closingRef.current = true;
+    if (expansionFallbackRef.current !== null) {
+      window.clearTimeout(expansionFallbackRef.current);
+      expansionFallbackRef.current = null;
+    }
+    const animation = expandAnimationRef.current;
+    if (!animation) {
+      finishClose();
+      return;
+    }
+    animation.onfinish = finishClose;
+    closeFallbackRef.current = window.setTimeout(() => {
+      if (closingRef.current) {
+        if (animation.playState !== "finished") animation.finish();
+        finishClose();
+      }
+    }, 500);
+    animation.reverse();
+  };
+
+  const togglePlayback = async () => {
+    const video = videoRef.current;
+    if (!video) {
+      setPlaying((value) => !value);
+      return;
+    }
+
+    setPlaybackError(null);
+    if (video.paused) {
+      try {
+        await video.play();
+      } catch (error) {
+        setPlaybackError("No se pudo reproducir este video.");
+        console.error(`No se pudo reproducir "${title}".`, error);
+      }
+    } else {
+      video.pause();
+    }
+  };
+
+  const startPreview = async () => {
+    const video = videoRef.current;
+    if (!video || !videoSrc) return;
+    if (!video.paused) {
+      setHovered(true);
+      return;
+    }
+    if (previewActiveRef.current && previewStartTimeoutRef.current !== null) return;
+
+    const attempt = ++previewAttemptRef.current;
+    previewActiveRef.current = true;
+    setHovered(true);
+    setPlaybackError(null);
+    video.muted = false;
+    video.volume = 1;
+    if (previewStartTimeoutRef.current !== null) {
+      window.clearTimeout(previewStartTimeoutRef.current);
+    }
+    previewStartTimeoutRef.current = window.setTimeout(() => {
+      previewStartTimeoutRef.current = null;
+      if (
+        attempt !== previewAttemptRef.current ||
+        !previewActiveRef.current ||
+        !video.paused ||
+        video.readyState < 2
+      ) {
+        return;
+      }
+
+      setPlaybackError("El navegador no inició el video con sonido. Hacé clic para intentarlo.");
+      console.warn(`La reproducción de "${title}" no comenzó.`);
+    }, 3000);
+
+    try {
+      await video.play();
+    } catch (error) {
+      if (attempt !== previewAttemptRef.current) return;
+      if (previewStartTimeoutRef.current !== null) {
+        window.clearTimeout(previewStartTimeoutRef.current);
+        previewStartTimeoutRef.current = null;
+      }
+      if (error instanceof DOMException && error.name === "AbortError") return;
+
+      const blockedByBrowser = error instanceof DOMException && error.name === "NotAllowedError";
+      setPlaying(false);
+      setPlaybackError(
+        blockedByBrowser
+          ? "El navegador bloqueó la reproducción con sonido. Hacé clic para activarla."
+          : "No se pudo reproducir este video.",
+      );
+      console.error(`No se pudo reproducir "${title}".`, error);
+    }
+  };
+
+  const stopPreview = () => {
+    const video = videoRef.current;
+    if (!video || !videoSrc) return;
+
+    previewAttemptRef.current += 1;
+    previewActiveRef.current = false;
+    if (previewStartTimeoutRef.current !== null) {
+      window.clearTimeout(previewStartTimeoutRef.current);
+      previewStartTimeoutRef.current = null;
+    }
+    video.pause();
+    if (video.readyState > 0) video.currentTime = 0;
+    setHovered(false);
+    setPlaying(false);
+    setPlaybackError(null);
+  };
 
   return (
-    <div ref={frameRef} className={`inline-media ${playing ? "playing" : ""} ${className}`}>
-      <img src={`${A}/${image}`} alt={title} />
-      <button
-        className="play-button"
-        onClick={() => setPlaying((value) => !value)}
-        aria-label={playing ? `Pausar ${title}` : `Reproducir ${title}`}
+    <>
+      {expanded &&
+        createPortal(
+          <button
+            type="button"
+            className="media-backdrop"
+            onClick={closeExpanded}
+            aria-label="Cerrar vista ampliada"
+          />,
+          document.body,
+        )}
+      <div
+        ref={frameRef}
+        className={`inline-media ${playing ? "playing" : ""} ${videoSrc ? "has-video" : ""} ${hovered && !playing && !playbackError ? "is-loading" : ""} ${expanded ? "is-expanded" : ""} ${className}`}
+        role={expanded ? "dialog" : videoSrc ? "button" : undefined}
+        aria-modal={expanded ? true : undefined}
+        aria-label={
+          expanded
+            ? `Vista ampliada: ${title}`
+            : videoSrc
+              ? `Vista previa con sonido: ${title}`
+              : undefined
+        }
+        tabIndex={videoSrc ? 0 : undefined}
+        onMouseEnter={videoSrc ? () => void startPreview() : undefined}
+        onMouseLeave={videoSrc ? stopPreview : undefined}
+        onFocus={videoSrc ? () => void startPreview() : undefined}
+        onBlur={videoSrc ? stopPreview : undefined}
+        onKeyDown={
+          videoSrc
+            ? (event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                void startPreview();
+              }
+            : undefined
+        }
+        onClick={videoSrc ? () => void startPreview() : undefined}
       >
-        {playing ? "Ⅱ" : "▶"}
-      </button>
-      <button
-        className="fullscreen-button"
-        onClick={() => frameRef.current?.requestFullscreen?.()}
-        aria-label="Ver en pantalla completa"
-      >
-        ⛶
-      </button>
-      <span className="media-progress" />
-      {children}
-    </div>
+        {videoSrc ? (
+          <>
+            <video
+              ref={videoRef}
+              poster={`${A}/${image}`}
+              preload="none"
+              playsInline
+              controls={false}
+              loop
+              muted={false}
+              onPlaying={() => {
+                if (previewStartTimeoutRef.current !== null) {
+                  window.clearTimeout(previewStartTimeoutRef.current);
+                  previewStartTimeoutRef.current = null;
+                }
+                setPlaybackError(null);
+                setPlaying(true);
+              }}
+              onWaiting={() => setPlaying(false)}
+              onPause={() => setPlaying(false)}
+              onEnded={() => setPlaying(false)}
+              onError={(event) => {
+                if (!previewActiveRef.current) return;
+                if (previewStartTimeoutRef.current !== null) {
+                  window.clearTimeout(previewStartTimeoutRef.current);
+                  previewStartTimeoutRef.current = null;
+                }
+                setPlaybackError("No se pudo cargar este video.");
+                console.error(`No se pudo cargar "${title}".`, event.currentTarget.error);
+              }}
+              aria-label={title}
+            >
+              <source src={`${A}/${videoSrc}`} type="video/mp4" />
+            </video>
+            <img className="video-poster" src={`${A}/${image}`} alt="" aria-hidden="true" />
+          </>
+        ) : (
+          <img src={`${A}/${image}`} alt={title} />
+        )}
+        {!videoSrc && (
+          <button
+            type="button"
+            className="play-button"
+            onClick={() => void togglePlayback()}
+            aria-label={playing ? `Pausar ${title}` : `Reproducir ${title}`}
+          >
+            {playing ? "Ⅱ" : "▶"}
+          </button>
+        )}
+        {!videoSrc && (
+          <button
+            type="button"
+            className="fullscreen-button"
+            onClick={expanded ? closeExpanded : openExpanded}
+            aria-label={expanded ? "Volver al tamaño original" : "Ampliar imagen"}
+          >
+            {expanded ? "×" : "⛶"}
+          </button>
+        )}
+        {videoSrc && hovered && !playing && !playbackError && (
+          <span className="media-loading" role="status" aria-label="Cargando video">
+            <span aria-hidden="true" />
+          </span>
+        )}
+        {playbackError && (
+          <span className="media-error" role="status">
+            {playbackError}
+          </span>
+        )}
+        <span className="media-progress" />
+        {children}
+      </div>
+    </>
   );
 }
 
@@ -210,8 +669,19 @@ export default function App() {
   const [transmediaIndex, setTransmediaIndex] = useState(0);
   const [deviceOpen, setDeviceOpen] = useState(false);
   const [materialActive, setMaterialActive] = useState(0);
+  const [materialsPerPage, setMaterialsPerPage] = useState(3);
   const [materialsPaused, setMaterialsPaused] = useState(false);
-  const [deviceTilt, setDeviceTilt] = useState({ x: 0, y: 0 });
+  const [materialsInteracted, setMaterialsInteracted] = useState(false);
+  const [manifestoSlide, setManifestoSlide] = useState(0);
+  const [deviceModelStatus, setDeviceModelStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
+  const splineStageRef = useRef<HTMLDivElement | null>(null);
+  const splineCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const splineInteractionRef = useRef<HTMLDivElement | null>(null);
+  const materialsCarouselRef = useRef<HTMLDivElement | null>(null);
+  const materialsPerPageRef = useRef(3);
+  const materialResumeTimeoutRef = useRef<number | null>(null);
   const [activeSection, setActiveSection] = useState<SectionId>("inicio");
 
   useEffect(() => {
@@ -240,6 +710,66 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (!revealItems.length) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    const revealVisibleItems = () => {
+      const revealBottom = window.innerHeight * 0.92;
+      revealItems.forEach((item) => {
+        if (item.classList.contains("is-visible")) return;
+        const rect = item.getBoundingClientRect();
+        const visibleHeight = Math.max(
+          0,
+          Math.min(rect.bottom, revealBottom) - Math.max(rect.top, 0),
+        );
+        if (rect.height > 0 && visibleHeight / rect.height >= 0.18) {
+          item.classList.add("is-visible");
+          observer.unobserve(item);
+        }
+      });
+    };
+
+    let animationFrame = 0;
+    const scheduleRevealCheck = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        revealVisibleItems();
+      });
+    };
+
+    revealItems.forEach((item) => observer.observe(item));
+    revealVisibleItems();
+    window.addEventListener("scroll", scheduleRevealCheck, { passive: true });
+    window.addEventListener("resize", scheduleRevealCheck);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", scheduleRevealCheck);
+      window.removeEventListener("resize", scheduleRevealCheck);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = deviceOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -247,12 +777,243 @@ export default function App() {
   }, [deviceOpen]);
 
   useEffect(() => {
-    if (materialsPaused) return;
+    const stage = splineStageRef.current;
+    const canvas = splineCanvasRef.current;
+    const interaction = splineInteractionRef.current;
+    if (!stage || !canvas || !interaction) return;
+
+    let application: SplineApplication | undefined;
+    let model: SplineTransform | undefined;
+    let disposed = false;
+    let visible = false;
+    let loadStarted = false;
+    let dragging = false;
+    let hovering = false;
+    let hoverX = 0;
+    let hoverY = 0;
+    let zoom = 1;
+    let lastX = 0;
+    let lastY = 0;
+    let lastFrameTime = 0;
+    let animationFrame = 0;
+    let baseRotationX = 0;
+    let baseScale = { x: 1, y: 1, z: 1 };
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const animate = (time: number) => {
+      if (disposed || !model || !visible) {
+        animationFrame = 0;
+        return;
+      }
+
+      const delta = lastFrameTime ? Math.min((time - lastFrameTime) / 1000, 0.05) : 1 / 60;
+      lastFrameTime = time;
+      if (!dragging) {
+        const rotationSpeed = prefersReducedMotion ? 0 : 0.18 + Math.abs(hoverX) * 0.06;
+        model.rotation.y -= rotationSpeed * delta;
+        const targetRotationX = baseRotationX + (hovering ? hoverY * 0.12 : 0);
+        model.rotation.x += (targetRotationX - model.rotation.x) * Math.min(1, delta * 4);
+      }
+
+      const scaleEase = Math.min(1, delta * 8);
+      model.scale.x += (baseScale.x * zoom - model.scale.x) * scaleEase;
+      model.scale.y += (baseScale.y * zoom - model.scale.y) * scaleEase;
+      model.scale.z += (baseScale.z * zoom - model.scale.z) * scaleEase;
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const startAnimation = () => {
+      if (visible && model && !animationFrame) {
+        lastFrameTime = 0;
+        animationFrame = window.requestAnimationFrame(animate);
+      }
+    };
+
+    const loadScene = async () => {
+      try {
+        const runtimeModule = (await import(
+          /* @vite-ignore */
+          splineRuntimeUrl
+        )) as SplineRuntimeModule;
+        if (disposed) return;
+
+        application = new runtimeModule.Application(canvas, { renderMode: "auto" });
+        await application.load(splineSceneUrl);
+        if (disposed) return;
+
+        application.play();
+        model = application.findObjectByName("Neobloom_3d");
+        if (!model) throw new Error("No se encontró el grupo Neobloom_3d en la escena.");
+
+        baseRotationX = model.rotation.x;
+        baseScale = { x: model.scale.x, y: model.scale.y, z: model.scale.z };
+        interaction.style.pointerEvents = "auto";
+        setDeviceModelStatus("ready");
+        startAnimation();
+      } catch (error) {
+        if (disposed) return;
+        application?.dispose();
+        application = undefined;
+        model = undefined;
+        console.error("No se pudo cargar el modelo 3D de NeoBloom.", error);
+        setDeviceModelStatus("error");
+      }
+    };
+
+    const handlePointerEnter = () => {
+      hovering = true;
+    };
+    const handlePointerLeave = () => {
+      if (!dragging) hovering = false;
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!model || (event.pointerType === "mouse" && event.button !== 0)) return;
+      dragging = true;
+      zoom = 1;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      interaction.dataset.dragging = "true";
+      interaction.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    };
+    const handlePointerMove = (event: PointerEvent) => {
+      if (!model) return;
+      if (dragging) {
+        const deltaX = event.clientX - lastX;
+        const deltaY = event.clientY - lastY;
+        model.rotation.y -= deltaX * 0.008;
+        model.rotation.x = Math.max(
+          baseRotationX - 0.5,
+          Math.min(baseRotationX + 0.5, model.rotation.x + deltaY * 0.006),
+        );
+        lastX = event.clientX;
+        lastY = event.clientY;
+      } else {
+        const bounds = interaction.getBoundingClientRect();
+        hoverX = (event.clientX - bounds.left) / bounds.width - 0.5;
+        hoverY = (event.clientY - bounds.top) / bounds.height - 0.5;
+      }
+    };
+    const handlePointerUp = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      zoom = 1;
+      interaction.dataset.dragging = "false";
+      if (interaction.hasPointerCapture(event.pointerId)) {
+        interaction.releasePointerCapture(event.pointerId);
+      }
+    };
+    const handleWheel = (event: WheelEvent) => {
+      if (!dragging || !model) return;
+      event.preventDefault();
+      zoom = Math.max(0.72, Math.min(1.4, zoom * Math.exp(-event.deltaY * 0.001)));
+    };
+
+    interaction.addEventListener("pointerenter", handlePointerEnter);
+    interaction.addEventListener("pointerleave", handlePointerLeave);
+    interaction.addEventListener("pointerdown", handlePointerDown);
+    interaction.addEventListener("pointermove", handlePointerMove);
+    interaction.addEventListener("pointerup", handlePointerUp);
+    interaction.addEventListener("pointercancel", handlePointerUp);
+    interaction.addEventListener("wheel", handleWheel, { passive: false });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        if (visible && !loadStarted) {
+          loadStarted = true;
+          void loadScene();
+        }
+        if (visible) {
+          startAnimation();
+        } else if (animationFrame) {
+          window.cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+          lastFrameTime = 0;
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(stage);
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      interaction.removeEventListener("pointerenter", handlePointerEnter);
+      interaction.removeEventListener("pointerleave", handlePointerLeave);
+      interaction.removeEventListener("pointerdown", handlePointerDown);
+      interaction.removeEventListener("pointermove", handlePointerMove);
+      interaction.removeEventListener("pointerup", handlePointerUp);
+      interaction.removeEventListener("pointercancel", handlePointerUp);
+      interaction.removeEventListener("wheel", handleWheel);
+      application?.dispose();
+    };
+  }, []);
+
+  useEffect(() => {
+    const carousel = materialsCarouselRef.current;
+    if (!carousel) return;
+
+    const mobileQuery = window.matchMedia("(max-width: 48rem)");
+    const updateMaterialsPerPage = () => {
+      const nextPageSize = window.matchMedia("(max-width: 48rem)").matches ? 1 : 3;
+      if (materialsPerPageRef.current === nextPageSize) return;
+      materialsPerPageRef.current = nextPageSize;
+      setMaterialsPerPage(nextPageSize);
+      setMaterialActive(0);
+    };
+
+    const resizeObserver = new ResizeObserver(updateMaterialsPerPage);
+    resizeObserver.observe(carousel);
+    updateMaterialsPerPage();
+    mobileQuery.addEventListener("change", updateMaterialsPerPage);
+    window.addEventListener("resize", updateMaterialsPerPage);
+    return () => {
+      resizeObserver.disconnect();
+      mobileQuery.removeEventListener("change", updateMaterialsPerPage);
+      window.removeEventListener("resize", updateMaterialsPerPage);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (
+      materialsPaused ||
+      materialsInteracted ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(hover: none)").matches
+    ) {
+      return;
+    }
+
     const timer = window.setInterval(() => {
-      setMaterialActive((current) => (current + 1) % materials.length);
-    }, 3200);
+      setMaterialActive((current) => (current + materialsPerPage) % materials.length);
+    }, 6000);
     return () => window.clearInterval(timer);
-  }, [materialsPaused]);
+  }, [materialsPaused, materialsInteracted, materialsPerPage]);
+
+  useEffect(
+    () => () => {
+      if (materialResumeTimeoutRef.current !== null) {
+        window.clearTimeout(materialResumeTimeoutRef.current);
+      }
+    },
+    [],
+  );
+
+  const changeMaterialPage = (direction: number) => {
+    setMaterialActive(
+      (current) => (current + direction * materialsPerPage + materials.length) % materials.length,
+    );
+    setMaterialsInteracted(true);
+    if (materialResumeTimeoutRef.current !== null) {
+      window.clearTimeout(materialResumeTimeoutRef.current);
+    }
+    materialResumeTimeoutRef.current = window.setTimeout(() => {
+      setMaterialsInteracted(false);
+      materialResumeTimeoutRef.current = null;
+    }, 3000);
+  };
 
   const navigate = (id: SectionId) => {
     setMenuOpen(false);
@@ -297,7 +1058,7 @@ export default function App() {
 
       <section id="inicio" className="hero">
         <img className="particles" src={`${A}/c5fda.svg`} alt="" />
-        <div className="hero-content">
+        <div className="hero-content" data-reveal>
           <div className="status-pill">
             <strong>Nuevo</strong>
             <span>Grupo Windou Presenta</span>
@@ -316,7 +1077,12 @@ export default function App() {
             Leer el Manifiesto <span>↘</span>
           </button>
         </div>
-        <button className="scroll-cue" onClick={() => navigate("manifiesto")}>
+        <button
+          className="scroll-cue"
+          data-reveal
+          data-reveal-delay="2"
+          onClick={() => navigate("manifiesto")}
+        >
           <span>Descender</span>
           <i />
         </button>
@@ -324,10 +1090,15 @@ export default function App() {
 
       <section id="manifiesto" className="manifesto section-shell grid-bg">
         <div className="content-wrap">
-          <Eyebrow index="01">Manifiesto</Eyebrow>
-          <h2>Un nuevo ciclo comienza a crecer</h2>
+          <div className="manifesto-eyebrow" data-reveal>
+            <span aria-hidden="true">—</span>
+            Manifiesto
+          </div>
+          <h2 data-reveal data-reveal-delay="1">
+            Un nuevo ciclo comienza a crecer
+          </h2>
           <div className="manifesto-grid">
-            <div className="manifesto-copy">
+            <div className="manifesto-copy" data-reveal data-reveal-delay="1">
               <p>
                 <strong>NeoBloom</strong> nació de una idea simple: la ciudad y la naturaleza se
                 cuidan mejor juntas. Creemos en un futuro donde la tecnología, la naturaleza y las
@@ -342,14 +1113,30 @@ export default function App() {
                 <strong>Y vos sos parte de esto. Sin tu mano, el ciclo no gira.</strong>
               </p>
             </div>
-            <div className="manifesto-portrait">
-              <img src={`${A}/20088.png`} alt="Retrato dentro del universo NeoBloom" />
-              <span>01 — El vínculo</span>
+            <div className="manifesto-media" data-reveal data-reveal-delay="2">
+              <div className="manifesto-portrait" aria-live="polite">
+                <img
+                  key={manifestoPhotos[manifestoSlide].image}
+                  src={`${A}/${manifestoPhotos[manifestoSlide].image}`}
+                  alt={manifestoPhotos[manifestoSlide].alt}
+                />
+              </div>
+              <div className="manifesto-carousel-controls">
+                <button
+                  className="manifesto-carousel-arrow"
+                  onClick={() =>
+                    setManifestoSlide((current) => (current + 1) % manifestoPhotos.length)
+                  }
+                  aria-label="Foto siguiente"
+                >
+                  →
+                </button>
+              </div>
             </div>
           </div>
 
           <div className="device-intro">
-            <div>
+            <div data-reveal>
               <Eyebrow index="02">Unidad de cultivo</Eyebrow>
               <h2>
                 Conocé el dispositivo
@@ -365,37 +1152,64 @@ export default function App() {
                 Conocer NB-04 <span>↗</span>
               </button>
             </div>
-            <button
+            <div
               className="device-visual"
-              onClick={() => setDeviceOpen(true)}
-              onPointerMove={(event) => {
-                const bounds = event.currentTarget.getBoundingClientRect();
-                setDeviceTilt({
-                  x: ((event.clientY - bounds.top) / bounds.height - 0.5) * -10,
-                  y: ((event.clientX - bounds.left) / bounds.width - 0.5) * 12,
-                });
-              }}
-              onPointerLeave={() => setDeviceTilt({ x: 0, y: 0 })}
-              aria-label="Explorar NB-04"
+              data-reveal
+              data-reveal-delay="1"
+              role="group"
+              aria-label="Modelo 3D de la unidad NB-04"
             >
-              <img
-                src={`${A}/8f3e3.png`}
-                alt="Unidad de cultivo NB-04"
-                style={{
-                  transform: `perspective(800px) rotateX(${deviceTilt.x}deg) rotateY(${deviceTilt.y}deg)`,
-                }}
-              />
-              <b>NB—04</b>
-            </button>
+              <div className="device-model-frame">
+                <div className="device-spline-mount" ref={splineStageRef}>
+                  <canvas
+                    ref={splineCanvasRef}
+                    className="device-spline-canvas"
+                    aria-label="Modelo NeoBloom: arrastra para girar y usa la rueda mientras mantienes pulsado para acercar o alejar."
+                  />
+                  <div
+                    ref={splineInteractionRef}
+                    className="device-spline-interaction"
+                    aria-hidden="true"
+                  />
+                </div>
+                <span className="device-model-label">MODELO 3D</span>
+              </div>
+              <span className="sr-only" role="status" aria-live="polite">
+                {deviceModelStatus === "loading"
+                  ? "Cargando modelo 3D."
+                  : deviceModelStatus === "ready"
+                    ? "Modelo 3D listo."
+                    : ""}
+              </span>
+              {deviceModelStatus === "error" && (
+                <p className="device-model-error" role="alert">
+                  No se pudo cargar el modelo 3D. Intenta recargar la página.
+                </p>
+              )}
+              <dl className="device-model-stats" aria-label="Estado del ecosistema">
+                <div>
+                  <dt>Humedad</dt>
+                  <dd>68%</dd>
+                </div>
+                <div>
+                  <dt>Esporas activas</dt>
+                  <dd>12.400</dd>
+                </div>
+                <div>
+                  <dt>Energía de red</dt>
+                  <dd>3,2 kWh</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="transmedia" className="transmedia section-shell">
         <div className="content-wrap">
-          <div className="split-heading">
+          <div className="split-heading" data-reveal>
             <div>
-              <Eyebrow index="03">Transmedia</Eyebrow>
+              <Eyebrow index="">Transmedia</Eyebrow>
               <h2>
                 <span>RECORRIDO DEL</span>
                 <br /> USUARIO
@@ -408,7 +1222,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="transmedia-panel">
+          <div className="transmedia-panel" data-reveal data-reveal-delay="2">
             <div className="tab-row" role="tablist" aria-label="Piezas transmedia">
               {transmedia.map((item, index) => (
                 <button
@@ -432,6 +1246,7 @@ export default function App() {
                 <span>PIEZA 0{transmediaIndex + 1}</span>
                 <h3>{transmedia[transmediaIndex].title}</h3>
                 <p>{transmedia[transmediaIndex].text}</p>
+                {transmedia[transmediaIndex].detail && <p>{transmedia[transmediaIndex].detail}</p>}
                 <button
                   className="circle-arrow"
                   onClick={() => setTransmediaIndex((transmediaIndex + 1) % transmedia.length)}
@@ -444,39 +1259,31 @@ export default function App() {
           </div>
 
           <div className="community">
-            <div className="community-heading">
+            <div className="community-heading" data-reveal>
               <div>
                 <span>COMUNIDAD</span>
                 <h3>Comunidad CO-BLOOM</h3>
               </div>
               <a
-                href="https://www.instagram.com/comunidad_cobloom"
+                href="https://www.instagram.com/comunidad_cobloom/"
                 target="_blank"
                 rel="noreferrer"
               >
-                @comunidad_cobloom ↗
+                Ver @comunidad_cobloom
               </a>
             </div>
-            <p>
-              Una cuenta cercana y juvenil que amplifica cada acontecimiento: survival kit, GRWM,
-              memes del universo y cuenta regresiva hacia la cosecha.
+            <p data-reveal data-reveal-delay="1">
+              En paralelo a la comunicación institucional de NeoBloom, creamos una cuenta
+              comunitaria con tono cercano y juvenil que amplifica cada acontecimiento: survival kit
+              para el evento, GRWM de la indumentaria, memes del universo y cuenta regresiva hacia
+              la cosecha.
             </p>
             <div className="community-cards">
-              {[
-                ["fb149.png", "La señal apareció", "VER PUBLICACIÓN"],
-                ["462ea.png", "Survival kit", "ABRIR ARCHIVO"],
-                ["1db33.png", "Cuenta regresiva", "DESCUBRIR"],
-              ].map(([image, title, label]) => (
-                <article key={image}>
-                  <InlineMedia image={image} title={title} />
-                  <strong>{title}</strong>
-                  <a
-                    href="https://www.instagram.com/comunidad_cobloom"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {label} ↗
-                  </a>
+              {communityReels.map((reel, index) => (
+                <article key={reel.video} data-reveal data-reveal-delay={String((index % 3) + 1)}>
+                  <InlineMedia image={reel.image} videoSrc={reel.video} title={reel.title} />
+                  <span className="community-card-label">{reel.label}</span>
+                  <strong>{reel.title}</strong>
                 </article>
               ))}
             </div>
@@ -486,41 +1293,84 @@ export default function App() {
 
       <section id="biomateriales" className="materials section-shell">
         <div className="content-wrap">
-          <Eyebrow index="04">Biomateriales</Eyebrow>
-          <h2>Nueve biomateriales que ya están creciendo</h2>
-          <p className="section-lead">
-            Tres organismos tecnológicos que combinan materia viva, energía y respuesta sensorial.
-          </p>
-          <div className="material-grid">
-            {materials.map((material, index) => (
-              <article
-                key={material.code}
-                className={materialActive === index ? "active" : ""}
-                onMouseEnter={() => {
-                  setMaterialActive(index);
-                  setMaterialsPaused(true);
-                }}
-                onMouseLeave={() => setMaterialsPaused(false)}
-              >
-                <div className="specimen">
-                  <span className="scan-line" />
-                  <img src={`${A}/${material.image}`} alt={material.name} />
-                </div>
-                <span className="material-code">{material.code}</span>
-                <h3>{material.name}</h3>
-                <p>{material.text}</p>
-                <dl>
-                  <div>
-                    <dt>Ciclo</dt>
-                    <dd>{material.cycle}</dd>
-                  </div>
-                  <div>
-                    <dt>Origen</dt>
-                    <dd>{material.origin}</dd>
-                  </div>
-                </dl>
-              </article>
-            ))}
+          <header className="materials-heading">
+            <p className="materials-tag" data-reveal>
+              Muestrario
+            </p>
+            <h2 data-reveal data-reveal-delay="1">
+              Nueve biomateriales que ya están creciendo
+            </h2>
+            <p className="materials-lead" data-reveal data-reveal-delay="2">
+              Date una vuelta por el registro de materiales activos. Cada ficha te cuenta cuánto
+              dura su ciclo y de qué rincón del ecosistema viene.
+            </p>
+          </header>
+          <div
+            className="material-carousel catalog-container"
+            aria-label="Muestrario de biomateriales"
+            ref={materialsCarouselRef}
+            data-reveal
+            data-reveal-delay="3"
+            onMouseEnter={() => setMaterialsPaused(true)}
+            onMouseLeave={() => setMaterialsPaused(false)}
+          >
+            <button
+              type="button"
+              className="carousel-btn carousel-btn--prev"
+              aria-label="Biomateriales anteriores"
+              onClick={() => changeMaterialPage(-1)}
+            >
+              ←
+            </button>
+            <div className="material-grid catalog__grid" id="material-pages">
+              {Array.from(
+                { length: Math.ceil(materials.length / materialsPerPage) },
+                (_, pageIndex) => {
+                  const pageStart = pageIndex * materialsPerPage;
+                  const isActive = materialActive === pageStart;
+                  return (
+                    <div
+                      className={`carousel-page${isActive ? " is-active" : ""}`}
+                      key={pageStart}
+                      aria-hidden={!isActive}
+                    >
+                      {materials.slice(pageStart, pageStart + materialsPerPage).map((material) => (
+                        <article
+                          className="material-card"
+                          data-accent={material.accent}
+                          key={material.code}
+                        >
+                          <div className="card__image-box">
+                            <img src={`${A}/${material.image}`} alt={material.name} />
+                          </div>
+                          <p className="card__code">{material.code}</p>
+                          <h3 className="card__title">{material.name}</h3>
+                          <p className="card__text">{material.text}</p>
+                          <dl className="card__meta">
+                            <div>
+                              <dt>Ciclo</dt>
+                              <dd>{material.cycle}</dd>
+                            </div>
+                            <div>
+                              <dt>Origen</dt>
+                              <dd>{material.origin}</dd>
+                            </div>
+                          </dl>
+                        </article>
+                      ))}
+                    </div>
+                  );
+                },
+              )}
+            </div>
+            <button
+              type="button"
+              className="carousel-btn carousel-btn--next"
+              aria-label="Siguientes biomateriales"
+              onClick={() => changeMaterialPage(1)}
+            >
+              →
+            </button>
           </div>
         </div>
       </section>
@@ -529,12 +1379,12 @@ export default function App() {
         <img className="installation-bg" src={`${A}/c9984.png`} alt="" />
         <div className="content-wrap">
           <Eyebrow index="05">Instalación</Eyebrow>
-          <h2>La noche del CO-Bloom</h2>
-          <p className="section-lead">
+          <h2 data-reveal>La noche del CO-Bloom</h2>
+          <p className="section-lead" data-reveal data-reveal-delay="1">
             Una experiencia inmersiva de cultivo colaborativo. El sistema responde a los acuerdos,
             las acciones y la sincronía entre quienes lo habitan.
           </p>
-          <div className="installation-layout">
+          <div className="installation-layout" data-reveal data-reveal-delay="2">
             <InlineMedia
               image="59127.png"
               title="Registro de la experiencia"
@@ -572,7 +1422,7 @@ export default function App() {
               <img src={`${A}/54a43.png`} alt="Cápsulas de cultivo" />
             </div>
           </div>
-          <div className="system-icons">
+          <div className="system-icons" data-reveal data-reveal-delay="3">
             {[
               ["fdd06.png", "Proyección"],
               ["ef67e.png", "Señal"],
@@ -591,12 +1441,12 @@ export default function App() {
       <section className="process section-shell">
         <div className="content-wrap">
           <Eyebrow index="06">Proceso</Eyebrow>
-          <h2>Grupo Windou</h2>
-          <p className="section-lead">
+          <h2 data-reveal>Grupo Windou</h2>
+          <p className="section-lead" data-reveal data-reveal-delay="1">
             Una mirada al detrás de escena del proyecto y al recorrido que atravesamos para
             construir NeoBloom.
           </p>
-          <div className="reel-grid">
+          <div className="reel-grid" data-reveal data-reveal-delay="2">
             {reels.map(([image, title], index) => (
               <InlineMedia key={`${image}-${index}`} image={image} title={title}>
                 <strong>{title}</strong>
@@ -609,10 +1459,12 @@ export default function App() {
 
       <section id="nosotros" className="team section-shell grid-bg">
         <div className="content-wrap">
-          <h2 className="team-title">Integrantes</h2>
+          <h2 className="team-title" data-reveal>
+            Integrantes
+          </h2>
           <div className="team-list">
             {team.map((member, index) => (
-              <article key={member.name}>
+              <article key={member.name} data-reveal data-reveal-delay={String((index % 3) + 1)}>
                 <div className="team-image">
                   <img className="team-background" src={`${A}/${member.background}`} alt="" />
                   <img
@@ -644,7 +1496,7 @@ export default function App() {
       </section>
 
       <footer>
-        <div className="content-wrap footer-grid">
+        <div className="content-wrap footer-grid" data-reveal>
           <div>
             <Brand onClick={() => navigate("inicio")} />
             <p>
@@ -664,7 +1516,7 @@ export default function App() {
             <small>Proceso y producción ↗</small>
           </a>
         </div>
-        <div className="content-wrap footer-bottom">
+        <div className="content-wrap footer-bottom" data-reveal data-reveal-delay="1">
           <nav>
             {navItems.map((item) => (
               <button key={item.id} onClick={() => navigate(item.id)}>
