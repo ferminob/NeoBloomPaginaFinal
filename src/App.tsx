@@ -219,14 +219,14 @@ const materials = [
 ];
 
 const reels = [
-  ["fc899.png", "Registro y equipo"],
-  ["cb20d.png", "Piezas del recorrido"],
-  ["57dda.png", "Producción audiovisual"],
-  ["19478.png", "Pruebas de instalación"],
-  ["ca9ca.png", "Montaje del espacio"],
-  ["d01d1.png", "Proyección del sistema"],
-  ["2a107.png", "Construcción de piezas"],
-  ["179e4.png", "Primeros prototipos"],
+  ["fc899.png", "Backstage rodaje"],
+  ["cb20d.png", "Cables y sensores"],
+  ["57dda.png", "Estructura pt.1"],
+  ["19478.png", "Maquetas pt.1"],
+  ["ca9ca.png", "Estructura pt.2"],
+  ["d01d1.png", "Maquetas pt.2"],
+  ["2a107.png", "Logotipo"],
+  ["179e4.png", "Montaje"],
 ];
 
 const team = [
@@ -293,20 +293,11 @@ function Brand({ onClick }: { onClick?: () => void }) {
   );
 }
 
-function Eyebrow({
-  children,
-  index,
-  delay,
-}: {
-  children: ReactNode;
-  index: string;
-  delay?: string;
-}) {
+function Eyebrow({ children, delay }: { children: ReactNode; delay?: string }) {
   return (
-    <div className="eyebrow" data-reveal data-reveal-delay={delay}>
-      <span>{index}</span>
+    <p className="section-tag" data-reveal data-reveal-delay={delay}>
       {children}
-    </div>
+    </p>
   );
 }
 
@@ -661,6 +652,74 @@ function InlineMedia({
         {children}
       </div>
     </>
+  );
+}
+
+function InstallationVideo({
+  title,
+  source,
+  poster,
+}: {
+  title: string;
+  source: string;
+  poster: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
+
+  const togglePlayback = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      try {
+        setPlaybackError(null);
+        await video.play();
+      } catch (error) {
+        setPlaybackError("No se pudo reproducir el video.");
+        console.error(`No se pudo reproducir "${title}".`, error);
+      }
+    } else {
+      video.pause();
+    }
+  };
+
+  return (
+    <div className={`installation-video ${playing ? "is-playing" : ""}`}>
+      <video
+        ref={videoRef}
+        poster={`${A}/${poster}`}
+        controls
+        preload="metadata"
+        playsInline
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+        onError={(event) => {
+          setPlaybackError("No se pudo cargar el video de la instalación.");
+          console.error(`No se pudo cargar "${title}".`, event.currentTarget.error);
+        }}
+        aria-label={title}
+      >
+        <source src={source} type="video/mp4" />
+      </video>
+      {!playing && (
+        <button
+          type="button"
+          className="installation-video-play"
+          onClick={() => void togglePlayback()}
+          aria-label={`Reproducir ${title}`}
+        >
+          <span aria-hidden="true">▶</span>
+        </button>
+      )}
+      {playbackError && (
+        <span className="installation-video-error" role="alert">
+          {playbackError}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -1090,10 +1149,7 @@ export default function App() {
 
       <section id="manifiesto" className="manifesto section-shell grid-bg">
         <div className="content-wrap">
-          <div className="manifesto-eyebrow" data-reveal>
-            <span aria-hidden="true">—</span>
-            Manifiesto
-          </div>
+          <Eyebrow>Manifiesto</Eyebrow>
           <h2 data-reveal data-reveal-delay="1">
             Un nuevo ciclo comienza a crecer
           </h2>
@@ -1137,7 +1193,7 @@ export default function App() {
 
           <div className="device-intro">
             <div data-reveal>
-              <Eyebrow index="02">Unidad de cultivo</Eyebrow>
+              <Eyebrow>Unidad de cultivo NB-04</Eyebrow>
               <h2>
                 Conocé el dispositivo
                 <br />
@@ -1209,7 +1265,7 @@ export default function App() {
         <div className="content-wrap">
           <div className="split-heading" data-reveal>
             <div>
-              <Eyebrow index="">Transmedia</Eyebrow>
+              <Eyebrow>Transmedia</Eyebrow>
               <h2>
                 <span>RECORRIDO DEL</span>
                 <br /> USUARIO
@@ -1294,9 +1350,7 @@ export default function App() {
       <section id="biomateriales" className="materials section-shell">
         <div className="content-wrap">
           <header className="materials-heading">
-            <p className="materials-tag" data-reveal>
-              Muestrario
-            </p>
+            <Eyebrow>Biomateriales</Eyebrow>
             <h2 data-reveal data-reveal-delay="1">
               Nueve biomateriales que ya están creciendo
             </h2>
@@ -1378,86 +1432,90 @@ export default function App() {
       <section id="instalacion" className="installation section-shell">
         <img className="installation-bg" src={`${A}/c9984.png`} alt="" />
         <div className="content-wrap">
-          <Eyebrow index="05">Instalación</Eyebrow>
-          <h2 data-reveal>La noche del CO-Bloom</h2>
-          <p className="section-lead" data-reveal data-reveal-delay="1">
-            Una experiencia inmersiva de cultivo colaborativo. El sistema responde a los acuerdos,
-            las acciones y la sincronía entre quienes lo habitan.
+          <Eyebrow>Instalación</Eyebrow>
+          <h2 data-reveal>La noche del Co-Bloom</h2>
+          <p className="section-lead installation-intro" data-reveal data-reveal-delay="1">
+            La idea del evento de cosecha surgió porque este momento simboliza la maduración plena
+            de la planta y el fruto, un punto clave que vinculamos directamente con la nueva ola de
+            su nutrición de energía limpia y regenerativa.
+          </p>
+          <p className="installation-description" data-reveal data-reveal-delay="2">
+            Se trata de una cabina invernadero de 2 x 2 metros donde dos personas ingresan y se
+            disponen en cada banca invertidas en espejo (de espaldas entre sí). Para recolectar las
+            muestras deben ponerse de acuerdo y comunicarse en voz alta.
+          </p>
+          <p className="installation-description" data-reveal data-reveal-delay="3">
+            Dependiendo de las combinaciones y la sincronía que logren entre ambos, el sistema
+            proyecta una{" "}
+            <span className="installation-highlight">imagen favorecedora y limpia</span>, donde
+            predomina la vitalidad orgánica de las plantas, o una visual más rota y desfavorecedora,
+            saturada de interferencia tecnológica.
           </p>
           <div className="installation-layout" data-reveal data-reveal-delay="2">
-            <InlineMedia
-              image="59127.png"
-              title="Registro de la experiencia"
-              className="installation-hero"
-            >
-              <em>REGISTRO DE LA EXPERIENCIA</em>
-            </InlineMedia>
-            <div className="installation-data">
-              <div>
-                <span>01</span>
-                <b>Interfaz</b>
-                <p>10 cápsulas y sensores. Cinco especímenes por lateral.</p>
+            <div className="installation-featured">
+              <InstallationVideo
+                title="Registro de la experiencia Co-Bloom"
+                source={`${A}/installation-video.mp4`}
+                poster="59127.png"
+              />
+              <div className="installation-data">
+                <div>
+                  <img src={`${A}/fdd06.png`} alt="" />
+                  <div>
+                    <span>INTERFAZ</span>
+                    <b>10 cápsulas y sensores</b>
+                    <p>5 especímenes por lateral</p>
+                  </div>
+                </div>
+                <div>
+                  <img src={`${A}/ef67e.png`} alt="" />
+                  <div>
+                    <span>SEÑALIZACIÓN</span>
+                    <b>Secuencia de luces LED</b>
+                    <p>Patrones luminosos cruzados entre bancos que exigen diálogo</p>
+                  </div>
+                </div>
+                <div>
+                  <img src={`${A}/7d6f2.png`} alt="" />
+                  <div>
+                    <span>FEEDBACK</span>
+                    <b>Proyección</b>
+                    <p>Visual orgánica ante la armonía o glitcheada ante el desfasaje</p>
+                  </div>
+                </div>
               </div>
-              <div>
-                <span>02</span>
-                <b>Señalización</b>
-                <p>Secuencia de luces LED que exige diálogo.</p>
+            </div>
+            <div className="installation-gallery">
+              <div className="installation-still">
+                <img src={`${A}/54a43.png`} alt="Cápsulas de cultivo iluminadas en verde" />
               </div>
-              <div>
-                <span>03</span>
-                <b>Feedback</b>
-                <p>Proyección orgánica ante la armonía o glitcheada ante el desfasaje.</p>
+              <div className="installation-still">
+                <img src={`${A}/526d2.png`} alt="Sala del Co-Bloom con proyección orgánica" />
               </div>
             </div>
-            <div className="installation-still">
-              <img src={`${A}/c9984.png`} alt="Detalle de cultivo verde" />
-            </div>
-            <div className="installation-still">
-              <img src={`${A}/b4dac.png`} alt="Mesa de cultivo" />
-            </div>
-            <div className="installation-still">
-              <img src={`${A}/d01d1.png`} alt="Proyección del sistema" />
-            </div>
-            <div className="installation-still">
-              <img src={`${A}/54a43.png`} alt="Cápsulas de cultivo" />
-            </div>
-          </div>
-          <div className="system-icons" data-reveal data-reveal-delay="3">
-            {[
-              ["fdd06.png", "Proyección"],
-              ["ef67e.png", "Señal"],
-              ["7d6f2.png", "Interfaz"],
-              ["dd8a4.png", "Cultivo"],
-            ].map(([image, label]) => (
-              <div key={image}>
-                <img src={`${A}/${image}`} alt="" />
-                <span>{label}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      <section className="process section-shell">
+      <section id="nosotros" className="process section-shell grid-bg">
         <div className="content-wrap">
-          <Eyebrow index="06">Proceso</Eyebrow>
+          <Eyebrow>Nosotros</Eyebrow>
           <h2 data-reveal>Grupo Windou</h2>
           <p className="section-lead" data-reveal data-reveal-delay="1">
-            Una mirada al detrás de escena del proyecto y al recorrido que atravesamos para
-            construir NeoBloom.
+            Bitácora viva de nuestro recorrido en Taller 3: desde el prototipado de sensores y
+            biomateriales hasta el montaje final.
           </p>
           <div className="reel-grid" data-reveal data-reveal-delay="2">
             {reels.map(([image, title], index) => (
               <InlineMedia key={`${image}-${index}`} image={image} title={title}>
                 <strong>{title}</strong>
-                <small>0{index + 1}</small>
               </InlineMedia>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="nosotros" className="team section-shell grid-bg">
+      <section className="team section-shell grid-bg">
         <div className="content-wrap">
           <h2 className="team-title" data-reveal>
             Integrantes
@@ -1474,7 +1532,6 @@ export default function App() {
                   />
                 </div>
                 <div className="team-copy">
-                  <div className="team-index">0{index + 1}</div>
                   <h3>
                     {member.name.split("\n").map((part) => (
                       <span key={part}>{part}</span>
@@ -1496,6 +1553,7 @@ export default function App() {
       </section>
 
       <footer>
+        <img className="footer-background" src={`${A}/d2bf6.png`} alt="" aria-hidden="true" />
         <div className="content-wrap footer-grid" data-reveal>
           <div>
             <Brand onClick={() => navigate("inicio")} />
