@@ -1,0 +1,646 @@
+<canvas id="95:33" name="fanzine grupal | moodboards" x="0" y="0" width="0" height="0">
+  <frame id="95:139" name="A4 1" x="3508" y="2638" width="3508" height="2480">
+    <rounded-rectangle id="95:145" name="compuu" x="0" y="3215" width="262" height="269" />
+    <rounded-rectangle id="95:148" name="image 7" x="296" y="3272.694091796875" width="192.1133513947202" height="192.26331958066112" />
+    <rounded-rectangle id="95:147" name="reproductor" x="89" y="3153" width="114" height="123" />
+    <rounded-rectangle id="95:153" name="diablo (20) 1" x="248" y="3250" width="144" height="144" />
+    <rounded-rectangle id="95:150" name="reproductor musikk" x="46" y="3001" width="228" height="86" />
+    <rounded-rectangle id="95:144" name="holaaaa (16) 1" x="428" y="2792" width="628" height="519" />
+    <rounded-rectangle id="95:151" name="diablo (24) 1" x="213.51394653320312" y="3039" width="381.43612744740653" height="124.11400325798559" />
+    <rounded-rectangle id="95:141" name="diablo (34) 1" x="46" y="2799" width="812" height="812" />
+    <rounded-rectangle id="95:143" name="diablo (22) 1" x="1012" y="3028" width="445" height="455" />
+    <rounded-rectangle id="95:146" name="musica" x="965" y="3001" width="228" height="228" />
+    <rounded-rectangle id="95:149" name="image 6" x="786" y="2487" width="232" height="357" />
+    <rounded-rectangle id="95:142" name="diablo (19) 1" x="1532" y="3430" width="324" height="345" />
+    <rounded-rectangle id="99:14" name="diablo (15) 1" x="0" y="708" width="678" height="728" />
+    <rounded-rectangle id="95:157" name="holaaaa (40) 1" x="1143" y="3039" width="871" height="1023" />
+    <rounded-rectangle id="95:160" name="holaaaa (47) 1" x="1813" y="3560" width="427" height="569" />
+    <rounded-rectangle id="99:18" name="holaaaa (37) 3" x="1608.458251953125" y="260" width="267.1509583534744" height="267.1509583534744" />
+    <rounded-rectangle id="95:168" name="holaaaa (41) 1" x="2216" y="3477" width="217" height="217" />
+    <rounded-rectangle id="99:19" name="image 5" x="1399" y="637" width="377" height="270" />
+    <rounded-rectangle id="95:167" name="holaaaa (48) 1" x="1895" y="3215" width="247" height="371" />
+    <rounded-rectangle id="99:20" name="holaaaa (38) 2" x="1717" y="499" width="249" height="187" />
+    <rounded-rectangle id="95:158" name="holaaaa (42) 1" x="-162" y="1841" width="819" height="819" />
+    <rounded-rectangle id="99:21" name="holaaaa (20) 1" x="1988" y="448" width="431" height="451" />
+    <rounded-rectangle id="95:162" name="holaaaa (44) 3" x="46" y="2022" width="106" height="106" />
+    <rounded-rectangle id="99:17" name="holaaaa (39) 2" x="2005.598876953125" y="236.84445190429688" width="194.59889359772205" height="194.59889359772205" />
+    <rounded-rectangle id="95:170" name="holaaaa (45) 2" x="23" y="1988" width="114" height="102" />
+    <rounded-rectangle id="95:161" name="holaaaa (44) 1" x="109" y="2075" width="187" height="187" />
+    <rounded-rectangle id="95:164" name="holaaaa (44) 4" x="99" y="1888" width="124" height="124" />
+    <rounded-rectangle id="95:171" name="holaaaa (45) 3" x="296" y="1940" width="114" height="102" />
+    <rounded-rectangle id="99:16" name="diablo (13) 1" x="2162" y="768" width="303" height="318" />
+    <rounded-rectangle id="95:165" name="holaaaa (26) 1" x="1129" y="2003" width="493" height="434" />
+    <rounded-rectangle id="99:15" name="diablo (14) 1" x="1914" y="511.6185302734375" width="226.39210915859258" height="245.18369676266775" />
+    <rounded-rectangle id="95:169" name="holaaaa (45) 1" x="7" y="2306" width="114" height="102" />
+    <rounded-rectangle id="95:163" name="holaaaa (44) 2" x="27" y="2684" width="124" height="124" />
+    <rounded-rectangle id="95:156" name="holaaaa (43) 1" x="1877" y="3300" width="1225" height="787" />
+    <rounded-rectangle id="95:200" name="holaaaa (30) 1" x="431" y="1775.105712890625" width="551.3003633022308" height="551.3003633022308" />
+    <rounded-rectangle id="95:199" name="diablo (28) 1" x="495" y="1516" width="311" height="311" />
+    <rounded-rectangle id="95:209" name="diablo (31) 1" x="786" y="1640" width="247" height="247" />
+    <rounded-rectangle id="95:205" name="holaaaa (32) 1" x="982" y="1737" width="231" height="231" />
+    <rounded-rectangle id="95:208" name="diablo (27) 1" x="804" y="2007" width="275" height="275" />
+    <rounded-rectangle id="95:207" name="diablo (32) 1" x="801" y="1292.0093994140625" width="391.55900763113914" height="391.55900763113914" />
+    <rounded-rectangle id="95:202" name="holaaaa (18) 1" x="1114" y="1710" width="436" height="504" />
+    <rounded-rectangle id="95:203" name="holaaaa (29) 1" x="1562.7933349609375" y="2067" width="281.6686505394755" height="281.6686505394755" />
+    <rounded-rectangle id="95:210" name="diablo (29) 1" x="2059" y="2159" width="118" height="118" />
+    <rounded-rectangle id="95:211" name="diablo (30) 1" x="1749" y="2137" width="268" height="310" />
+    <rounded-rectangle id="95:204" name="holaaaa (28) 1" x="1006.2184448242188" y="1048" width="195.5804351546467" height="207.5356658836472" />
+    <rounded-rectangle id="95:201" name="diablo (26) 1" x="1683" y="1841" width="375" height="255" />
+    <rounded-rectangle id="95:250" name="diablo (1) 1" x="2669.714111328125" y="955.7052612304688" width="620.9736407995224" height="615.7141016125679" />
+    <rounded-rectangle id="95:248" name="diablo (7) 2" x="2146" y="836" width="136" height="136" />
+    <rounded-rectangle id="95:181" name="holaaaa (10) 2" x="2026" y="1674.16943359375" width="148.47993932399913" height="159.73893952612252" />
+    <rounded-rectangle id="95:179" name="holaaaa (10) 1" x="2199" y="1991.7691650390625" width="301.81287990510464" height="323.24533818662167" />
+    <rounded-rectangle id="95:246" name="diablo (6) 1" x="1864" y="646" width="380" height="380" />
+    <rounded-rectangle id="95:180" name="holaaaa (10) 3" x="1260" y="1186.1278076171875" width="108.42262424103956" height="116.23913033694316" />
+    <rounded-rectangle id="95:247" name="diablo (7) 1" x="1716" y="688" width="220" height="220" />
+    <rounded-rectangle id="95:183" name="holaaaa (14) 1" x="1550" y="910" width="443" height="397" />
+    <rounded-rectangle id="95:244" name="diablo (3) 1" x="1966" y="1424.427978515625" width="555.7072198390961" height="555.7072198390961" />
+    <rounded-rectangle id="95:249" name="diablo (5) 1" x="1392.7305908203125" y="707.974853515625" width="257.0251739326245" height="257.0251739326245" />
+    <rounded-rectangle id="95:259" name="diablo 2" x="1049" y="870" width="339" height="350" />
+    <rounded-rectangle id="95:232" name="holaaaa (38) 1" x="723" y="288" width="249" height="187" />
+    <rounded-rectangle id="95:104" name="holaaaa (49) 1" x="103" y="1001" width="874" height="1240" />
+    <rounded-rectangle id="95:231" name="holaaaa (37) 2" x="2053.082763671875" y="1442" width="336.2658977508545" height="336.2658977508545" />
+    <rounded-rectangle id="95:261" name="holaaaa (10) 4" x="1296" y="1785.16943359375" width="148.47993932399913" height="159.73893952612252" />
+  </frame>
+  <frame id="366:2" name="A4 2" x="7242" y="2638" width="3508" height="2480">
+    <rounded-rectangle id="391:17" name="descarga__17_-removebg-preview 1" x="1" y="3476" width="500" height="500" />
+    <rounded-rectangle id="391:18" name="Roblox_Dabbing_Dancing_Dab_Gaming_Noob_Hq_2020_Gift_For_Gamers__Kids_Sticker___Roblox-removebg-preview 1" x="37" y="2976" width="464" height="464" />
+    <rounded-rectangle id="391:20" name="Pegatinas__Anime-removebg-preview 1" x="1765" y="3476" width="500" height="500" />
+    <rounded-rectangle id="391:22" name="descarga__20_-removebg-preview 1" x="1147" y="2569" width="486" height="513" />
+    <rounded-rectangle id="391:23" name="Pegatinas__El_Increible_Mundo_De_Gumball-removebg-preview 1" x="465" y="2991" width="500" height="500" />
+    <rounded-rectangle id="391:24" name="૮___ა_______mα𝘁e𝗋ıαl__𝟰𝘂_______𔓶𑇓_____-removebg-preview 1" x="23" y="2121" width="409" height="420" />
+    <rounded-rectangle id="391:25" name="mafalda-removebg-preview 1" x="1647" y="2583" width="500" height="500" />
+    <rounded-rectangle id="391:26" name="descarga__21_-removebg-preview 2" x="1847" y="2991" width="500" height="500" />
+    <rounded-rectangle id="391:27" name="MIKU__-removebg-preview 1" x="1326" y="3476" width="500" height="500" />
+    <rounded-rectangle id="391:28" name="descarga__22_-removebg-preview 1" x="771" y="2512" width="500" height="500" />
+    <rounded-rectangle id="391:29" name="Bloke-removebg-preview 1" x="346" y="2069" width="500" height="500" />
+    <rounded-rectangle id="391:30" name="descarga__24_-removebg-preview 1" x="-27" y="1342" width="500" height="500" />
+    <rounded-rectangle id="391:31" name="descarga__25_-removebg-preview 1" x="2080" y="3476" width="500" height="500" />
+    <rounded-rectangle id="391:32" name="Pegatinas__Avatar-removebg-preview 1" x="0" y="1754" width="420" height="460" />
+    <rounded-rectangle id="391:33" name="descarga__13_-removebg-preview 1" x="353" y="1662" width="500" height="500" />
+    <rounded-rectangle id="391:34" name="descarga__15_-removebg-preview 1" x="-17" y="2569" width="500" height="500" />
+    <rounded-rectangle id="392:35" name="Visit_TikTok_to_discover_profiles_-removebg-preview 1" x="452" y="2463" width="394" height="394" />
+    <rounded-rectangle id="392:36" name="Clash_Royale_-_Log__crying_Emote__Sticker___Clash_Royale-removebg-preview 1" x="771" y="2069" width="441" height="441" />
+    <rounded-rectangle id="392:37" name="Skeleton_Crying_Sticker-removebg-preview 1" x="883" y="2991" width="500" height="500" />
+    <rounded-rectangle id="392:38" name="descarga__28_-removebg-preview 1" x="383" y="3476" width="500" height="500" />
+    <rounded-rectangle id="392:39" name="descarga__26_-removebg-preview 1" x="1171" y="2200" width="446" height="593" />
+    <rounded-rectangle id="396:2" name="94 sin título_20260314184446 1" x="-17" y="934" width="724" height="724" />
+    <rounded-rectangle id="397:2" name="ろ____۪___̼____̷̲_ׄ____𝒫usheen_____무_-removebg-preview 1" x="715" y="1662" width="504" height="495" />
+    <rounded-rectangle id="397:3" name="NCT_MARK_-_The_Firstfruit_2nd_Official_MD_Mouse_Pad-removebg-preview 1" x="278" y="1346" width="823" height="823" />
+    <rounded-rectangle id="397:4" name="descarga__6_-removebg-preview 1" x="793" y="3488" width="523" height="478" />
+    <rounded-rectangle id="399:6" name="PINK-removebg-preview 1" x="1202" y="1793" width="600" height="349" />
+    <rounded-rectangle id="399:7" name="descarga__10_-removebg-preview 1" x="1573" y="1786" width="409" height="350" />
+    <rounded-rectangle id="399:8" name="_Wolfchan_Evil_SKZOO_-_dominATE_World_Tour_Stray_Kids_inspired__Sticker_for_Sale_by_Gabojago-removebg-preview 1" x="2146.7939453125" y="2165" width="533.5020534694195" height="533.5020534694195" />
+    <rounded-rectangle id="399:9" name="descarga__7_-removebg-preview 1" x="1944" y="1666" width="512" height="487" />
+    <rounded-rectangle id="399:10" name="feral_slimes__-removebg-preview 1" x="2110" y="2570" width="370" height="370" />
+    <rounded-rectangle id="399:11" name="descarga__9_-removebg-preview 1" x="98" y="355" width="364" height="359" />
+    <rounded-rectangle id="399:12" name="Polka_Dot_Pinback_Button__Love_You_Lots_Coquette_Badge-removebg-preview 1" x="921" y="1270" width="500" height="500" />
+    <rounded-rectangle id="399:13" name="Pink_Slime__Slime_Rancher_Sticker-removebg-preview 1" x="1382" y="1300" width="387" height="387" />
+    <rounded-rectangle id="399:14" name="смайл_для_авы-removebg-preview 1" x="412" y="461" width="489" height="478" />
+    <rounded-rectangle id="401:15" name="332 sin título_20260218113742 1" x="2015" y="1216" width="461" height="478" />
+    <rounded-rectangle id="401:20" name="332 sin título_20260218113805 1" x="1996" y="834" width="461" height="478" />
+    <rounded-rectangle id="401:18" name="332 sin título_20260218113654 1" x="715" y="711" width="456" height="473" />
+    <rounded-rectangle id="401:19" name="descarga__12_-removebg-preview 1" x="1326" y="2991" width="500" height="500" />
+    <rounded-rectangle id="403:21" name="descarga__15_-removebg-preview 2" x="851" y="413" width="500" height="500" />
+    <rounded-rectangle id="403:22" name="descarga__14_-removebg-preview 1" x="1542" y="913" width="403" height="454" />
+    <rounded-rectangle id="403:24" name="_addison_rae__Sticker_for_Sale_by_purpletooths-removebg-preview 1" x="1039" y="913" width="500" height="500" />
+    <rounded-rectangle id="403:25" name="sticker_de_flor_____-removebg-preview 1" x="1519" y="515" width="500" height="500" />
+    <rounded-rectangle id="403:26" name="Nyan_Cat-removebg-preview 1" x="1625" y="1377" width="500" height="500" />
+    <rounded-rectangle id="403:27" name="_Swag_In_Brown_Sticker-removebg-preview 1" x="2015" y="2174" width="500" height="500" />
+    <rounded-rectangle id="401:16" name="332 sin título_20260218113117 1" x="1937" y="464" width="501" height="520" />
+    <rounded-rectangle id="405:2" name="Pegatina_for_Sale_con_la_obra__El_diseño_gráfico_es_difícil__de_DesignedByMark-removebg-preview 1" x="1192" y="505" width="500" height="500" />
+  </frame>
+  <frame id="95:264" name="a4 2" x="3508" y="5276" width="3508" height="2480">
+    <rounded-rectangle id="95:198" name="image 4" x="1660.931396484375" y="3106.2744140625" width="1525.697510985472" height="1417.9313492834626" />
+    <rounded-rectangle id="95:174" name="holaaaa (12) 1" x="120.29439544677734" y="3490" width="914.8860101439059" height="1076.58569258824" />
+    <rounded-rectangle id="95:243" name="holaaaa (15) 1" x="1935" y="1445" width="585" height="530" />
+    <rounded-rectangle id="95:242" name="diablo (8) 1" x="1919" y="998" width="998" height="561" />
+    <rounded-rectangle id="95:258" name="holaaaa (17) 1" x="1479" y="369.8328552246094" width="621.9879449605942" height="667.5190037488937" />
+    <rounded-rectangle id="95:257" name="diablo (4) 1" x="885" y="768" width="768" height="849" />
+    <rounded-rectangle id="95:254" name="diablo (18) 1" x="592" y="442" width="366" height="360" />
+    <rounded-rectangle id="95:260" name="holaaaa (5) 1" x="378" y="386" width="252" height="145" />
+    <rounded-rectangle id="95:235" name="holaaaa (35) 1" x="1386" y="406" width="761" height="761" />
+    <rounded-rectangle id="95:236" name="holaaaa (33) 1" x="729" y="1109" width="581" height="581" />
+    <rounded-rectangle id="95:255" name="trebol" x="368" y="442" width="340" height="321" />
+    <rounded-rectangle id="95:256" name="holaaaa (9) 1" x="47" y="388.85986328125" width="302.56591564416885" height="287.5829277038574" />
+    <rounded-rectangle id="95:267" name="holaaaa (12) 3" x="615.006103515625" y="553.9573364257812" width="1342.0426837708364" height="1661.3539284236758" />
+    <rounded-rectangle id="95:175" name="holaaaa 1" x="1104.1094970703125" y="3097" width="1043.4627258777618" height="906.4055976867676" />
+    <rounded-rectangle id="95:234" name="holaaaa (21) 1" x="1906" y="3412" width="482" height="500" />
+    <rounded-rectangle id="95:177" name="holaaaa (6) 1" x="14" y="2484" width="411" height="411" />
+    <rounded-rectangle id="95:176" name="holaaaa (3) 1" x="-18" y="1596.4002685546875" width="661.2594611644745" height="371.31841142475605" />
+    <rounded-rectangle id="95:229" name="holaaaa (39) 1" x="47" y="3452" width="173" height="173" />
+    <rounded-rectangle id="95:178" name="holaaaa (1) 1" x="1853" y="1613.28564453125" width="1139.5576846897602" height="786.4448166191578" />
+    <rounded-rectangle id="95:230" name="holaaaa (37) 1" x="208" y="3352" width="240" height="240" />
+    <rounded-rectangle id="95:228" name="holaaaa (36) 1" x="1354" y="3452" width="552" height="552" />
+    <rounded-rectangle id="95:233" name="holaaaa (34) 1" x="2111" y="2962" width="369" height="369" />
+    <rounded-rectangle id="95:245" name="diablo (2) 1" x="2057" y="1772" width="358" height="358" />
+    <rounded-rectangle id="95:241" name="diablo (9) 1" x="1407" y="2865" width="1000" height="650" />
+    <rounded-rectangle id="95:265" name="holaaaa (49) 2" x="244.81884765625" y="1667.49755859375" width="1458.8290487527847" height="1435.795023560524" />
+  </frame>
+  <frame id="107:2" name="moodboard" x="3734" y="-192" width="832" height="499">
+    <rounded-rectangle id="107:3" name="fondo con flores" x="469" y="-8" width="378" height="305" />
+    <rounded-rectangle id="107:4" name="fondo aguaa" x="471.6452941894531" y="161.12925720214844" width="208.3145257776364" height="366.01915037490147" />
+    <rounded-rectangle id="107:5" name="fondoo" x="-1" y="276" width="298" height="223" />
+    <rounded-rectangle id="107:6" name="fondo mundo celeste" x="246" y="0" width="255" height="201" />
+    <rounded-rectangle id="107:7" name="fondo ruta" x="0" y="0" width="250" height="312" />
+    <rounded-rectangle id="107:8" name="trebol" x="159" y="38" width="142" height="134" />
+    <rounded-rectangle id="107:9" name="bola" x="21" y="274" width="76" height="76" />
+    <rounded-rectangle id="107:10" name="fondo con mundo " x="451" y="285" width="381" height="214" />
+    <rounded-rectangle id="107:11" name="mariposa" x="606" y="202" width="143" height="143" />
+    <rounded-rectangle id="107:12" name="logo paint" x="567" y="13" width="91" height="85" />
+    <rounded-rectangle id="107:13" name="cd nota musical" x="380" y="189" width="112" height="112" />
+    <rounded-rectangle id="107:14" name="cd nota musical" x="380" y="189" width="112" height="112" />
+    <rounded-rectangle id="107:15" name="reproductor" x="208" y="189" width="114" height="123" />
+    <rounded-rectangle id="107:16" name="nota musical" x="159" y="372" width="112" height="112" />
+    <rounded-rectangle id="107:17" name="compuu" x="322" y="-8" width="146" height="150" />
+    <rounded-rectangle id="107:18" name="musica" x="301" y="361" width="120" height="120" />
+    <rounded-rectangle id="107:19" name="personas" x="416" y="56" width="200" height="200" />
+    <rounded-rectangle id="107:20" name="reproductor musikk" x="430" y="357" width="142" height="54" />
+  </frame>
+  <frame id="107:21" name="fanzine " x="3508" y="-192" width="3508.0000000000005" height="2480.0000000000005">
+    <frame id="107:22" name="página 1" x="-4.547473508864641e-13" y="2631" width="877.0000000000001" height="1240">
+      <rounded-rectangle id="107:23" name="diablo (34) 1" x="127" y="762" width="812" height="812" />
+      <rounded-rectangle id="107:24" name="diablo (19) 1" x="877" y="850" width="324" height="345" />
+      <rounded-rectangle id="107:25" name="diablo (22) 1" x="805" y="-22" width="445" height="455" />
+      <rounded-rectangle id="107:26" name="holaaaa (16) 1" x="401" y="124" width="628" height="519" />
+      <rounded-rectangle id="107:27" name="compuu" x="-32" y="621" width="262" height="269" />
+      <rounded-rectangle id="107:28" name="musica" x="965" y="260" width="228" height="228" />
+      <rounded-rectangle id="107:29" name="reproductor" x="184" y="860" width="114" height="123" />
+      <rounded-rectangle id="107:30" name="image 7" x="307" y="678.6942138671875" width="192.1133513947202" height="192.2633195806609" />
+      <rounded-rectangle id="107:31" name="image 6" x="836" y="602" width="232" height="357" />
+      <rounded-rectangle id="107:32" name="reproductor musikk" x="64" y="602" width="228" height="86" />
+      <rounded-rectangle id="107:33" name="diablo (24) 1" x="492.03900146484375" y="604.64990234375" width="381.43612744740653" height="124.11400325798581" />
+      <text id="107:34" name="Equilibrio artificial" x="17" y="346" width="330" height="220" />
+      <rounded-rectangle id="107:35" name="diablo (20) 1" x="127" y="746" width="144" height="144" />
+    </frame>
+    <frame id="107:36" name="página 2" x="-3.126388037344441e-13" y="1754" width="877.0000000000001" height="1240">
+      <text id="107:37" name="La tecnología no se detiene, pero podemos cambiar su función" x="73" y="793" width="710" height="220" />
+      <rounded-rectangle id="107:38" name="holaaaa (49) 2" x="-381" y="949" width="1022" height="1534" />
+      <rounded-rectangle id="107:39" name="diablo (15) 1" x="293" y="678" width="678" height="728" />
+      <rounded-rectangle id="107:40" name="diablo (14) 1" x="1007" y="296.6185302734375" width="226.39210915859258" height="245.18369676266775" />
+      <rounded-rectangle id="107:41" name="diablo (13) 1" x="922" y="388" width="388" height="318" />
+      <rounded-rectangle id="107:42" name="holaaaa (39) 2" x="1250.7994384765625" y="294.6438903808594" width="194.59889359772205" height="194.59889359772205" />
+      <rounded-rectangle id="107:43" name="holaaaa (37) 3" x="252.45828247070312" y="265" width="267.1509583534744" height="267.1509583534744" />
+      <rounded-rectangle id="107:44" name="image 5" x="350" y="841" width="377" height="270" />
+      <rounded-rectangle id="107:45" name="holaaaa (38) 2" x="582" y="877" width="249" height="187" />
+      <rounded-rectangle id="107:46" name="holaaaa (20) 1" x="752" y="863" width="431" height="451" />
+    </frame>
+    <frame id="107:47" name="página 3" x="-1.4210854715202004e-13" y="877" width="877" height="1240">
+      <rounded-rectangle id="107:48" name="holaaaa (43) 1" x="752" y="1051" width="1225" height="787" />
+      <rounded-rectangle id="107:49" name="holaaaa (40) 1" x="343" y="1051" width="871" height="1023" />
+      <rounded-rectangle id="107:50" name="holaaaa (42) 1" x="-140" y="615" width="819" height="819" />
+      <rounded-rectangle id="107:51" name="holaaaa (42) 2" x="-160" y="974" width="650" height="650" />
+      <rounded-rectangle id="107:52" name="holaaaa (47) 1" x="-65" y="607" width="427" height="569" />
+      <rounded-rectangle id="107:53" name="holaaaa (44) 1" x="449" y="180" width="187" height="187" />
+      <rounded-rectangle id="107:54" name="holaaaa (44) 3" x="343" y="543" width="106" height="106" />
+      <rounded-rectangle id="107:55" name="holaaaa (44) 2" x="712" y="165" width="124" height="124" />
+      <rounded-rectangle id="107:56" name="holaaaa (44) 4" x="559" y="473" width="124" height="124" />
+      <rounded-rectangle id="107:57" name="holaaaa (26) 1" x="738" y="78" width="493" height="434" />
+      <text id="107:58" name="El sistema restaura" x="110" y="862" width="319" height="220" />
+      <rounded-rectangle id="107:59" name="holaaaa (48) 1" x="150" y="289" width="247" height="371" />
+      <rounded-rectangle id="107:60" name="holaaaa (41) 1" x="24" y="274" width="217" height="217" />
+      <rounded-rectangle id="107:61" name="holaaaa (45) 1" x="486" y="596" width="114" height="102" />
+      <rounded-rectangle id="107:62" name="holaaaa (45) 2" x="462" y="381" width="114" height="102" />
+      <rounded-rectangle id="107:63" name="holaaaa (45) 3" x="585" y="286" width="114" height="102" />
+    </frame>
+    <frame id="107:64" name="página 4" x="0" y="0" width="877" height="1240">
+      <rounded-rectangle id="107:65" name="holaaaa (12) 1" x="-461" y="1320" width="1534" height="1506" />
+      <rounded-rectangle id="107:66" name="holaaaa 1" x="656" y="877" width="877" height="584" />
+      <rounded-rectangle id="107:67" name="holaaaa (3) 1" x="339" y="514" width="308" height="633" />
+      <rounded-rectangle id="107:68" name="holaaaa (6) 1" x="578" y="514" width="411" height="411" />
+      <rounded-rectangle id="107:69" name="holaaaa (1) 1" x="292" y="423" width="607" height="1047" />
+      <rounded-rectangle id="107:70" name="holaaaa (10) 1" x="2.842170943040401e-14" y="811.7692260742188" width="301.81287990510464" height="323.24533818662167" />
+      <rounded-rectangle id="107:71" name="holaaaa (10) 3" x="428" y="146.12783813476562" width="108.42262424103956" height="116.23913033694294" />
+      <rounded-rectangle id="107:72" name="holaaaa (10) 2" x="632" y="538.1693725585938" width="148.47993932399913" height="159.73893952612252" />
+      <text id="107:73" name="El sistema se autorregula" x="174" y="423" width="428" height="220" />
+      <rounded-rectangle id="107:74" name="holaaaa (14) 1" x="831" y="359" width="443" height="397" />
+    </frame>
+    <frame id="107:75" name="página 5" x="1240" y="2631" width="877.0000000000001" height="1240">
+      <rounded-rectangle id="107:76" name="image 4" x="179.8600616455078" y="-463.007568359375" width="1521.0075792679927" height="1171.078015420324" />
+      <rounded-rectangle id="107:77" name="diablo (28) 1" x="615" y="297" width="311" height="311" />
+      <rounded-rectangle id="107:78" name="holaaaa (30) 1" x="-110" y="79.1057357788086" width="551.3003633022308" height="551.3003633022308" />
+      <rounded-rectangle id="107:79" name="diablo (26) 1" x="431" y="855" width="375" height="255" />
+      <rounded-rectangle id="107:80" name="holaaaa (18) 1" x="620" y="564" width="436" height="504" />
+      <rounded-rectangle id="107:81" name="holaaaa (29) 1" x="927.7932739257812" y="579" width="281.6686505394755" height="281.6686505394755" />
+      <rounded-rectangle id="107:82" name="holaaaa (28) 1" x="701.0374755859375" y="821.71142578125" width="195.58043515464647" height="207.53566588364743" />
+      <rounded-rectangle id="107:83" name="holaaaa (32) 1" x="983" y="13" width="231" height="231" />
+      <text id="107:84" name="La materia se recrea" x="305" y="812" width="428" height="220" />
+      <rounded-rectangle id="107:85" name="diablo (32) 1" x="771" y="754.0093994140625" width="391.55900763113914" height="391.55900763113914" />
+      <rounded-rectangle id="107:86" name="diablo (27) 1" x="967" y="461" width="275" height="275" />
+      <rounded-rectangle id="107:87" name="diablo (31) 1" x="1019" y="322" width="247" height="247" />
+      <rounded-rectangle id="107:88" name="diablo (29) 1" x="1122" y="480" width="118" height="118" />
+      <rounded-rectangle id="107:89" name="diablo (30) 1" x="921" y="927" width="268" height="310" />
+    </frame>
+    <frame id="107:90" name="página 6" x="1240" y="1754" width="877.0000000000001" height="1240">
+      <rounded-rectangle id="107:91" name="holaaaa (49) 1" x="-28" y="877" width="1022" height="1534" />
+      <rounded-rectangle id="107:92" name="holaaaa (36) 1" x="42" y="607" width="552" height="552" />
+      <rounded-rectangle id="107:93" name="holaaaa (39) 1" x="295" y="210" width="173" height="173" />
+      <rounded-rectangle id="107:94" name="holaaaa (37) 1" x="42" y="243" width="240" height="240" />
+      <rounded-rectangle id="107:95" name="holaaaa (37) 2" x="1045.082763671875" y="877" width="336.2658977508545" height="336.2658977508545" />
+      <rounded-rectangle id="107:96" name="holaaaa (38) 1" x="433" y="896" width="249" height="187" />
+      <rounded-rectangle id="107:97" name="holaaaa (34) 1" x="295" y="673" width="369" height="369" />
+      <rounded-rectangle id="107:98" name="holaaaa (21) 1" x="11" y="845" width="482" height="500" />
+      <rounded-rectangle id="107:99" name="holaaaa (35) 1" x="664" y="-137" width="761" height="761" />
+      <rounded-rectangle id="107:100" name="holaaaa (33) 1" x="808" y="566" width="581" height="581" />
+      <text id="107:101" name="Todo se reutiliza" x="664" y="520" width="553" height="69" />
+    </frame>
+    <frame id="107:102" name="página 7" x="1240" y="877" width="877" height="1240">
+      <text id="107:103" name="La vida se preserva" x="161" y="628" width="428" height="220" />
+      <rounded-rectangle id="107:104" name="diablo (9) 1" x="468" y="921" width="1000" height="650" />
+      <rounded-rectangle id="107:105" name="diablo (8) 1" x="679" y="998" width="998" height="561" />
+      <rounded-rectangle id="107:106" name="holaaaa (15) 1" x="410" y="684" width="585" height="530" />
+      <rounded-rectangle id="107:107" name="diablo (3) 1" x="-82" y="245" width="396" height="396" />
+      <rounded-rectangle id="107:108" name="diablo (2) 1" x="882" y="399" width="358" height="358" />
+      <rounded-rectangle id="107:109" name="diablo (6) 1" x="144" y="618" width="380" height="380" />
+      <rounded-rectangle id="107:110" name="diablo (7) 1" x="68" y="220" width="220" height="220" />
+      <rounded-rectangle id="107:111" name="diablo (7) 2" x="296" y="853" width="136" height="136" />
+      <rounded-rectangle id="107:112" name="diablo (5) 1" x="273.8692932128906" y="19.836200714111328" width="257.0251739326245" height="257.0251739326245" />
+      <rounded-rectangle id="107:113" name="diablo (1) 1" x="409.714111328125" y="807.7052612304688" width="620.9736407995224" height="615.7141016125679" />
+    </frame>
+    <frame id="107:114" name="página 8" x="1240" y="0" width="877" height="1240">
+      <rounded-rectangle id="107:115" name="holaaaa (12) 2" x="-436.4258117675781" y="-21.742101669311523" width="2032.4799319969316" height="2047.93156036656" />
+      <rounded-rectangle id="107:116" name="diablo (18) 1" x="600" y="396" width="366" height="360" />
+      <rounded-rectangle id="107:117" name="trebol" x="197" y="577" width="340" height="321" />
+      <rounded-rectangle id="107:118" name="holaaaa (9) 1" x="-58" y="249.85986328125" width="302.56591564416885" height="287.5829277038574" />
+      <rounded-rectangle id="107:119" name="diablo (4) 1" x="22" y="920" width="768" height="849" />
+      <rounded-rectangle id="107:120" name="holaaaa (17) 1" x="662" y="858" width="420" height="532" />
+      <rounded-rectangle id="107:121" name="diablo 2" x="272" y="277" width="339" height="350" />
+      <rounded-rectangle id="107:122" name="holaaaa (5) 1" x="181" y="747" width="252" height="145" />
+      <rounded-rectangle id="107:123" name="holaaaa (10) 4" x="1050" y="721.1693725585938" width="148.47993932399913" height="159.73893952612252" />
+      <text id="107:124" name="El futuro se diseña hoy" x="1020" y="438" width="428" height="220" />
+    </frame>
+  </frame>
+  <rounded-rectangle id="107:130" name="holaaaa (23) 1" x="3755" y="647" width="142" height="158" />
+  <rounded-rectangle id="107:139" name="holaaaa (13) 1" x="4161" y="435" width="187" height="182" />
+  <rounded-rectangle id="107:140" name="holaaaa (19) 1" x="4173" y="637" width="134" height="171" />
+  <rounded-rectangle id="107:141" name="holaaaa (22) 1" x="3961" y="435" width="138" height="175" />
+  <rounded-rectangle id="107:142" name="holaaaa (24) 1" x="3969" y="644" width="131" height="157" />
+  <rounded-rectangle id="107:144" name="holaaaa (25) 1" x="3755" y="435" width="148" height="182" />
+  <section id="372:2" name="Moodboards" x="-6845" y="-192" width="6569" height="4698">
+    <frame id="372:3" name="mood vivi " x="190" y="311" width="1920" height="1080">
+      <rounded-rectangle id="372:4" name="paradise-island-beach-tropical-landscape-of-summer-scenic-sea-sand-sky-with-palm-trees-luxury-travel-vacation-destination-exotic-beach-landscape-amazing-nature-relax-freedom-nature-template-photo 1" x="1600" y="855" width="320" height="225" />
+      <rounded-rectangle id="372:5" name="Club-de-Playa-scaled 1" x="1600" y="602" width="320" height="254" />
+      <rounded-rectangle id="372:6" name="Coldplay 1" x="0" y="0" width="381" height="244" />
+      <rounded-rectangle id="372:7" name="360_F_435606616_TSGTXV5cm4hWDOJEIUttsxAaBKSv3BnM 1" x="1117" y="751" width="510" height="340" />
+      <rounded-rectangle id="372:8" name="image 74" x="0" y="244" width="299" height="177" />
+      <rounded-rectangle id="372:9" name="agenda-recitales 1" x="299" y="223" width="279" height="186" />
+      <rounded-rectangle id="372:10" name="image 75" x="578" y="222" width="324" height="182" />
+      <rounded-rectangle id="372:11" name="510STOWASML._UL500_ 1" x="1311" y="0" width="289" height="289" />
+      <rounded-rectangle id="372:12" name="b56ae24ac899cdd89d468cc9074b4a26 1" x="1600" y="0" width="320" height="320" />
+      <rounded-rectangle id="372:13" name="7248-original 3" x="1582" y="320" width="338" height="177" />
+      <rounded-rectangle id="372:14" name="image 84" x="1200" y="289" width="400" height="240" />
+      <rounded-rectangle id="372:15" name="diseno-interiores 1" x="977" y="0" width="334" height="223" />
+      <rounded-rectangle id="372:16" name="64277a5a4bd1340f3521e494e2f24cf1 1" x="1200" y="176" width="118" height="156" />
+      <rounded-rectangle id="372:17" name="44d447462ee2ba7980bf8d8b484a8336 1" x="1655" y="207" width="93" height="150" />
+      <rounded-rectangle id="372:18" name="coleccion-productos-maquillaje-belleza_23-2148620012 1" x="902" y="222" width="298" height="205" />
+      <rounded-rectangle id="372:19" name="cocina-madera-estudio-nualart-65d883cc0c775 1" x="775" y="0" width="277" height="222" />
+      <rounded-rectangle id="372:20" name="soda-stereo 1" x="376" y="0" width="399" height="223" />
+      <rounded-rectangle id="372:21" name="aceitamos-reservas-de 1" x="1291" y="529" width="309" height="232" />
+      <rounded-rectangle id="372:22" name="tips-para-cuidar-la-linea-para-salir-a-restaurantes 1" x="1600" y="497" width="320" height="105" />
+      <rounded-rectangle id="372:23" name="MIDDAY_NAPS-1.width-1920 1" x="1117" y="529" width="174" height="232" />
+      <rounded-rectangle id="372:24" name="43566 1" x="345" y="204" width="62" height="62" />
+      <rounded-rectangle id="372:25" name="156462 1" x="817" y="427" width="300" height="163" />
+      <rounded-rectangle id="372:26" name="flying-airplane-isolated-on-background-3d-rendering-illustration-free-png 1" x="1637" y="846.2860107421875" width="299.80166018348064" height="160.5100954426257" />
+      <rounded-rectangle id="372:27" name="gettyimages-1775780448-66cc8e82ec23a 1" x="0" y="421" width="292" height="292" />
+      <rounded-rectangle id="372:28" name="MV5BYTVjNWVhYTctMGJkMS00NWFjLWE2N2QtNmQ1Y2FhZDFkNzUwXkEyXkFqcGc@._V1_FMjpg_UX1000_ 1" x="-3" y="713" width="295" height="408" />
+      <rounded-rectangle id="372:29" name="doberman 1" x="292" y="409" width="235" height="327" />
+      <rounded-rectangle id="372:30" name="image 85" x="527" y="404" width="375" height="250" />
+      <rounded-rectangle id="372:31" name="image 86" x="1117" y="427" width="83" height="102" />
+      <rounded-rectangle id="372:32" name="jadore 1" x="552" y="445" width="62" height="173" />
+      <rounded-rectangle id="372:33" name="image 77" x="369" y="468.0941162109375" width="28.862613688974307" height="28.337719181070725" />
+      <rounded-rectangle id="372:34" name="Packshot_Produit_Desktop_KJM_EDP 1" x="698" y="431" width="115" height="202" />
+      <rounded-rectangle id="372:35" name="image 72" x="1550" y="722" width="129" height="129" />
+      <rounded-rectangle id="372:36" name="—Pngtree—pink butterfly watercolor butterfly butterfly_14534800 1" x="1180.883544921875" y="346" width="145.47218307590356" height="145.472183075904" />
+      <rounded-rectangle id="372:37" name="Netflix-Symbol 1" x="902" y="590" width="215" height="215" />
+      <rounded-rectangle id="372:38" name="3TNZDZYIDVEI5EPMK4SJO4YZNU 1" x="292" y="736" width="235" height="176" />
+      <rounded-rectangle id="372:39" name="termo-stanley-negro-original 1" x="527" y="851" width="270" height="270" />
+      <rounded-rectangle id="372:40" name="descarga__11_-removebg-preview 1" x="1350" y="290" width="59" height="84" />
+      <rounded-rectangle id="372:41" name="7d44a16213f2393ea68afb37afa4231b 1" x="797" y="805" width="320" height="275" />
+      <rounded-rectangle id="372:42" name="c_donweb_140222_r 1" x="527" y="654" width="375" height="197" />
+      <rounded-rectangle id="372:43" name="Adidas_logo 1" x="1025" y="1015" width="81" height="54" />
+      <rounded-rectangle id="372:44" name="image 81" x="843" y="710" width="129" height="164" />
+      <rounded-rectangle id="372:45" name="600x400_cristina-fernandez-kirchner-mbito-1118939-135240 1" x="292" y="912" width="235" height="169" />
+      <rounded-rectangle id="372:46" name="peron 1" x="275.8869323730469" y="854.0419311523438" width="74.49716062408879" height="115.01296993595429" />
+      <rounded-rectangle id="372:47" name="champagne-5-4f714bd8a75907f57d17746489082001-640-0 1" x="627" y="416" width="97" height="231" />
+      <rounded-rectangle id="372:48" name="kenzo-amour-edp-perfume-cologne-554027 1" x="808" y="397" width="79" height="264" />
+      <rounded-rectangle id="372:49" name="248248-800-auto-removebg-preview 1" x="490" y="767" width="68" height="145" />
+    </frame>
+    <frame id="372:50" name="mood whooo" x="190" y="1809" width="1920" height="1080">
+      <rounded-rectangle id="372:51" name="image 93" x="1498" y="553" width="422" height="267" />
+      <rounded-rectangle id="372:52" name="image 89" x="1626" y="294" width="294" height="267" />
+      <rounded-rectangle id="372:53" name="image 92" x="1626" y="0" width="294" height="294" />
+      <rounded-rectangle id="372:54" name="image 94" x="884" y="1" width="475" height="251" />
+      <rounded-rectangle id="372:55" name="image 90" x="1303" y="0" width="323" height="325" />
+      <rounded-rectangle id="372:56" name="image 126" x="817" y="251" width="498" height="166" />
+      <rounded-rectangle id="372:57" name="image 119" x="546" y="477" width="227" height="227" />
+      <rounded-rectangle id="372:58" name="image 127" x="811" y="245" width="522" height="232" />
+      <rounded-rectangle id="372:59" name="image 100" x="188" y="369" width="358" height="268" />
+      <rounded-rectangle id="372:60" name="image 88" x="1303" y="325" width="334" height="306" />
+      <rounded-rectangle id="372:61" name="image 116" x="948" y="807" width="411" height="273" />
+      <rounded-rectangle id="372:62" name="image 107" x="1248" y="589" width="250" height="269" />
+      <rounded-rectangle id="372:63" name="image 111" x="948" y="623" width="300" height="225" />
+      <rounded-rectangle id="372:64" name="image 121" x="1143" y="379" width="258" height="258" />
+      <rounded-rectangle id="372:65" name="image 124" x="308" y="838" width="317" height="247" />
+      <rounded-rectangle id="372:66" name="image 95" x="0" y="748" width="308" height="332" />
+      <rounded-rectangle id="372:67" name="image 125" x="960" y="676" width="250" height="187" />
+      <rounded-rectangle id="372:68" name="image 108" x="1359" y="802" width="278" height="278" />
+      <rounded-rectangle id="372:69" name="image 122" x="628" y="844" width="328" height="236" />
+      <rounded-rectangle id="372:70" name="image 128" x="422" y="0" width="313" height="367" />
+      <rounded-rectangle id="372:71" name="image 102" x="1" y="268" width="483" height="111" />
+      <rounded-rectangle id="372:72" name="image 104" x="0" y="379" width="253" height="369" />
+      <rounded-rectangle id="372:73" name="image 101" x="230" y="609" width="235" height="235" />
+      <rounded-rectangle id="372:74" name="image 129" x="687" y="0" width="214" height="245" />
+      <rounded-rectangle id="372:75" name="image 115" x="546" y="226" width="265" height="251" />
+      <rounded-rectangle id="372:76" name="image 96" x="756" y="404" width="407" height="272" />
+      <rounded-rectangle id="372:77" name="image 109" x="1643" y="820" width="260" height="260" />
+      <rounded-rectangle id="372:78" name="image 112" x="466" y="262" width="464" height="261" />
+      <rounded-rectangle id="372:79" name="PERROS" x="357" y="496" width="478" height="388" />
+      <rounded-rectangle id="372:80" name="image 118" x="1183" y="784" width="127" height="128" />
+      <rounded-rectangle id="372:81" name="viciousbee 1" x="1019" y="110" width="271" height="200" />
+      <rounded-rectangle id="372:82" name="play-removebg-preview 1" x="756" y="404" width="290" height="272" />
+      <rounded-rectangle id="372:83" name="image 105" x="180" y="506" width="146" height="146" />
+    </frame>
+    <frame id="372:84" name="mood milla uwu" x="2330" y="311" width="1920" height="1080">
+      <rounded-rectangle id="372:85" name="stay_weird_dont_change 1" x="208.00048828125" y="0" width="271.4897155761719" height="214.2367706298828" />
+      <rounded-rectangle id="372:86" name="FRI(END)S ✅💜 1" x="522.860107421875" y="814.7044677734375" width="168.22434997558594" height="106.32727813720703" />
+      <rounded-rectangle id="372:87" name="Pink and yellow stripes 1" x="514.6276245117188" y="921.0579223632812" width="176.41567993164062" height="158.43807983398438" />
+      <rounded-rectangle id="372:88" name="Pink and yellow stripes 2" x="686.843017578125" y="921.0579223632812" width="176.41567993164062" height="158.43807983398438" />
+      <rounded-rectangle id="372:89" name="Pink and yellow stripes 3" x="770.3469848632812" y="921.0579223632812" width="176.41567993164062" height="158.43807983398438" />
+      <rounded-rectangle id="372:90" name="descarga (17) 1" x="208.00048828125" y="214.21917724609375" width="166.61984252929688" height="165.71429443359375" />
+      <rounded-rectangle id="372:91" name="descarga (49) 1" x="1036.986083984375" y="535.1276245117188" width="381.0578918457031" height="223.96389770507812" />
+      <rounded-rectangle id="372:92" name="descarga (18) 1" x="690.3709716796875" y="257.2309265136719" width="339.746826171875" height="271.99969482421875" />
+      <rounded-rectangle id="372:93" name="descarga (19) 1" x="1370.6640625" y="0.00012422341387718916" width="340.73431396484375" height="340.73431396484375" />
+      <rounded-rectangle id="372:94" name="ʚ dollybiin ɞ 1" x="890.9808349609375" y="0.00012422341387718916" width="265.631591796875" height="265.631591796875" />
+      <rounded-rectangle id="372:95" name="descarga (30) 1" x="1156.6123046875" y="0.00012422341387718916" width="214.23097229003906" height="120.7959976196289" />
+      <rounded-rectangle id="372:96" name="descarga (31) 1" x="1156.6123046875" y="117.27448272705078" width="214.2190399169922" height="214.2190399169922" />
+      <rounded-rectangle id="372:97" name="descarga (33) 1" x="479.51312255859375" y="0.00012422341387718916" width="411.51898193359375" height="257.1993713378906" />
+      <rounded-rectangle id="372:98" name="♡ (1) 1" x="1418.5487060546875" y="786.1419067382812" width="293.35406494140625" height="293.35406494140625" />
+      <rounded-rectangle id="372:99" name="fortnite pink logo 1" x="523.364990234375" y="480.6907043457031" width="167.00685119628906" height="167.00685119628906" />
+      <rounded-rectangle id="372:100" name="duh! widget 1" x="208.00048828125" y="380.04986572265625" width="166.50279235839844" height="100.64094543457031" />
+      <rounded-rectangle id="372:101" name="descarga (40) 1" x="1030.09912109375" y="331.4935302734375" width="259.23248291015625" height="203.6455535888672" />
+      <rounded-rectangle id="372:102" name="descarga (41) 1" x="1418.0439453125" y="535.1276245117188" width="293.35406494140625" height="252.6944580078125" />
+      <rounded-rectangle id="372:103" name="#girlblogger #girlblog #girlblogging #lanadelrey #lizzygrant #funny #relatable #fyp #addisonrae #headphoneson 1" x="374.50360107421875" y="214.21917724609375" width="315.8829650878906" height="266.4591064453125" />
+      <rounded-rectangle id="372:104" name="Nintendo Switch Lite - Coral 1" x="1010.1041259765625" y="257.2309265136719" width="187.7657012939453" height="80.007080078125" />
+      <rounded-rectangle id="372:105" name="𝙉𝘾𝙏 1" x="208.00048828125" y="480.6907043457031" width="315.4014587402344" height="236.87294006347656" />
+      <rounded-rectangle id="372:106" name="꒰ dee ྀི ꒱ (@icingfwrills) on X 1" x="690.3709716796875" y="529.2471313476562" width="244.31997680664062" height="248.63540649414062" />
+      <rounded-rectangle id="372:107" name="PINK SUNRISE PALMTREE 🌺🤍 1" x="523.364990234375" y="647.6976928710938" width="167.00685119628906" height="167.00685119628906" />
+      <rounded-rectangle id="372:108" name="descarga (44) 1" x="208.00048828125" y="717.5919799804688" width="188.0087127685547" height="188.0087127685547" />
+      <rounded-rectangle id="372:109" name="http___weheartit_com_entry_224176043 1" x="396.0091552734375" y="717.5919799804688" width="127.36836242675781" height="226.46096801757812" />
+      <rounded-rectangle id="372:110" name="http___weheartit_com_entry_224176043 2" x="277.55963134765625" y="905.6005859375" width="237.069091796875" height="173.7274627685547" />
+      <rounded-rectangle id="372:111" name="FONDO_PS2_GIRLD-removebg-preview 1" x="208.00048828125" y="844.9472045898438" width="416.6178894042969" height="234.58213806152344" />
+      <rounded-rectangle id="372:112" name="descarga (45) 1" x="1503.686767578125" y="340.7344055175781" width="208.3840789794922" height="196.70249938964844" />
+      <rounded-rectangle id="372:113" name="descarga (46) 1" x="934.665771484375" y="624.8475341796875" width="233.87681579589844" height="234.04481506347656" />
+      <rounded-rectangle id="372:114" name="descarga (22) 1" x="919.8801879882812" y="524.5425415039062" width="117.11544036865234" height="116.59337615966797" />
+      <rounded-rectangle id="372:115" name="descarga (20) 1" x="989.7732543945312" y="680.1244506835938" width="123.65898895263672" height="123.65898895263672" />
+      <rounded-rectangle id="372:116" name="𒋖 🃏 [ 魔法公主 ] 𝚁̵𝙾̵𝚂̵𝙴̵ꁝ͟ꏂ͟ꋬ͟ꋪ͟꓄͟ꇙ ⣀ ✬ 1" x="690" y="778" width="230" height="244" />
+      <rounded-rectangle id="372:117" name="descarga__21_-removebg-preview 1" x="653.912841796875" y="498.3324279785156" width="162.9304962158203" height="65.87963104248047" />
+      <rounded-rectangle id="372:118" name="descarga (47) 1" x="934.665771484375" y="858.8924560546875" width="176.53330993652344" height="220.6666259765625" />
+      <rounded-rectangle id="372:119" name="♡♡♡ 1" x="1289.344482421875" y="331.15753173828125" width="214.4915313720703" height="204.53480529785156" />
+      <rounded-rectangle id="372:120" name="roblox icon Y2K bling 1" x="1327.6529541015625" y="285.45745849609375" width="86.35968017578125" height="83.67143249511719" />
+      <rounded-rectangle id="372:121" name="Just_Dance__series_-removebg-preview 1" x="1503.732177734375" y="693.0617065429688" width="189.35284423828125" height="189.35284423828125" />
+      <rounded-rectangle id="372:122" name="1_Telegram_Sticker___from__My_Little_Pony__pack-removebg-preview 1" x="544.53466796875" y="690.0374755859375" width="124.6670913696289" height="124.6670913696289" />
+      <rounded-rectangle id="372:123" name="descarga__32_-removebg-preview 1" x="479.51312255859375" y="24.362323760986328" width="411.4844665527344" height="165.4883270263672" />
+      <rounded-rectangle id="372:124" name="Hot_N_Cold-removebg-preview 1" x="665.1705322265625" y="828.8176879882812" width="193.3851776123047" height="193.3851776123047" />
+      <rounded-rectangle id="372:125" name="Pink_Slime-removebg-preview 1" x="722.7982177734375" y="641.1451416015625" width="83.67143249511719" height="83.67143249511719" />
+      <rounded-rectangle id="372:126" name="flowers-removebg-preview 1" x="1615.4617919921875" y="983.0554809570312" width="96.44056701660156" height="96.44056701660156" />
+      <rounded-rectangle id="372:127" name="Muffin time! 1" x="1111.247802734375" y="903.7474365234375" width="307.2907409667969" height="176.25259399414062" />
+      <rounded-rectangle id="372:128" name="Does Jungwoo know❔ 1" x="1168.541748046875" y="757.0753784179688" width="252.5016632080078" height="146.69143676757812" />
+      <rounded-rectangle id="372:129" name="ᜆ____VanyaNation__________w4g__SWAG_-removebg-preview 1" x="572.42431640625" y="939.7075805664062" width="104.33727264404297" height="104.33727264404297" />
+      <rounded-rectangle id="372:130" name="엔시티-removebg-preview 1" x="396.0091552734375" y="726.4967041015625" width="127.35533142089844" height="127.35533142089844" />
+      <rounded-rectangle id="372:131" name="!! _3 1" x="0" y="0" width="208" height="208" />
+      <rounded-rectangle id="372:132" name="Cherry Leaves Inside - Image Texture 1" x="1711" y="0" width="209" height="209" />
+      <rounded-rectangle id="372:133" name="flufflepuff icon 1" x="1712" y="914" width="208" height="166" />
+      <rounded-rectangle id="372:134" name="⋆ ˚｡⋆౨ৎ˚ 1" x="0" y="871" width="208" height="209" />
+      <rounded-rectangle id="372:135" name="descarga (5) 1" x="0" y="622" width="208" height="132" />
+      <rounded-rectangle id="372:136" name="descarga (7) 1" x="0" y="754" width="208" height="120" />
+      <rounded-rectangle id="372:137" name="Brown heart!! 𐚁๋࣭⭑ֶָ֢ 1" x="1711" y="353" width="209" height="209" />
+      <rounded-rectangle id="372:138" name="Brown heart!! 𐚁๋࣭⭑ֶָ֢ 2" x="1711" y="353" width="209" height="209" />
+      <rounded-rectangle id="372:139" name="☆ 1" x="1711" y="556" width="209" height="209" />
+      <rounded-rectangle id="372:140" name="descarga (2) 1" x="1711" y="208" width="209" height="147" />
+      <rounded-rectangle id="372:141" name="descarga (23) 2" x="1608" y="494" width="171" height="98" />
+      <rounded-rectangle id="372:142" name="𝐌𝐀𝐍𝐈𝐀𝐂_-removebg-preview 1" x="1083" y="794" width="111" height="131" />
+      <rounded-rectangle id="372:143" name="89e628d5c71f3424d67b3f01cad18645 1" x="1711" y="765" width="209" height="149" />
+      <rounded-rectangle id="372:144" name="descarga (4) 1" x="0" y="417" width="208" height="205" />
+      <rounded-rectangle id="372:145" name="descarga (1) 1" x="0" y="208" width="209" height="209" />
+      <rounded-rectangle id="372:146" name="Pink and Red Modern Fashion Valentine&#39;s Day outfit Instagram Post 1" x="1365" y="730" width="94" height="95" />
+    </frame>
+    <frame id="372:147" name="mood fermin" x="4470" y="311" width="1920" height="1080">
+      <rounded-rectangle id="372:148" name="imagen 60" x="102" y="0" width="84" height="58" />
+      <rounded-rectangle id="372:149" name="imagen 59" x="100" y="58" width="88" height="62" />
+      <rounded-rectangle id="372:150" name="imagen 58" x="0" y="120" width="91" height="135" />
+      <rounded-rectangle id="372:151" name="imagen 57" x="89" y="120" width="91" height="126" />
+      <rounded-rectangle id="372:152" name="imagen 56" x="278" y="251" width="193" height="142" />
+      <rounded-rectangle id="372:153" name="imagen 47" x="370" y="881" width="108" height="93" />
+      <rounded-rectangle id="372:154" name="imagen 50" x="0" y="489" width="199" height="284" />
+      <rounded-rectangle id="372:155" name="imagen 51" x="135" y="403" width="233" height="291" />
+      <rounded-rectangle id="372:156" name="imagen 45" x="1185" y="235" width="164" height="92" />
+      <rounded-rectangle id="372:157" name="imagen 43" x="1062" y="334" width="130" height="87" />
+      <rounded-rectangle id="372:158" name="imagen 36" x="135" y="694" width="171" height="242" />
+      <rounded-rectangle id="372:159" name="imagen 23" x="617" y="203" width="207" height="286" />
+      <rounded-rectangle id="372:160" name="imagen 39" x="1560" y="794" width="71" height="71" />
+      <rounded-rectangle id="372:161" name="WhatsApp Image 2026-04-16 at 13.201231231231231.09 1" x="1204" y="911" width="87" height="100" />
+      <rounded-rectangle id="372:162" name="WhatsApp Image 2026-04-16 at 13.20.11231231313123123 1" x="1012" y="928" width="122" height="152" />
+      <rounded-rectangle id="372:163" name="imagen 25" x="306" y="521" width="319" height="195" />
+      <rounded-rectangle id="372:164" name="imagen 35" x="187" y="243" width="126" height="178" />
+      <rounded-rectangle id="372:165" name="imagen 34" x="1387.030029296875" y="500" width="158.38301224329905" height="177.9419525711255" />
+      <rounded-rectangle id="372:166" name="1749623483613809 1" x="1185" y="495" width="219" height="219" />
+      <rounded-rectangle id="372:167" name="imagen 31" x="1062" y="492" width="143" height="215" />
+      <rounded-rectangle id="372:168" name="imagen 30" x="910" y="583" width="152" height="152" />
+      <rounded-rectangle id="372:169" name="imagen 28" x="975" y="707" width="320" height="204" />
+      <rounded-rectangle id="372:170" name="imagen 29" x="793" y="705" width="269" height="178" />
+      <rounded-rectangle id="372:171" name="imagen 1" x="0" y="0" width="108" height="120" />
+      <rounded-rectangle id="372:172" name="imagen 2" x="181" y="0" width="230" height="251" />
+      <rounded-rectangle id="372:173" name="imagen 4" x="617" y="0" width="206" height="206" />
+      <rounded-rectangle id="372:174" name="imagen 6" x="0" y="244" width="187" height="277" />
+      <rounded-rectangle id="372:175" name="imagen 14" x="822" y="0" width="220" height="220" />
+      <rounded-rectangle id="372:176" name="imagen 15" x="1036" y="0" width="182" height="250" />
+      <rounded-rectangle id="372:177" name="imagen 16" x="1213" y="0" width="167" height="250" />
+      <rounded-rectangle id="372:178" name="imagen 17" x="1378" y="0" width="155" height="155" />
+      <rounded-rectangle id="372:179" name="imagen 19" x="436" y="960" width="120" height="120" />
+      <rounded-rectangle id="372:180" name="imagen 3" x="411" y="0" width="206" height="304" />
+      <rounded-rectangle id="372:181" name="imagen 7" x="312" y="393" width="130" height="130" />
+      <rounded-rectangle id="372:182" name="imagen 5" x="1629" y="794" width="134" height="134" />
+      <rounded-rectangle id="372:183" name="imagen 21" x="556" y="967" width="113" height="113" />
+      <rounded-rectangle id="372:184" name="GERSON ET 1" x="1062" y="250" width="124" height="106" />
+      <rounded-rectangle id="372:185" name="GjcydYYWkAA284w 1" x="823" y="218" width="239" height="221" />
+      <rounded-rectangle id="372:186" name="jonkler moshroom 1" x="912" y="436" width="150" height="155" />
+      <rounded-rectangle id="372:187" name="imagen 26" x="1533" y="0" width="204" height="204" />
+      <rounded-rectangle id="372:188" name="imagen 27" x="1719" y="0" width="201" height="251" />
+      <rounded-rectangle id="372:189" name="imagen 18" x="1528" y="203" width="392" height="218" />
+      <rounded-rectangle id="372:190" name="imagen 24" x="418" y="660" width="431" height="243" />
+      <rounded-rectangle id="372:191" name="imagen 8" x="625" y="428" width="287" height="231" />
+      <rounded-rectangle id="372:192" name="imagen 20" x="441" y="295" width="184" height="226" />
+      <rounded-rectangle id="372:193" name="imagen 10" x="0" y="935" width="257" height="145" />
+      <rounded-rectangle id="372:194" name="imagen 13" x="577" y="861" width="106" height="106" />
+      <rounded-rectangle id="372:195" name="WhatsApp Image 2025-02-05 at 10.29.35 1" x="1347" y="149" width="206" height="356" />
+      <rounded-rectangle id="372:196" name="20220915_181924 1" x="1750" y="568" width="170" height="226" />
+      <rounded-rectangle id="372:197" name="imagen 32" x="1545" y="566" width="207" height="228" />
+      <rounded-rectangle id="372:198" name="photomode_17092025_024526 1" x="1397" y="654" width="148" height="140" />
+      <rounded-rectangle id="372:199" name="WhatsApp Image 2025-11-08 at 01.35.59 1" x="1771" y="418" width="149" height="150" />
+      <rounded-rectangle id="372:200" name="imagen 33" x="1502" y="418" width="270" height="150" />
+      <rounded-rectangle id="372:201" name="imagen 11" x="306" y="660" width="230" height="172" />
+      <rounded-rectangle id="372:202" name="imagen 38" x="0" y="773" width="135" height="163" />
+      <rounded-rectangle id="372:203" name="WhatsApp Image 2026-04-16 at 13.09.48 1" x="1750" y="794" width="170" height="167" />
+      <rounded-rectangle id="372:204" name="6095084665cc536f552df46297b3a9b1 1" x="1387" y="761" width="98" height="116" />
+      <rounded-rectangle id="372:205" name="WhatsApp Image 2026-04-16 at 13.20.12312308 1" x="1485" y="794" width="79" height="83" />
+      <rounded-rectangle id="372:206" name="imagen 22" x="475" y="865" width="102" height="102" />
+      <rounded-rectangle id="372:207" name="WhatsApp Image 2026-04-16 at 13.20.0123123123129 1" x="1779" y="943" width="141" height="137" />
+      <rounded-rectangle id="372:208" name="WhatsApp Image 2026-04-16 at 13.20.036 1" x="1686" y="910" width="95" height="170" />
+      <rounded-rectangle id="372:209" name="WhatsApp Image 2026-04-16 at 13.20.09 123123124" x="1545" y="923" width="141" height="157" />
+      <rounded-rectangle id="372:210" name="WhatsApp Image 2026-04-16 at 13.20.047 1" x="1564" y="857" width="75" height="71" />
+      <rounded-rectangle id="372:211" name="WhatsApp Image 2026-04-16 at 13.20.02 1312312320" x="1475" y="877" width="89" height="104" />
+      <rounded-rectangle id="372:212" name="WhatsApp Image 2026-04-16 at 13.20.11107 1" x="683" y="871" width="260" height="209" />
+      <rounded-rectangle id="372:213" name="imagen 12" x="669" y="967" width="113" height="113" />
+      <rounded-rectangle id="372:214" name="WhatsApp Image 2026-04-16 at 13.20.1123123123 11" x="906" y="865" width="107" height="105" />
+      <rounded-rectangle id="372:215" name="WhatsApp Image 2026-04-16 at 13.20.12308 1" x="926" y="970" width="87" height="110" />
+      <rounded-rectangle id="372:216" name="WhatsApp Image 2026-04-16 at 13.20.1231231231230 1" x="1001" y="875" width="122" height="81" />
+      <rounded-rectangle id="372:217" name="WhatsApp Image 2026-04-16 at 13.20.09123123123 1" x="1436" y="961" width="109" height="119" />
+      <rounded-rectangle id="372:218" name="WhatsApp Image 2026-04-16 at 13.2011.07 1" x="1130" y="985" width="95" height="95" />
+      <rounded-rectangle id="372:219" name="WhatsApp Image 2026-04-16 at 13.20.07 1" x="1427" y="869" width="58" height="97" />
+      <rounded-rectangle id="372:220" name="WhatsApp Image 2026-04-16 at 13.20.06 3" x="1237" y="707" width="161" height="204" />
+      <rounded-rectangle id="372:221" name="WhatsApp Image 2026-04-16 at 13.20.062 1" x="1122" y="890" width="96" height="95" />
+      <rounded-rectangle id="372:222" name="WhatsApp Image 2026-04-16 at 13.20.08 1" x="1355" y="959" width="89" height="121" />
+      <rounded-rectangle id="372:223" name="Captura de pantalla 2026-04-16 132114 1" x="1221" y="1003" width="134" height="77" />
+      <rounded-rectangle id="372:224" name="Captura de pantalla 2026-04-16 132334 1" x="792" y="659" width="118" height="96" />
+      <rounded-rectangle id="372:225" name="WhatsApp Image 2026-04-16 at 1123123.20.08 1" x="1348" y="857" width="80" height="107" />
+      <rounded-rectangle id="372:226" name="WhatsApp Image 2026-04-16 at 13.20.01 1648286650" x="1268" y="911" width="87" height="96" />
+      <rounded-rectangle id="372:227" name="imagen 40" x="727" y="750" width="122" height="122" />
+      <rounded-rectangle id="372:228" name="imagen 9" x="105" y="867" width="69" height="69" />
+      <rounded-rectangle id="372:229" name="imagen 44" x="1062" y="421" width="130" height="77" />
+      <rounded-rectangle id="372:230" name="imagen 42" x="1192" y="393" width="154" height="102" />
+      <rounded-rectangle id="372:231" name="imagen 41" x="1186" y="311" width="163" height="104" />
+      <rounded-rectangle id="372:232" name="imagen 46" x="257" y="975" width="179" height="105" />
+      <rounded-rectangle id="372:233" name="imagen 48" x="303" y="832" width="67" height="144" />
+      <rounded-rectangle id="372:234" name="imagen 49" x="251" y="928" width="52" height="48" />
+      <rounded-rectangle id="372:235" name="imagen 54" x="450" y="872" width="47" height="47" />
+      <rounded-rectangle id="372:236" name="imagen 55" x="498" y="827" width="38" height="38" />
+      <rounded-rectangle id="372:237" name="GwskK0BbgAALX9V_waifu2x_noise3_scale4x 1" x="450" y="826" width="48" height="48" />
+      <rounded-rectangle id="372:238" name="imagen 52" x="370" y="826" width="80" height="80" />
+    </frame>
+    <frame id="372:239" name="mood tefi" x="2330" y="1809" width="1920" height="1080">
+      <rounded-rectangle id="372:240" name="image 61" x="1920" y="-5" width="1920" height="1090" />
+      <rounded-rectangle id="372:241" name="image 29" x="1273.0029296875" y="577.9990234375" width="375" height="499" />
+      <rounded-rectangle id="372:242" name="image 52" x="8.0029296875" y="802.9990234375" width="274" height="274" />
+      <rounded-rectangle id="372:243" name="image 28" x="8" y="1.00244140625" width="255" height="453" />
+      <rounded-rectangle id="372:244" name="image 36" x="8" y="441.00244140625" width="308" height="360" />
+      <rounded-rectangle id="372:245" name="image 50" x="264.001953125" y="1" width="413" height="413" />
+      <rounded-rectangle id="372:246" name="Gemini_Generated_Image_awom6jawom6jawom 1" x="679.001953125" y="1" width="360" height="353" />
+      <rounded-rectangle id="372:247" name="image 35" x="1041" y="1.00244140625" width="420" height="388" />
+      <rounded-rectangle id="372:248" name="image 38" x="1465" y="1.00244140625" width="446" height="403" />
+      <rounded-rectangle id="372:249" name="image 49" x="1911" y="406.00244140625" width="306" height="408" />
+      <rounded-rectangle id="372:250" name="image 55" x="1633" y="799" width="278" height="278" />
+      <rounded-rectangle id="372:251" name="image 59" x="827.001953125" y="826.9990234375" width="444" height="250" />
+      <rounded-rectangle id="372:252" name="image 54" x="515.001953125" y="841.9990234375" width="310" height="235" />
+      <rounded-rectangle id="372:253" name="image 28" x="267.001953125" y="692.9990234375" width="256" height="384" />
+      <rounded-rectangle id="372:254" name="image 48" x="936.0029296875" y="391" width="333" height="434" />
+      <rounded-rectangle id="372:255" name="image 37" x="622.0029296875" y="356" width="310" height="340" />
+      <rounded-rectangle id="372:256" name="image 30" x="523.0029296875" y="620.9990234375" width="223" height="223" />
+      <rounded-rectangle id="372:257" name="image 51" x="319.0029296875" y="350" width="299" height="352" />
+      <rounded-rectangle id="372:258" name="oktubre-c89bf80620c9dae57617251620719472-1024-1024 1" x="200.0029296875" y="328" width="164" height="152" />
+      <rounded-rectangle id="372:259" name="image 60" x="742.0029296875" y="642.9990234375" width="223" height="223" />
+      <rounded-rectangle id="372:260" name="image 58" x="217.0029296875" y="637.9990234375" width="199" height="228" />
+      <rounded-rectangle id="372:261" name="image 53" x="1229" y="335.00244140625" width="286" height="286" />
+      <rounded-rectangle id="372:262" name="Proyecto nuevo (7) 1" x="1442" y="335.00244140625" width="246" height="260" />
+      <rounded-rectangle id="372:263" name="image 47" x="924.0029296875" y="311" width="143" height="130" />
+      <rounded-rectangle id="372:264" name="image 29" x="1552" y="664" width="162" height="161" />
+      <rounded-rectangle id="372:265" name="image 32" x="523.001953125" y="765.9990234375" width="88" height="77" />
+      <rounded-rectangle id="372:266" name="image 56" x="592.001953125" y="1" width="120" height="122" />
+      <rounded-rectangle id="372:267" name="Proyecto nuevo (5) 1" x="1780" y="6.00244140625" width="131" height="112" />
+      <rounded-rectangle id="372:268" name="Sticker-de-Mus-Nac31-600x600 1" x="1160.0029296875" y="582.9990234375" width="182" height="138" />
+      <rounded-rectangle id="372:269" name="image 41 1" x="756.001953125" y="1007.9990234375" width="71" height="71" />
+      <rounded-rectangle id="372:270" name="Proyecto nuevo 1" x="1041" y="6.00244140625" width="76" height="65" />
+      <rounded-rectangle id="372:271" name="images 1" x="1419" y="0" width="98" height="98" />
+      <rounded-rectangle id="372:272" name="image 42 2" x="145.11376953125" y="7.2779541015625" width="182.11376644379106" height="238.89814154627948" />
+      <rounded-rectangle id="372:273" name="image 130" x="506" y="266" width="264" height="180" />
+    </frame>
+    <frame id="372:274" name="mood fioo" x="4470" y="1809" width="1920" height="1080">
+      <rounded-rectangle id="372:275" name="image 2" x="-11" y="425" width="312" height="877" />
+      <rounded-rectangle id="372:276" name="image 7" x="1149" y="-6" width="399" height="1123" />
+      <rounded-rectangle id="372:277" name="image 3" x="567" y="740" width="360" height="449" />
+      <rounded-rectangle id="372:278" name="image 4" x="301" y="804" width="322" height="322" />
+      <rounded-rectangle id="372:279" name="image 5" x="1120" y="729" width="428" height="651" />
+      <rounded-rectangle id="372:280" name="image 6" x="286" y="312" width="310" height="551" />
+      <rounded-rectangle id="372:281" name="image 9" x="286" y="-22" width="384" height="185" />
+      <rounded-rectangle id="372:282" name="image 8" x="-26" y="0" width="312" height="330" />
+      <rounded-rectangle id="372:283" name="image 11" x="810" y="-42" width="339" height="340" />
+      <rounded-rectangle id="372:284" name="image 12" x="898" y="718" width="305" height="407" />
+      <rounded-rectangle id="372:285" name="image 13" x="581" y="533" width="331" height="331" />
+      <rounded-rectangle id="372:286" name="image 14" x="-26" y="330" width="310" height="221" />
+      <rounded-rectangle id="372:287" name="image 15" x="1196" y="447" width="352" height="282" />
+      <rounded-rectangle id="372:288" name="image 16" x="912" y="533" width="306" height="205" />
+      <rounded-rectangle id="372:289" name="image 65" x="1566" y="-51" width="431" height="573" />
+      <rounded-rectangle id="372:290" name="image 17" x="581" y="292" width="362" height="241" />
+      <rounded-rectangle id="372:291" name="image 18" x="942" y="290" width="244" height="244" />
+      <rounded-rectangle id="372:292" name="image 19" x="614" y="-11" width="207" height="309" />
+      <rounded-rectangle id="372:293" name="image 20" x="284" y="158" width="331" height="155" />
+      <rounded-rectangle id="372:294" name="image 21" x="1347" y="0" width="247" height="330" />
+      <rounded-rectangle id="372:295" name="image 62" x="1548" y="583" width="373" height="497" />
+      <rounded-rectangle id="372:296" name="image 64" x="1548" y="514" width="386" height="290" />
+      <rounded-rectangle id="372:297" name="image 63" x="1532" y="313" width="129" height="195" />
+      <rounded-rectangle id="372:298" name="image 66" x="1594" y="-22" width="393" height="184" />
+      <rounded-rectangle id="372:299" name="image 68" x="1146" y="-1146" width="772" height="3005" />
+      <rounded-rectangle id="372:300" name="image 70" x="1370" y="-671" width="772" height="3005" />
+      <rounded-rectangle id="372:301" name="image 69" x="718" y="-2091" width="905" height="3523" />
+      <rounded-rectangle id="372:302" name="Rectangle 1" x="187" y="145" width="201" height="212" />
+      <rounded-rectangle id="372:303" name="Rectangle 4" x="1117" y="619" width="201" height="212" />
+      <rounded-rectangle id="372:304" name="Rectangle 2" x="545" y="566" width="78" height="172" />
+      <rounded-rectangle id="372:305" name="Rectangle 3" x="1501" y="212" width="78" height="172" />
+      <ellipse id="372:306" name="Ellipse 1" x="675" y="246" width="604" height="525" />
+    </frame>
+    <frame id="372:307" name="mood general" x="2330" y="3307" width="1920" height="1080">
+      <rounded-rectangle id="372:308" name="image 28" x="0" y="0" width="256" height="384" />
+      <rounded-rectangle id="372:309" name="image 71" x="1435" y="-234.8499755859375" width="522.1479722857475" height="522.1479722857475" />
+      <rounded-rectangle id="372:310" name="imagen 54" x="1448.0654296875" y="661" width="241.12924485491976" height="241.12924485491976" />
+      <rounded-rectangle id="372:311" name="image 145" x="436" y="-74" width="356" height="531" />
+      <rounded-rectangle id="372:312" name="image 49" x="1994" y="902" width="306" height="408" />
+      <rounded-rectangle id="372:313" name="doberman 1" x="0" y="753" width="235" height="327" />
+      <rounded-rectangle id="372:314" name="descarga (47) 2" x="1688" y="612" width="232" height="290" />
+      <rounded-rectangle id="372:315" name="imagen 61" x="1688" y="392" width="232" height="220" />
+      <rounded-rectangle id="372:316" name="image 64" x="1688" y="102" width="334" height="290" />
+      <rounded-rectangle id="372:317" name="510STOWASML._UL500_ 1" x="0" y="468" width="233" height="289" />
+      <rounded-rectangle id="372:318" name="image 127" x="-5" y="247" width="521" height="232" />
+      <rounded-rectangle id="372:319" name="image 51" x="233" y="479" width="284" height="334" />
+      <rounded-rectangle id="372:320" name="imagen 61" x="1290" y="902" width="398" height="224" />
+      <rounded-rectangle id="372:321" name="image 133" x="1839.5396728515625" y="1194.267822265625" width="230.4807063192129" height="404.6967465430498" />
+      <rounded-rectangle id="372:322" name="PERROS" x="132" y="378" width="260" height="216" />
+      <rounded-rectangle id="372:323" name="image 140" x="256" y="-105" width="198" height="352" />
+      <rounded-rectangle id="372:324" name="imagen 61" x="235" y="813" width="461" height="270" />
+      <rounded-rectangle id="372:325" name="image 136" x="263.32171630859375" y="62.21385192871094" width="280.6904399740615" height="284.46075763706904" />
+      <rounded-rectangle id="372:326" name="image 141" x="516" y="237" width="251" height="376" />
+      <rounded-rectangle id="372:327" name="image 139" x="517" y="479" width="275" height="366" />
+      <rounded-rectangle id="372:328" name="imagen 61" x="454" y="113" width="146" height="134" />
+      <rounded-rectangle id="372:329" name="image 146" x="1474" y="107" width="214" height="285" />
+      <rounded-rectangle id="372:330" name="descarga (1) 2" x="1419" y="392" width="269" height="269" />
+      <rounded-rectangle id="372:331" name="image 135" x="1559" y="221" width="245" height="236" />
+      <rounded-rectangle id="372:332" name="image 134" x="1696" y="113.36322021484375" width="448.02332708239555" height="336.767579972744" />
+      <rounded-rectangle id="372:333" name="viciousbee 2" x="1533" y="513" width="271" height="200" />
+      <rounded-rectangle id="372:334" name="aceitamos-reservas-de 1" x="792" y="550" width="309" height="232" />
+      <rounded-rectangle id="372:335" name="image 142" x="1037" y="701" width="255" height="384" />
+      <rounded-rectangle id="372:336" name="image 144" x="696" y="902" width="202" height="285" />
+      <rounded-rectangle id="372:337" name="image 130" x="696" y="782" width="163" height="163" />
+      <rounded-rectangle id="372:338" name="imagen 61" x="898" y="782" width="139" height="139" />
+      <rounded-rectangle id="372:339" name="Cherry Leaves Inside - Image Texture 1" x="1290" y="701" width="158" height="201" />
+      <rounded-rectangle id="372:340" name="image 138" x="1197" y="-57" width="278" height="278" />
+      <rounded-rectangle id="372:341" name="imagen 61" x="1473.998779296875" y="101" width="178.05596923688427" height="290.64330143411644" />
+      <rounded-rectangle id="372:342" name="image 131" x="873" y="921" width="165" height="160" />
+      <rounded-rectangle id="372:343" name="20220915_181924 1" x="1037" y="392" width="248" height="313" />
+      <rounded-rectangle id="372:344" name="c_donweb_140222_r 2" x="792" y="473" width="245" height="87" />
+      <rounded-rectangle id="372:345" name="image 37" x="1083" y="2" width="227" height="248" />
+      <frame id="372:346" name="Group 2" x="1037" y="192.75" width="273" height="204.75">
+        <frame id="372:347" name="Group 1" x="1037" y="192.75" width="273" height="204.75">
+          <rounded-rectangle id="372:348" name="image 111" x="1037" y="192.75" width="273" height="204.75" />
+        </frame>
+      </frame>
+      <rounded-rectangle id="372:349" name="image 147" x="1167.2459716796875" y="897.9616088867188" width="356.6538662234361" height="398.56376642404393" />
+      <rounded-rectangle id="372:350" name="image 148" x="1420.93896484375" y="192.23989868164062" width="380.1945480197246" height="414.23989527289086" />
+      <rounded-rectangle id="372:351" name="image 19" x="760" y="-23" width="124" height="255" />
+      <rounded-rectangle id="372:352" name="image 131" x="884" y="8" width="234" height="212" />
+      <rounded-rectangle id="372:353" name="image 131" x="856" y="782" width="42" height="127" />
+      <rounded-rectangle id="372:354" name="b56ae24ac899cdd89d468cc9074b4a26 1" x="764" y="220" width="273" height="273" />
+      <rounded-rectangle id="372:355" name="descarga__32_-removebg-preview 1" x="285" y="921" width="411.4844665527344" height="165.4883270263672" />
+      <rounded-rectangle id="372:356" name="image 71" x="1944" y="87" width="335" height="134" />
+      <rounded-rectangle id="372:357" name="image 104" x="1235" y="389" width="213" height="311" />
+      <rounded-rectangle id="372:358" name="Pink and Red Modern Fashion Valentine&#39;s Day outfit Instagram Post 2" x="642" y="740" width="123" height="124" />
+    </frame>
+  </section>
+</canvas>
