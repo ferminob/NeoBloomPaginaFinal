@@ -833,74 +833,6 @@ function InlineMedia({
   );
 }
 
-function InstallationVideo({
-  title,
-  source,
-  poster,
-}: {
-  title: string;
-  source: string;
-  poster: string;
-}) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [playbackError, setPlaybackError] = useState<string | null>(null);
-
-  const togglePlayback = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (video.paused) {
-      try {
-        setPlaybackError(null);
-        await video.play();
-      } catch (error) {
-        setPlaybackError("No se pudo reproducir el video.");
-        console.error(`No se pudo reproducir "${title}".`, error);
-      }
-    } else {
-      video.pause();
-    }
-  };
-
-  return (
-    <div className={`installation-video ${playing ? "is-playing" : ""}`}>
-      <video
-        ref={videoRef}
-        poster={`${A}/${poster}`}
-        controls
-        preload="metadata"
-        playsInline
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onError={(event) => {
-          setPlaybackError("No se pudo cargar el video de la instalación.");
-          console.error(`No se pudo cargar "${title}".`, event.currentTarget.error);
-        }}
-        aria-label={title}
-      >
-        <source src={source} type="video/mp4" />
-      </video>
-      {!playing && (
-        <button
-          type="button"
-          className="installation-video-play"
-          onClick={() => void togglePlayback()}
-          aria-label={`Reproducir ${title}`}
-        >
-          <span aria-hidden="true">▶</span>
-        </button>
-      )}
-      {playbackError && (
-        <span className="installation-video-error" role="alert">
-          {playbackError}
-        </span>
-      )}
-    </div>
-  );
-}
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [transmediaIndex, setTransmediaIndex] = useState(0);
@@ -1768,10 +1700,13 @@ export default function App() {
           </p>
           <div className="installation-layout" data-reveal data-reveal-delay="2">
             <div className="installation-featured">
-              <InstallationVideo
+              <InlineMedia
+                image="59127.png"
                 title="Registro de la experiencia Co-Bloom"
-                source={installationVideo}
-                poster="59127.png"
+                videoSrc={installationVideo}
+                controls
+                hoverPreviewWithControls
+                className="installation-video"
               />
               <div className="installation-data">
                 <div>
@@ -1829,6 +1764,7 @@ export default function App() {
                 videoSrc={reel.video}
                 controls
                 hoverPreviewWithControls
+                className={reel.image === "2a107.png" ? "logo-reel" : ""}
               >
                 <strong>{reel.title}</strong>
               </InlineMedia>

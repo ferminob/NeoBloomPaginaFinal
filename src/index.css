@@ -1187,44 +1187,6 @@ main {
   height: 100%;
   object-fit: cover;
 }
-.installation-video-play {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--acid);
-  color: #101610;
-  font-size: 16px;
-  box-shadow: 0 0 24px rgba(139, 255, 104, 0.5);
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    color 0.2s ease;
-}
-.installation-video-play:hover {
-  transform: translate(-50%, -50%) scale(1.08);
-  background: #101610;
-  color: var(--acid);
-}
-.installation-video-error {
-  position: absolute;
-  z-index: 3;
-  right: 12px;
-  bottom: 56px;
-  left: 12px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: rgba(15, 20, 16, 0.9);
-  color: #fff;
-  font-size: 11px;
-  text-align: center;
-}
 .installation-data {
   display: flex;
   min-height: 100%;
@@ -1663,6 +1625,10 @@ main {
 .reel-grid .inline-media:hover img {
   transform: scale(1.05);
   opacity: 0.9;
+}
+.reel-grid .logo-reel > video,
+.reel-grid .logo-reel > .video-poster {
+  transform: scale(1.25);
 }
 .reel-grid .inline-media.hover-preview:fullscreen {
   transform: none;
