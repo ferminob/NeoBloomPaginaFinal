@@ -334,6 +334,7 @@ function InlineMedia({
   title,
   videoSrc,
   externalHref,
+  controls = false,
   className = "",
   children,
 }: {
@@ -341,6 +342,7 @@ function InlineMedia({
   title: string;
   videoSrc?: string;
   externalHref?: string;
+  controls?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -583,23 +585,23 @@ function InlineMedia({
         )}
       <div
         ref={frameRef}
-        className={`inline-media ${playing ? "playing" : ""} ${videoSrc ? "has-video" : ""} ${hovered && !playing && !playbackError ? "is-loading" : ""} ${expanded ? "is-expanded" : ""} ${className}`}
-        role={expanded ? "dialog" : videoSrc && !externalHref ? "button" : undefined}
+        className={`inline-media ${playing ? "playing" : ""} ${videoSrc ? "has-video" : ""} ${controls ? "has-controls" : ""} ${hovered && !playing && !playbackError ? "is-loading" : ""} ${expanded ? "is-expanded" : ""} ${className}`}
+        role={expanded ? "dialog" : videoSrc && !controls && !externalHref ? "button" : undefined}
         aria-modal={expanded ? true : undefined}
         aria-label={
           expanded
             ? `Vista ampliada: ${title}`
-            : videoSrc && !externalHref
+            : videoSrc && !controls && !externalHref
               ? `Vista previa con sonido: ${title}`
               : undefined
         }
-        tabIndex={videoSrc && !externalHref ? 0 : undefined}
-        onMouseEnter={videoSrc ? () => void startPreview() : undefined}
-        onMouseLeave={videoSrc ? stopPreview : undefined}
-        onFocus={videoSrc ? () => void startPreview() : undefined}
-        onBlur={videoSrc ? stopPreview : undefined}
+        tabIndex={videoSrc && !controls && !externalHref ? 0 : undefined}
+        onMouseEnter={videoSrc && !controls ? () => void startPreview() : undefined}
+        onMouseLeave={videoSrc && !controls ? stopPreview : undefined}
+        onFocus={videoSrc && !controls ? () => void startPreview() : undefined}
+        onBlur={videoSrc && !controls ? stopPreview : undefined}
         onKeyDown={
-          videoSrc && !externalHref
+          videoSrc && !controls && !externalHref
             ? (event) => {
                 if (event.key !== "Enter" && event.key !== " ") return;
                 event.preventDefault();
@@ -607,17 +609,17 @@ function InlineMedia({
               }
             : undefined
         }
-        onClick={videoSrc && !externalHref ? () => void startPreview() : undefined}
+        onClick={videoSrc && !controls && !externalHref ? () => void startPreview() : undefined}
       >
         {videoSrc ? (
           <>
             <video
               ref={videoRef}
               poster={`${A}/${image}`}
-              preload="none"
+              preload={controls ? "metadata" : "none"}
               playsInline
-              controls={false}
-              loop
+              controls={controls}
+              loop={!controls}
               muted={false}
               onPlaying={() => {
                 if (previewStartTimeoutRef.current !== null) {
@@ -631,7 +633,7 @@ function InlineMedia({
               onPause={() => setPlaying(false)}
               onEnded={() => setPlaying(false)}
               onError={(event) => {
-                if (!previewActiveRef.current) return;
+                if (!controls && !previewActiveRef.current) return;
                 if (previewStartTimeoutRef.current !== null) {
                   window.clearTimeout(previewStartTimeoutRef.current);
                   previewStartTimeoutRef.current = null;
@@ -643,7 +645,9 @@ function InlineMedia({
             >
               <source src={videoSrc} />
             </video>
-            <img className="video-poster" src={`${A}/${image}`} alt="" aria-hidden="true" />
+            {!controls && (
+              <img className="video-poster" src={`${A}/${image}`} alt="" aria-hidden="true" />
+            )}
           </>
         ) : (
           <img src={`${A}/${image}`} alt={title} />
@@ -1511,6 +1515,7 @@ export default function App() {
                     videoSrc={reel.video}
                     title={reel.title}
                     externalHref={reel.instagram}
+                    controls
                   />
                   <span className="community-card-label">{reel.label}</span>
                   <strong>{reel.title}</strong>
@@ -1686,6 +1691,7 @@ export default function App() {
                 image={reel.image}
                 title={reel.title}
                 videoSrc={reel.video}
+                controls
               >
                 <strong>{reel.title}</strong>
               </InlineMedia>
