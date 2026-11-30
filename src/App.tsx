@@ -1854,7 +1854,7 @@ export default function App() {
                   >
                     <img className="team-background" src={`${A}/${member.background}`} alt="" />
                     <img
-                      className="team-person"
+                      className={`team-person${member.image === "32858.png" ? " team-person--extended" : ""}`}
                       src={`${A}/${member.image}`}
                       alt={member.name.replace("\n", " ")}
                     />
