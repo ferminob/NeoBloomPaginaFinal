@@ -1651,6 +1651,7 @@ export default function App() {
                     title={reel.title}
                     externalHref={reel.instagram}
                     controls
+                    hoverPreviewWithControls
                   />
                   <span className="community-card-label">{reel.label}</span>
                   <strong>{reel.title}</strong>
