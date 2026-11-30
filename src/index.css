@@ -1355,6 +1355,68 @@ main {
   opacity: 0.58;
   transform: scale(1.05);
 }
+.inline-media-controls {
+  position: absolute;
+  z-index: 8;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.82);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+.inline-media-controls button {
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+.inline-media-controls button:hover,
+.inline-media-controls button:focus-visible {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+.inline-media-controls input[type="range"] {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 20px;
+  margin: 0;
+  accent-color: var(--acid);
+  cursor: pointer;
+}
+.inline-media-controls output {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.inline-media.hover-preview:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+}
+.inline-media.hover-preview:fullscreen > video,
+.inline-media.hover-preview:fullscreen > .video-poster {
+  object-fit: contain;
+  background: #000;
+}
 .media-loading {
   position: absolute;
   z-index: 5;
@@ -1493,9 +1555,6 @@ main {
 .process {
   background-color: #171817;
 }
-.team .content-wrap {
-  width: min(760px, calc(100% - 48px));
-}
 .process.section-shell {
   padding: clamp(3.5rem, 6.5vw, 5rem) 0 0;
 }
@@ -1599,10 +1658,14 @@ main {
   z-index: 1;
   inset: 50% 0 0;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  pointer-events: none;
 }
 .reel-grid .inline-media:hover img {
   transform: scale(1.05);
   opacity: 0.9;
+}
+.reel-grid .inline-media.hover-preview:fullscreen {
+  transform: none;
 }
 .reel-grid .inline-media.playing > .video-poster {
   opacity: 0;
@@ -2201,9 +2264,6 @@ footer::before {
   .team-list article:nth-child(even) .team-image,
   .team-list article:nth-child(even) .team-copy {
     order: initial;
-  }
-  .team .content-wrap {
-    width: min(calc(100% - 32px), 760px);
   }
   .team-image {
     width: 100%;

@@ -361,8 +361,13 @@ function InlineMedia({
   const previewStartTimeoutRef = useRef<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [previewStarted, setPreviewStarted] = useState(false);
   const [playbackError, setPlaybackError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const canHover = window.matchMedia("(hover: hover)").matches;
   const shouldPreviewOnHover = hoverPreviewWithControls && canHover;
 
@@ -374,6 +379,15 @@ function InlineMedia({
     },
     [],
   );
+
+  useEffect(() => {
+    if (!hoverPreviewWithControls) return;
+    const handleFullscreenChange = () => {
+      setIsFullscreen(document.fullscreenElement === frameRef.current);
+    };
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, [hoverPreviewWithControls]);
 
   useLayoutEffect(() => {
     const frame = frameRef.current;
@@ -504,6 +518,22 @@ function InlineMedia({
     }
   };
 
+  const toggleFullscreen = async () => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    try {
+      if (document.fullscreenElement === frame) {
+        await document.exitFullscreen();
+      } else {
+        await frame.requestFullscreen();
+      }
+    } catch (error) {
+      setPlaybackError("No se pudo cambiar el modo de pantalla completa.");
+      console.error(`No se pudo cambiar el modo de pantalla completa de "${title}".`, error);
+    }
+  };
+
   const startPreview = async () => {
     const video = videoRef.current;
     if (!video || !videoSrc) return;
@@ -518,6 +548,7 @@ function InlineMedia({
     setHovered(true);
     setPlaybackError(null);
     video.muted = shouldPreviewOnHover;
+    setMuted(video.muted);
     video.volume = 1;
     if (previewStartTimeoutRef.current !== null) {
       window.clearTimeout(previewStartTimeoutRef.current);
@@ -533,7 +564,11 @@ function InlineMedia({
         return;
       }
 
-      setPlaybackError("El navegador no inició el video con sonido. Hacé clic para intentarlo.");
+      setPlaybackError(
+        shouldPreviewOnHover
+          ? "El navegador no inició el video."
+          : "El navegador no inició el video con sonido. Hacé clic para intentarlo.",
+      );
       console.warn(`La reproducción de "${title}" no comenzó.`);
     }, 3000);
 
@@ -551,7 +586,9 @@ function InlineMedia({
       setPlaying(false);
       setPlaybackError(
         blockedByBrowser
-          ? "El navegador bloqueó la reproducción con sonido. Hacé clic para activarla."
+          ? shouldPreviewOnHover
+            ? "El navegador bloqueó la reproducción automática."
+            : "El navegador bloqueó la reproducción con sonido. Hacé clic para activarla."
           : "No se pudo reproducir este video.",
       );
       console.error(`No se pudo reproducir "${title}".`, error);
@@ -572,7 +609,15 @@ function InlineMedia({
     if (video.readyState > 0) video.currentTime = 0;
     setHovered(false);
     setPlaying(false);
+    setPreviewStarted(false);
+    setCurrentTime(0);
     setPlaybackError(null);
+  };
+
+  const formatMediaTime = (time: number) => {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${String(seconds).padStart(2, "0")}`;
   };
 
   return (
@@ -605,9 +650,32 @@ function InlineMedia({
         }
         onMouseLeave={videoSrc && (!controls || shouldPreviewOnHover) ? stopPreview : undefined}
         onFocus={
-          videoSrc && (!controls || shouldPreviewOnHover) ? () => void startPreview() : undefined
+          videoSrc && (!controls || shouldPreviewOnHover)
+            ? (event) => {
+                if (
+                  event.relatedTarget instanceof Node &&
+                  event.currentTarget.contains(event.relatedTarget)
+                ) {
+                  return;
+                }
+                void startPreview();
+              }
+            : undefined
         }
-        onBlur={videoSrc && (!controls || shouldPreviewOnHover) ? stopPreview : undefined}
+        onBlur={
+          videoSrc && (!controls || shouldPreviewOnHover)
+            ? (event) => {
+                if (
+                  event.relatedTarget instanceof Node &&
+                  event.currentTarget.contains(event.relatedTarget)
+                ) {
+                  return;
+                }
+                if (event.currentTarget.matches(":hover")) return;
+                stopPreview();
+              }
+            : undefined
+        }
         onKeyDown={
           videoSrc && !controls && !externalHref
             ? (event) => {
@@ -626,7 +694,7 @@ function InlineMedia({
               poster={`${A}/${image}`}
               preload={controls ? "metadata" : "none"}
               playsInline
-              controls={controls && (!shouldPreviewOnHover || hovered)}
+              controls={controls && !shouldPreviewOnHover}
               loop={!controls}
               muted={false}
               onPlaying={() => {
@@ -636,10 +704,15 @@ function InlineMedia({
                 }
                 setPlaybackError(null);
                 setPlaying(true);
+                setPreviewStarted(true);
               }}
               onWaiting={() => setPlaying(false)}
               onPause={() => setPlaying(false)}
               onEnded={() => setPlaying(false)}
+              onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+              onDurationChange={(event) => setDuration(event.currentTarget.duration)}
+              onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+              onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
               onError={(event) => {
                 if (!controls && !previewActiveRef.current) return;
                 if (previewStartTimeoutRef.current !== null) {
@@ -653,12 +726,66 @@ function InlineMedia({
             >
               <source src={videoSrc} />
             </video>
-            {(!controls || (shouldPreviewOnHover && !playing)) && (
+            {(!controls || (shouldPreviewOnHover && !previewStarted)) && (
               <img className="video-poster" src={`${A}/${image}`} alt="" aria-hidden="true" />
             )}
           </>
         ) : (
           <img src={`${A}/${image}`} alt={title} />
+        )}
+        {shouldPreviewOnHover && hovered && (
+          <div className="inline-media-controls" role="group" aria-label={`Controles de ${title}`}>
+            <button
+              type="button"
+              onClick={() => void togglePlayback()}
+              aria-label={playing ? `Pausar ${title}` : `Reproducir ${title}`}
+            >
+              {playing ? "Ⅱ" : "▶"}
+            </button>
+            <input
+              type="range"
+              min="0"
+              max={Math.max(duration, 0.1)}
+              step="0.1"
+              value={Math.min(currentTime, duration)}
+              onChange={(event) => {
+                const nextTime = Number(event.currentTarget.value);
+                const video = videoRef.current;
+                if (!video) return;
+                video.currentTime = nextTime;
+                setCurrentTime(nextTime);
+              }}
+              aria-label={`Línea de tiempo de ${title}`}
+              aria-valuetext={`${formatMediaTime(currentTime)} de ${formatMediaTime(duration)}`}
+              disabled={!duration}
+            />
+            <output>
+              {formatMediaTime(currentTime)} / {formatMediaTime(duration)}
+            </output>
+            <button
+              type="button"
+              onClick={() => {
+                const video = videoRef.current;
+                if (!video) return;
+                video.muted = !video.muted;
+                setMuted(video.muted);
+              }}
+              aria-label={muted ? `Activar sonido de ${title}` : `Silenciar ${title}`}
+            >
+              {muted ? "♪×" : "♪"}
+            </button>
+            <button
+              type="button"
+              onClick={() => void toggleFullscreen()}
+              aria-label={
+                isFullscreen
+                  ? `Salir de pantalla completa de ${title}`
+                  : `Ver ${title} en pantalla completa`
+              }
+            >
+              ⛶
+            </button>
+          </div>
         )}
         {!videoSrc && (
           <button
@@ -680,7 +807,7 @@ function InlineMedia({
             {expanded ? "×" : "⛶"}
           </button>
         )}
-        {videoSrc && hovered && !playing && !playbackError && (
+        {videoSrc && hovered && !playing && !playbackError && !shouldPreviewOnHover && (
           <span className="media-loading" role="status" aria-label="Cargando video">
             <span aria-hidden="true" />
           </span>
