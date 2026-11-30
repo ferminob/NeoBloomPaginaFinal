@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoBloom — Tecnología y Regeneración | Grupo Windou</title>
+
+  <!-- Google Fonts: Krona One & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nb: {
+              black: '#272526',
+              obsidian: '#161516',
+              surface: '#1F1E1F',
+              card: '#242223',
+              lime: '#9FDC56',
+              forest: '#405943',
+              white: '#FFFFFF',
+              muted: '#A3A3A3',
+            }
+          },
+          fontFamily: {
+            display: ['"Krona One"', 'sans-serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            'arch': '9999px 9999px 1.75rem 1.75rem',
+          },
+          boxShadow: {
+            'lime-aura': '0 0 40px rgba(159, 220, 86, 0.28)',
+            'lime-subtle': '0 0 24px rgba(159, 220, 86, 0.14)',
+            'forest-deep': '0 20px 60px rgba(64, 89, 67, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --nb-bg: #161516;
+      --nb-base: #272526;
+      --nb-lime: #9FDC56;
+      --nb-forest: #405943;
+    }
+
+    body {
+      background-color: var(--nb-bg);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Grilla arquitectónica sutil inspirada en el video de referencia */
+    .tech-grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(159, 220, 86, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(159, 220, 86, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Iluminación volumétrica verde superior en Hero */
+    .hero-volumetric {
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(159, 220, 86, 0.22) 0%, rgba(64, 89, 67, 0.25) 38%, rgba(22, 21, 22, 0) 75%),
+        radial-gradient(circle at 20% 80%, rgba(64, 89, 67, 0.18) 0%, transparent 45%);
+    }
+
+    /* Texto con aura luminosa */
+    .text-glow-lime {
+      text-shadow: 0 0 32px rgba(159, 220, 86, 0.45), 0 0 64px rgba(64, 89, 67, 0.5);
+    }
+
+    /* Tarjetas con spotlight reactivo al cursor */
+    .spotlight-card {
+      position: relative;
+      background: rgba(39, 37, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(159, 220, 86, 0.12),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      border-color: rgba(159, 220, 86, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Slot multimedia listo para arrastrar/reemplazar <img> o <video> */
+    .media-frame {
+      background: linear-gradient(145deg, #1b1a1b 0%, #242b25 100%);
+      border: 1px dashed rgba(159, 220, 86, 0.32);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .media-frame:hover {
+      border-color: #9FDC56;
+    }
+
+    /* Ticket rasgado de contraste */
+    .ticket-paper {
+      background: #F4F6F2;
+      color: #272526;
+      clip-path: polygon(
+        0% 2%, 4% 0%, 9% 2%, 14% 0%, 19% 2%, 25% 0%, 31% 2%, 37% 0%, 43% 2%, 49% 0%,
+        55% 2%, 61% 0%, 67% 2%, 73% 0%, 79% 2%, 85% 0%, 91% 2%, 96% 0%, 100% 2%,
+        100% 98%, 95% 100%, 90% 98%, 84% 100%, 78% 98%, 72% 100%, 66% 98%, 60% 100%,
+        54% 98%, 48% 100%, 42% 98%, 36% 100%, 30% 98%, 24% 100%, 18% 98%, 12% 100%,
+        6% 98%, 0% 100%
+      );
+    }
+
+    /* Animación Reveal al hacer scroll */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animación Pop-up elástica para los 8 videos de proceso */
+    .pop-video-card {
+      opacity: 0;
+      transform: scale(0.78) translateY(36px);
+      transition: opacity 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pop-video-card.popped {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Marquee infinito cinético */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Pulso de línea SVG cinética */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -120; }
+    }
+    .svg-flow-line {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 6s linear infinite;
+    }
+
+    /* Ocultar scrollbar en carruseles */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="tech-grid-overlay antialiased selection:bg-nb-lime selection:text-nb-black">
+
+  <!-- ==================== 1. BARRA DE NAVEGACIÓN FLOTANTE ==================== -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto rounded-full bg-nb-black/80 backdrop-blur-xl border border-white/10 px-4 sm:px-6 h-16 flex items-center justify-between shadow-2xl">
+      <!-- Izquierda: Logo SVG Hoja-Circuito + NeoBloom -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full bg-nb-forest/60 border border-nb-lime/40 flex items-center justify-center group-hover:border-nb-lime group-hover:shadow-lime-subtle transition">
+          <svg class="w-5 h-5" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 35C8 31 4 19 8 7C17 10 22 20 20 34" fill="#9FDC56" fill-opacity="0.35" stroke="#9FDC56" stroke-width="1.6"/>
+            <path d="M20 35C31 32 36 19 32 6C22 9 17 20 20 35Z" fill="#405943" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="24" cy="22" r="2.8" fill="#272526" stroke="#FFFFFF" stroke-width="1.8"/>
+            <line x1="24" y1="22" x2="30" y2="12" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="30" cy="12" r="2" fill="#9FDC56"/>
+            <line x1="24" y1="22" x2="11" y2="14" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="11" cy="14" r="2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span class="font-display text-sm sm:text-base tracking-wider text-white">NeoBloom</span>
+      </a>
+
+      <!-- Centro: Enlaces exactos -->
+      <div class="hidden md:flex items-center gap-7 text-xs font-medium tracking-wide text-nb-muted">
+        <a href="#manifiesto" class="hover:text-nb-lime transition">Manifiesto</a>
+        <a href="#transmedia" class="hover:text-nb-lime transition">Transmedia</a>
+        <a href="#biomateriales" class="hover:text-nb-lime transition">Biomateriales</a>
+        <a href="#instalacion" class="hover:text-nb-lime transition">Instalación</a>
+        <a href="#nosotros" class="hover:text-nb-lime transition">Nosotros</a>
+      </div>
+
+      <!-- Derecha: Botón CTA 'Explorar Ciclo' + Menú móvil -->
+      <div class="flex items-center gap-2.5">
+        <a href="#manifiesto" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-nb-lime text-nb-black font-semibold text-xs tracking-wide hover:brightness-110 transition shadow-lime-subtle">
+          <span>Explorar Ciclo</span>
+          <span class="w-4 h-4 rounded-full bg-nb-black/15 flex items-center justify-center text-[10px]">→</span>
+        </a>
+        <button id="mobile-toggle" aria-label="Abrir navegación" class="md:hidden w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:border-nb-lime">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-drawer" class="hidden md:hidden max-w-6xl mx-auto mt-2 rounded-3xl bg-nb-black/95 backdrop-blur-xl border border-white/10 p-5 space-y-2.5 shadow-2xl">
+      <a href="#manifiesto" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm text-white hover:bg-white/5 hover:text-nb-lime">Manifiesto</a>
+      <a href="#transmedia" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm text-white hover:bg-white/5 hover:text-nb-lime">Transmedia</a>
+      <a href="#biomateriales" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm text-white hover:bg-white/5 hover:text-nb-lime">Biomateriales</a>
+      <a href="#instalacion" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm text-white hover:bg-white/5 hover:text-nb-lime">Instalación</a>
+      <a href="#nosotros" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm text-white hover:bg-white/5 hover:text-nb-lime">Nosotros</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION (00:00 - 00:04 STYLE) ==================== -->
+  <section id="inicio" class="relative min-h-screen flex flex-col justify-between items-center text-center pt-32 pb-10 px-4 sm:px-6 hero-volumetric border-b border-white/10 overflow-hidden">
+
+    <!-- Canvas interactivo de partículas bioluminiscentes flotantes -->
+    <canvas id="bio-particles" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Anotaciones geométricas/botánicas flotantes sutiles en el fondo -->
+    <div class="hidden lg:block absolute top-32 left-14 text-[11px] font-mono text-nb-lime/25 select-none pointer-events-none">
+      [ BIO-FLUX // 98.4% ]
+    </div>
+    <div class="hidden lg:block absolute top-44 right-16 text-[11px] font-mono text-white/15 select-none pointer-events-none">
+      CO₂ + H₂O → C₆H₁₂O₆ + O₂
+    </div>
+    <div class="hidden lg:block absolute bottom-32 left-20 text-[11px] font-mono text-white/15 select-none pointer-events-none">
+      NODE_SYNC: 01 ↔ 02
+    </div>
+    <div class="hidden lg:block absolute bottom-28 right-20 text-[11px] font-mono text-nb-lime/25 select-none pointer-events-none">
+      [ CABINA 2.00m × 2.00m ]
+    </div>
+
+    <!-- Espaciador superior -->
+    <div class="h-4"></div>
+
+    <!-- Contenido Central del Hero -->
+    <div class="relative z-10 max-w-4xl mx-auto space-y-6">
+      <!-- Badge superior -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-nb-black/75 border border-nb-lime/35 backdrop-blur-md text-[11px] sm:text-xs font-medium tracking-wider text-nb-lime">
+        <span class="w-2 h-2 rounded-full bg-nb-lime animate-ping"></span>
+        <span>Grupo Windou presenta · Taller 3 UNLP</span>
+      </div>
+
+      <!-- Título Principal con Aura Luminosa -->
+      <div class="space-y-2">
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl tracking-tight text-white text-glow-lime leading-none">
+          NeoBloom
+        </h1>
+        <p class="font-display text-lg sm:text-2xl md:text-3xl text-nb-lime tracking-wide pt-1">
+          Tecnología y regeneración
+        </p>
+      </div>
+
+      <!-- Subtítulo exacto -->
+      <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-white/80 font-light leading-relaxed pt-2">
+        La infraestructura alimenta a la flora, la flora nutre a la ciudad y la participación humana perpetúa este ciclo de supervivencia recíproca.
+      </p>
+
+      <!-- Píldoras de navegación rápida estilo hero -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-4">
+        <a href="#manifiesto" class="px-4 py-2 rounded-full bg-nb-lime text-nb-black font-semibold text-xs hover:brightness-110 transition shadow-lime-aura">
+          Iniciar recorrido
+        </a>
+        <a href="#transmedia" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/90 text-xs hover:border-nb-lime/50 transition">
+          9 Piezas Transmedia
+        </a>
+        <a href="#instalacion" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/90 text-xs hover:border-nb-lime/50 transition">
+          Cabina Invernadero
+        </a>
+      </div>
+    </div>
+
+    <!-- Indicador inferior diminuto: 'Descender ↓' -->
+    <a href="#manifiesto" class="relative z-10 inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] uppercase text-nb-muted hover:text-nb-lime transition pt-8">
+      <span>Descender</span>
+      <span class="animate-bounce">↓</span>
+    </a>
+  </section>
+
+  <!-- ==================== 3. MANIFIESTO (00:06 - 00:16 STYLE) ==================== -->
+  <section id="manifiesto" class="relative py-24 sm:py-32 border-b border-white/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Bloque Superior Centrado con Revelado Cinético -->
+      <div class="max-w-4xl mx-auto text-center space-y-5 reveal-up mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-nb-forest/40 border border-nb-lime/30 text-nb-lime text-xs font-medium tracking-widest uppercase">
+          Nada crece cerrado
+        </span>
+
+        <h2 class="font-display text-2xl sm:text-4xl md:text-5xl text-white leading-tight">
+          Un nuevo ciclo comienza a crecer
+        </h2>
+
+        <p class="text-base sm:text-lg md:text-xl text-nb-muted leading-relaxed font-light pt-2">
+          NeoBloom nació de una idea simple, la ciudad y la naturaleza se cuidan mejor juntas. Creemos en un futuro donde la tecnología, la naturaleza y las personas trabajan en equipo para regenerar lo que hoy se daña.
+        </p>
+
+        <p class="font-display text-base sm:text-xl text-nb-lime pt-3 text-glow-lime">
+          Y vos sos parte de esto. Sin tu mano, el ciclo no gira.
+        </p>
+
+        <div class="pt-4">
+          <a href="#biomateriales" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-nb-lime text-nb-black font-semibold text-xs sm:text-sm tracking-wide hover:brightness-110 transition shadow-lime-aura">
+            <span>Descubrí los biomateriales</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Composición Inferior: Acento Cinético Helix / Nodos + Marco Visual del Manifiesto -->
+      <div class="grid lg:grid-cols-12 gap-8 items-center reveal-up">
+
+        <!-- Panel Izquierdo: 3 Pilares del Ciclo Simbiótico + Hélice Verde -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="spotlight-card rounded-3xl p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs text-nb-lime">01 // INFRAESTRUCTURA</span>
+              <span class="w-2 h-2 rounded-full bg-nb-lime"></span>
+            </div>
+            <h3 class="font-display text-sm sm:text-base text-white mb-1.5">Alimenta a la flora</h3>
+            <p class="text-xs sm:text-sm text-nb-muted leading-relaxed">
+              Sistemas hidropónicos y sensores bioeléctricos sostienen el crecimiento de especies híbridas en entornos urbanos.
+            </p>
+          </div>
+
+          <div class="spotlight-card rounded-3xl p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs text-nb-lime">02 // FLORA ACTIVA</span>
+              <span class="w-2 h-2 rounded-full bg-nb-lime"></span>
+            </div>
+            <h3 class="font-display text-sm sm:text-base text-white mb-1.5">Nutre a la ciudad</h3>
+            <p class="text-xs sm:text-sm text-nb-muted leading-relaxed">
+              Las plantas procesan energía limpia, purifican el aire y generan biomateriales regenerativos.
+            </p>
+          </div>
+
+          <div class="spotlight-card rounded-3xl p-6 border-nb-lime/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs text-nb-lime">03 // PARTICIPACIÓN HUMANA</span>
+              <span class="w-2 h-2 rounded-full bg-nb-lime animate-ping"></span>
+            </div>
+            <h3 class="font-display text-sm sm:text-base text-white mb-1.5">Perpetúa el ciclo</h3>
+            <p class="text-xs sm:text-sm text-nb-muted leading-relaxed">
+              La coordinación colectiva activa la cosecha de bio-esporas y mantiene vivo el equilibrio del ecosistema.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Marco para Fotografía/Visuales del Manifiesto + Hélice Cinética -->
+        <div class="lg:col-span-7">
+          <div class="rounded-4xl bg-nb-black/80 border border-white/10 p-4 sm:p-6 shadow-forest-deep">
+            <div class="flex items-center justify-between text-[11px] font-mono text-nb-muted mb-3 px-1">
+              <span>ARCHIVO VISUAL // MANIFIESTO_01</span>
+              <span class="text-nb-lime">SIMBIOSIS URBANA</span>
+            </div>
+
+            <div class="media-frame aspect-[16/10] rounded-3xl flex flex-col items-center justify-center p-6 text-center">
+              <!-- Hélice ADN / Botánica SVG de fondo -->
+              <svg class="w-48 h-32 mb-3 opacity-85" viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 30 C 65 30, 65 110, 130 110 C 195 110, 195 30, 250 30" stroke="#9FDC56" stroke-width="2.5" class="svg-flow-line"/>
+                <path d="M10 110 C 65 110, 65 30, 130 30 C 195 30, 195 110, 250 110" stroke="#405943" stroke-width="2.5"/>
+                <circle cx="70" cy="70" r="6" fill="#9FDC56"/>
+                <circle cx="130" cy="30" r="5" fill="#FFFFFF"/>
+                <circle cx="130" cy="110" r="5" fill="#9FDC56"/>
+                <circle cx="190" cy="70" r="6" fill="#FFFFFF"/>
+              </svg>
+              <span class="font-display text-xs sm:text-sm text-white">Visual Principal del Manifiesto</span>
+              <span class="text-xs text-nb-muted mt-1 max-w-md">
+                Reemplazar este contenedor con la fotografía conceptual o render del universo NeoBloom.
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Ticker Cinético estilo video (00:10 - 00:16) -->
+    <div class="mt-20 border-y border-white/10 bg-nb-black/50 py-4 overflow-hidden">
+      <div class="animate-marquee flex items-center gap-10">
+        <span class="font-display text-xl sm:text-3xl text-white/90">NADA CRECE CERRADO</span>
+        <span class="text-nb-lime text-2xl">✦</span>
+        <span class="font-display text-xl sm:text-3xl text-nb-lime">TECNOLOGÍA Y REGENERACIÓN</span>
+        <span class="text-white/40 text-2xl">✦</span>
+        <span class="font-display text-xl sm:text-3xl text-white/90">SIN TU MANO EL CICLO NO GIRA</span>
+        <span class="text-nb-lime text-2xl">✦</span>
+        <span class="font-display text-xl sm:text-3xl text-nb-lime">ECOSISTEMA NEOBLOOM</span>
+        <span class="text-white/40 text-2xl">✦</span>
+        <!-- Duplicado para loop continuo -->
+        <span class="font-display text-xl sm:text-3xl text-white/90">NADA CRECE CERRADO</span>
+        <span class="text-nb-lime text-2xl">✦</span>
+        <span class="font-display text-xl sm:text-3xl text-nb-lime">TECNOLOGÍA Y REGENERACIÓN</span>
+        <span class="text-white/40 text-2xl">✦</span>
+        <span class="font-display text-xl sm:text-3xl text-white/90">SIN TU MANO EL CICLO NO GIRA</span>
+        <span class="text-nb-lime text-2xl">✦</span>
+        <span class="font-display text-xl sm:text-3xl text-nb-lime">ECOSISTEMA NEOBLOOM</span>
+        <span class="text-white/40 text-2xl">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. TRANSMEDIA (STAGE EXPLORER + BENTO + COMUNIDAD) ==================== -->
+  <section id="transmedia" class="py-24 sm:py-32 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Encabezado + Intro Exacta -->
+      <div class="grid lg:grid-cols-12 gap-8 items-end mb-14 reveal-up">
+        <div class="lg:col-span-6">
+          <span class="text-xs font-semibold tracking-[0.22em] text-nb-lime uppercase block mb-3">02 // ECOSISTEMA NARRATIVO</span>
+          <h2 class="font-display text-2xl sm:text-4xl md:text-5xl text-white leading-tight">
+            Transmedia
+          </h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="text-sm sm:text-base text-nb-muted leading-relaxed">
+            NeoBloom se expande a través de diferentes plataformas y experiencias que se complementan entre sí. Cada soporte aporta una nueva pieza al universo, conectando lo digital con lo físico e invitando a los usuarios a descubrir, explorar y formar parte de su ecosistema.
+          </p>
+        </div>
+      </div>
+
+      <!-- Explorador Interactivo de Etapas (Inspirado en 00:19-00:25 del video) -->
+      <div class="rounded-4xl bg-nb-black/90 border border-white/10 p-5 sm:p-8 mb-10 shadow-forest-deep reveal-up">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div>
+            <span class="text-[11px] font-mono text-nb-lime uppercase tracking-widest">RECORRIDO INTERACTIVO DEL USUARIO</span>
+            <h3 class="font-display text-base sm:text-lg text-white mt-1">Explorador del Sistema Transmedia (9 Piezas)</h3>
+          </div>
+          <!-- Filtros de categoría -->
+          <div class="flex flex-wrap gap-2" id="transmedia-filters">
+            <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nb-lime text-nb-black transition">Todas (09)</button>
+            <button data-filter="fisico" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-nb-muted hover:text-white border border-white/10 transition">Territorio & Objetos</button>
+            <button data-filter="digital" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-nb-muted hover:text-white border border-white/10 transition">Soportes Digitales</button>
+            <button data-filter="audiovisual" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-nb-muted hover:text-white border border-white/10 transition">Lúdico & Audiovisual</button>
+          </div>
+        </div>
+
+        <!-- Selector rápido de pasos (Step Pills 01 a 09) -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-4 border-b border-white/10" id="step-selector"></div>
+
+        <!-- Visor Destacado de la Pieza Seleccionada -->
+        <div id="featured-piece-stage" class="grid lg:grid-cols-12 gap-6 pt-6 items-center"></div>
+      </div>
+
+      <!-- Bento Grid Dinámico de las 9 Piezas (No apilado en lista plana) -->
+      <div id="transmedia-bento" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 reveal-up"></div>
+
+      <!-- Sub-sección: Carrusel Comunidad Co-Bloom (@comunidad_cobloom) -->
+      <div class="mt-20 rounded-4xl bg-gradient-to-br from-nb-black via-nb-surface to-nb-forest/30 border border-nb-lime/25 p-6 sm:p-10 reveal-up">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nb-lime/15 border border-nb-lime/30 text-nb-lime text-[11px] font-mono mb-3">
+              <span>@comunidad_cobloom</span>
+              <span>•</span>
+              <span>EXPANSIÓN ORGÁNICA</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-3xl text-white">
+              Comunidad Co-Bloom
+            </h3>
+            <p class="text-xs sm:text-sm text-nb-muted leading-relaxed mt-2">
+              En paralelo a la comunicación institucional de NeoBloom, creamos una cuenta comunitaria con tono cercano y juvenil que amplifica cada hito: reels de hallazgos en la facultad, detrás de escena, GRWM de los recolectores, memes del universo y cuenta regresiva hacia la muestra.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="https://www.instagram.com/comunidad_cobloom?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-nb-lime hover:text-nb-black text-white text-xs font-medium transition">
+              Ver @comunidad_cobloom ↗
+            </a>
+            <button id="comm-prev" aria-label="Anterior post" class="w-10 h-10 rounded-full bg-nb-black border border-white/15 flex items-center justify-center text-white hover:border-nb-lime">←</button>
+            <button id="comm-next" aria-label="Siguiente post" class="w-10 h-10 rounded-full bg-nb-lime text-nb-black font-bold flex items-center justify-center hover:brightness-110">→</button>
+          </div>
+        </div>
+
+        <!-- Carrusel Horizontal de Contenidos de Comunidad -->
+        <div id="community-carousel" class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+
+          <div class="snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl bg-nb-black/90 border border-white/10 p-4 flex flex-col justify-between">
+            <div class="media-frame aspect-[9/14] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-semibold text-white">Reel 01 · El Enchufe</span>
+              <span class="text-[11px] text-nb-muted mt-1">Captura / Video vertical</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-nb-lime uppercase">REEL // HALLAZGO</span>
+              <p class="text-xs text-white/90 mt-1">Primeros avistamientos del póster enchufe en la facultad y reacciones.</p>
+            </div>
+          </div>
+
+          <div class="snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl bg-nb-black/90 border border-white/10 p-4 flex flex-col justify-between">
+            <div class="media-frame aspect-[9/14] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-semibold text-white">Reel 02 · Búsqueda</span>
+              <span class="text-[11px] text-nb-muted mt-1">Captura / Video vertical</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-nb-lime uppercase">REEL // COORDENADAS</span>
+              <p class="text-xs text-white/90 mt-1">Siguiendo las pistas del minijuego hasta encontrar el módulo tubular oculto.</p>
+            </div>
+          </div>
+
+          <div class="snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl bg-nb-black/90 border border-white/10 p-4 flex flex-col justify-between">
+            <div class="media-frame aspect-[9/14] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-semibold text-white">Reel 03 · GRWM Cosecha</span>
+              <span class="text-[11px] text-nb-muted mt-1">Captura / Video vertical</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-nb-lime uppercase">REEL // BACKSTAGE</span>
+              <p class="text-xs text-white/90 mt-1">Preparando el equipamiento de recolección y guanteletes bio-wearables.</p>
+            </div>
+          </div>
+
+          <div class="snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl bg-nb-black/90 border border-white/10 p-4 flex flex-col justify-between">
+            <div class="media-frame aspect-[9/14] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-semibold text-white">Reel 04 · La Noche Co-Bloom</span>
+              <span class="text-[11px] text-nb-muted mt-1">Captura / Video vertical</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-nb-lime uppercase">REEL // LATE NIGHT</span>
+              <p class="text-xs text-white/90 mt-1">Clips del programa especial, degustación de bio-esporas y memes del fandom.</p>
+            </div>
+          </div>
+
+          <div class="snap-start shrink-0 w-[260px] sm:w-[285px] rounded-3xl bg-nb-black/90 border border-white/10 p-4 flex flex-col justify-between">
+            <div class="media-frame aspect-[9/14] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-semibold text-white">Reel 05 · Cuenta Regresiva</span>
+              <span class="text-[11px] text-nb-muted mt-1">Captura / Video vertical</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-nb-lime uppercase">REEL // MUESTRA</span>
+              <p class="text-xs text-white/90 mt-1">Convocatoria abierta en duplas para entrar a la cabina invernadero.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 5. BIOMATERIALES (ARCH-CARD SHOWCASE CAROUSEL) ==================== -->
+  <section id="biomateriales" class="py-24 sm:py-32 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 reveal-up">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold tracking-[0.22em] text-nb-lime uppercase block mb-3">03 // MATERIA VIVA & SOPORTES</span>
+          <h2 class="font-display text-2xl sm:text-4xl md:text-5xl text-white leading-tight mb-3">
+            Biomateriales
+          </h2>
+          <p class="text-sm sm:text-base text-nb-muted leading-relaxed">
+            Especímenes cultivados y compuestos orgánicos desarrollados para integrar sensores táctiles, conductividad bioeléctrica y vestimenta simbiótica.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 self-start sm:self-end">
+          <button id="bio-prev" aria-label="Anterior biomaterial" class="w-11 h-11 rounded-full bg-nb-black border border-white/15 flex items-center justify-center text-white hover:border-nb-lime hover:text-nb-lime transition">
+            ←
+          </button>
+          <button id="bio-next" aria-label="Siguiente biomaterial" class="w-11 h-11 rounded-full bg-nb-lime text-nb-black font-bold flex items-center justify-center hover:brightness-110 transition shadow-lime-subtle">
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Carrusel de Tarjetas Arco -->
+      <div id="bio-carousel" class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 reveal-up">
+
+        <div class="bio-slide spotlight-card snap-start shrink-0 w-[275px] sm:w-[300px] rounded-arch p-5 pt-7 flex flex-col items-center text-center">
+          <div class="media-frame w-44 h-44 rounded-full mb-6 flex flex-col items-center justify-center p-4">
+            <span class="text-xs font-medium text-white">Foto Biomaterial 01</span>
+            <span class="text-[10px] text-nb-muted mt-1">Cala + Sensor Huella</span>
+          </div>
+          <span class="text-[10px] font-mono tracking-widest text-nb-lime uppercase mb-1">ESPECIMEN // 01</span>
+          <h3 class="font-display text-sm text-white mb-2">Cala Bio-Conductora</h3>
+          <p class="text-xs text-nb-muted leading-relaxed mb-5">
+            Hoja natural equipada con sticker capacitivo de huella dactilar que traduce el tacto humano en señales lumínicas.
+          </p>
+          <div class="w-full pt-3 border-t border-white/10 flex justify-between text-[10px] text-nb-muted">
+            <span>Estado: <strong class="text-white">Activo</strong></span>
+            <span>Origen: <strong class="text-nb-lime">Botánico</strong></span>
+          </div>
+        </div>
+
+        <div class="bio-slide spotlight-card snap-start shrink-0 w-[275px] sm:w-[300px] rounded-arch p-5 pt-7 flex flex-col items-center text-center">
+          <div class="media-frame w-44 h-44 rounded-full mb-6 flex flex-col items-center justify-center p-4">
+            <span class="text-xs font-medium text-white">Foto Biomaterial 02</span>
+            <span class="text-[10px] text-nb-muted mt-1">Musgo & Guantelete</span>
+          </div>
+          <span class="text-[10px] font-mono tracking-widest text-nb-lime uppercase mb-1">ESPECIMEN // 02</span>
+          <h3 class="font-display text-sm text-white mb-2">Tejido de Musgo Vivo</h3>
+          <p class="text-xs text-nb-muted leading-relaxed mb-5">
+            Cultivo briofítico integrado en los guanteletes de cosecha para mantener humedad y conexión orgánica.
+          </p>
+          <div class="w-full pt-3 border-t border-white/10 flex justify-between text-[10px] text-nb-muted">
+            <span>Estado: <strong class="text-white">Simbiótico</strong></span>
+            <span>Origen: <strong class="text-nb-lime">Orgánico</strong></span>
+          </div>
+        </div>
+
+        <div class="bio-slide spotlight-card snap-start shrink-0 w-[275px] sm:w-[300px] rounded-arch p-5 pt-7 flex flex-col items-center text-center">
+          <div class="media-frame w-44 h-44 rounded-full mb-6 flex flex-col items-center justify-center p-4">
+            <span class="text-xs font-medium text-white">Foto Biomaterial 03</span>
+            <span class="text-[10px] text-nb-muted mt-1">Bioplástico Translúcido</span>
+          </div>
+          <span class="text-[10px] font-mono tracking-widest text-nb-lime uppercase mb-1">ESPECIMEN // 03</span>
+          <h3 class="font-display text-sm text-white mb-2">Membrana de Alginato</h3>
+          <p class="text-xs text-nb-muted leading-relaxed mb-5">
+            Película flexible biodegradable que recubre el cableado y protege los nodos electrónicos de la humedad.
+          </p>
+          <div class="w-full pt-3 border-t border-white/10 flex justify-between text-[10px] text-nb-muted">
+            <span>Estado: <strong class="text-white">Curado</strong></span>
+            <span>Origen: <strong class="text-nb-lime">Algas</strong></span>
+          </div>
+        </div>
+
+        <div class="bio-slide spotlight-card snap-start shrink-0 w-[275px] sm:w-[300px] rounded-arch p-5 pt-7 flex flex-col items-center text-center">
+          <div class="media-frame w-44 h-44 rounded-full mb-6 flex flex-col items-center justify-center p-4">
+            <span class="text-xs font-medium text-white">Foto Biomaterial 04</span>
+            <span class="text-[10px] text-nb-muted mt-1">Hoja Ticket QR</span>
+          </div>
+          <span class="text-[10px] font-mono tracking-widest text-nb-lime uppercase mb-1">ESPECIMEN // 04</span>
+          <h3 class="font-display text-sm text-white mb-2">Lámina Ticket Biológica</h3>
+          <p class="text-xs text-nb-muted leading-relaxed mb-5">
+            Hoja natural preservada con venación conductora y código QR entregada como recuerdo tras completar la cosecha.
+          </p>
+          <div class="w-full pt-3 border-t border-white/10 flex justify-between text-[10px] text-nb-muted">
+            <span>Estado: <strong class="text-white">Sellado</strong></span>
+            <span>Origen: <strong class="text-nb-lime">Foliar</strong></span>
+          </div>
+        </div>
+
+        <div class="bio-slide spotlight-card snap-start shrink-0 w-[275px] sm:w-[300px] rounded-arch p-5 pt-7 flex flex-col items-center text-center">
+          <div class="media-frame w-44 h-44 rounded-full mb-6 flex flex-col items-center justify-center p-4">
+            <span class="text-xs font-medium text-white">Foto Biomaterial 05</span>
+            <span class="text-[10px] text-nb-muted mt-1">Sustrato Hidropónico</span>
+          </div>
+          <span class="text-[10px] font-mono tracking-widest text-nb-lime uppercase mb-1">ESPECIMEN // 05</span>
+          <h3 class="font-display text-sm text-white mb-2">Matriz Nutriente</h3>
+          <p class="text-xs text-nb-muted leading-relaxed mb-5">
+            Solución bio-activa que circula por las bancadas de PVC alimentando las 10 cápsulas sensorizadas.
+          </p>
+          <div class="w-full pt-3 border-t border-white/10 flex justify-between text-[10px] text-nb-muted">
+            <span>Estado: <strong class="text-white">En flujo</strong></span>
+            <span>Origen: <strong class="text-nb-lime">Mineral</strong></span>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="bio-dots" class="flex justify-center gap-2 mt-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. INSTALACIÓN ('LA COSECHA · CABINA INVERNADERO 2x2m') ==================== -->
+  <section id="instalacion" class="py-24 sm:py-32 border-b border-white/10 bg-nb-black/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Narrativa Conceptual de La Cosecha -->
+      <div class="grid lg:grid-cols-12 gap-10 items-start mb-14 reveal-up">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-semibold tracking-[0.22em] text-nb-lime uppercase block">04 // EXPERIENCIA FÍSICA COLECTIVA</span>
+          <h2 class="font-display text-2xl sm:text-4xl md:text-5xl text-white leading-tight">
+            La Cosecha · Cabina Invernadero 2×2m
+          </h2>
+          <p class="text-sm sm:text-base text-nb-lime/90 font-medium leading-relaxed">
+            La idea del evento de cosecha surgió porque este momento simboliza la maduración plena de la planta y el fruto, un punto clave que vinculamos directamente con la nueva ola de suministración de energía limpia y regenerativa.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4 text-sm sm:text-base text-nb-muted leading-relaxed">
+          <p>
+            Se trata de una <strong class="text-white font-medium">cabina invernadero de 2×2 metros</strong> donde dos personas ingresan y se disponen en cada banca <strong class="text-white font-medium">invertidas en espejo (de espaldas entre sí)</strong>. Para recolectar las muestras deben ponerse de acuerdo y comunicarse en voz alta, ya que ninguno puede ver la bancada del otro.
+          </p>
+          <p>
+            Dependiendo de las combinaciones y la sincronía que logren entre ambos, el sistema proyecta una <strong class="text-nb-lime font-medium">imagen favorecedora y limpia</strong> —donde predomina la vitalidad orgánica de las plantas— o una <strong class="text-white font-medium">visual más rota y desfavorecedora</strong>, saturada de interferencia tecnológica.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Cards de Especificaciones Clave -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12 reveal-up">
+        <div class="spotlight-card rounded-3xl p-5">
+          <span class="font-mono text-[11px] text-nb-lime uppercase">INTERFAZ TÁCTIL</span>
+          <h3 class="font-display text-sm text-white mt-1.5 mb-1">10 Cápsulas & Sensores Dactilares</h3>
+          <p class="text-xs text-nb-muted leading-relaxed">5 especímenes por lateral con huellas capacitivas integradas en las hojas.</p>
+        </div>
+
+        <div class="spotlight-card rounded-3xl p-5">
+          <span class="font-mono text-[11px] text-nb-lime uppercase">SEÑALIZACIÓN</span>
+          <h3 class="font-display text-sm text-white mt-1.5 mb-1">Guía: Secuencia de Luces LED</h3>
+          <p class="text-xs text-nb-muted leading-relaxed">Patrones lumínicos cruzados entre bancadas que exigen diálogo constante.</p>
+        </div>
+
+        <div class="spotlight-card rounded-3xl p-5">
+          <span class="font-mono text-[11px] text-nb-lime uppercase">FEEDBACK VISUAL</span>
+          <h3 class="font-display text-sm text-white mt-1.5 mb-1">Proyección Reactiva</h3>
+          <p class="text-xs text-nb-muted leading-relaxed">Visual orgánica y limpia ante la armonía, o rota y glitcheada ante el desfasaje.</p>
+        </div>
+
+        <div class="spotlight-card rounded-3xl p-5 border-nb-lime/35">
+          <span class="font-mono text-[11px] text-nb-lime uppercase">CERTIFICADO VIVO</span>
+          <h3 class="font-display text-sm text-white mt-1.5 mb-1">Recompensa: Hoja Ticket con QR</h3>
+          <p class="text-xs text-nb-muted leading-relaxed">Al completar la cosecha reciben una lámina vegetal con circuitos y código QR.</p>
+        </div>
+      </div>
+
+      <!-- Video Destacado de la Muestra Final + Ticket de Protocolo -->
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch mb-10 reveal-up">
+        <div class="lg:col-span-8 rounded-4xl bg-nb-black border border-white/10 p-4 sm:p-6 flex flex-col justify-between">
+          <div class="media-frame aspect-video rounded-3xl flex flex-col items-center justify-center p-6 text-center group cursor-pointer">
+            <div class="w-16 h-16 rounded-full bg-nb-lime text-nb-black flex items-center justify-center mb-4 shadow-lime-aura group-hover:scale-110 transition">
+              <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="font-display text-sm sm:text-base text-white">Video Registro · Instalación Final en Muestra</span>
+            <span class="text-xs text-nb-muted mt-1.5 max-w-md">
+              Reemplazar con el video oficial de la cabina invernadero 2×2m en funcionamiento durante la exposición.
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 px-2 text-xs text-nb-muted">
+            <span class="text-nb-lime font-mono">● MUESTRA FINAL // CABINA 2×2M</span>
+            <span>Duplas en espejo • Proyección en tiempo real</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta Ticket Contrastada -->
+        <div class="lg:col-span-4">
+          <div class="ticket-paper h-full p-7 sm:p-8 flex flex-col justify-between shadow-2xl">
+            <div>
+              <span class="inline-block px-2.5 py-1 bg-nb-lime text-nb-black font-mono text-[10px] font-bold uppercase tracking-wider mb-4">
+                DINÁMICA EN ESPEJO
+              </span>
+              <h3 class="font-display text-xl text-nb-black leading-snug mb-3">
+                Sincronía o interferencia
+              </h3>
+              <p class="text-xs sm:text-sm text-nb-black/80 leading-relaxed mb-4">
+                Cada combinación de toques altera el equilibrio del ecosistema: cuando la dupla se escucha, la naturaleza florece en pantalla; cuando se desconectan, la máquina fragmenta la imagen.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-nb-black/15 space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-nb-black/60">Disposición:</span>
+                <span class="font-semibold">De espaldas (espejo)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-nb-black/60">Cápsulas:</span>
+                <span class="font-semibold">10 sensores dactilares</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-nb-black/60">Entrega final:</span>
+                <span class="font-semibold">Hoja Ticket con QR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carrusel / Galería de Fotos de la Instalación -->
+      <div class="rounded-4xl bg-nb-black/80 border border-white/10 p-5 sm:p-7 reveal-up">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <span class="text-[11px] font-mono text-nb-lime uppercase">REGISTRO FOTOGRÁFICO</span>
+            <h3 class="font-display text-base text-white mt-0.5">Vistas de la cabina y participación</h3>
+          </div>
+          <div class="flex gap-2">
+            <button id="inst-prev" aria-label="Anterior foto" class="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white hover:border-nb-lime">←</button>
+            <button id="inst-next" aria-label="Siguiente foto" class="w-9 h-9 rounded-full bg-nb-lime text-nb-black font-bold flex items-center justify-center hover:brightness-110">→</button>
+          </div>
+        </div>
+
+        <div id="inst-carousel" class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+          <div class="snap-start shrink-0 w-[280px] sm:w-[340px] rounded-3xl bg-nb-surface border border-white/10 p-3.5">
+            <div class="media-frame aspect-[4/3] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-medium text-white">Foto Instalación 01</span>
+              <span class="text-[11px] text-nb-muted mt-1">Vista general cabina 2×2m</span>
+            </div>
+            <p class="text-xs text-nb-muted px-1">Estructura exterior e interior del invernadero con iluminación LED.</p>
+          </div>
+
+          <div class="snap-start shrink-0 w-[280px] sm:w-[340px] rounded-3xl bg-nb-surface border border-white/10 p-3.5">
+            <div class="media-frame aspect-[4/3] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-medium text-white">Foto Instalación 02</span>
+              <span class="text-[11px] text-nb-muted mt-1">Bancadas en espejo & cápsulas</span>
+            </div>
+            <p class="text-xs text-nb-muted px-1">Detalle de las 10 cápsulas con sensores dactilares sobre las hojas.</p>
+          </div>
+
+          <div class="snap-start shrink-0 w-[280px] sm:w-[340px] rounded-3xl bg-nb-surface border border-white/10 p-3.5">
+            <div class="media-frame aspect-[4/3] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-medium text-white">Foto Instalación 03</span>
+              <span class="text-[11px] text-nb-muted mt-1">Proyección orgánica vs. rota</span>
+            </div>
+            <p class="text-xs text-nb-muted px-1">Respuesta visual proyectada según la coordinación de la dupla.</p>
+          </div>
+
+          <div class="snap-start shrink-0 w-[280px] sm:w-[340px] rounded-3xl bg-nb-surface border border-white/10 p-3.5">
+            <div class="media-frame aspect-[4/3] rounded-2xl mb-3 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-medium text-white">Foto Instalación 04</span>
+              <span class="text-[11px] text-nb-muted mt-1">Entrega de Hoja Ticket QR</span>
+            </div>
+            <p class="text-xs text-nb-muted px-1">Participantes recibiendo su lámina biológica al finalizar la cosecha.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 7. NOSOTROS ('GRUPO WINDOU' — 8 POP-UP VIDEOS + 6 INTEGRANTES) ==================== -->
+  <section id="nosotros" class="py-24 sm:py-32 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Encabezado -->
+      <div class="max-w-3xl mb-16 reveal-up">
+        <span class="text-xs font-semibold tracking-[0.22em] text-nb-lime uppercase block mb-3">05 // DETRÁS DEL ECOSISTEMA</span>
+        <h2 class="font-display text-2xl sm:text-4xl md:text-5xl text-white leading-tight mb-4">
+          Nosotros · Grupo Windou
+        </h2>
+        <p class="text-sm sm:text-base text-nb-muted leading-relaxed">
+          Bitácora viva de nuestro recorrido en Taller 3: desde el prototipado de sensores y biomateriales hasta el montaje final de la cabina.
+        </p>
+      </div>
+
+      <!-- 8 Pop-Up Videos Orgánicos que aparecen con animación spring al scrollear -->
+      <div class="mb-24">
+        <div class="flex items-center justify-between mb-6">
+          <span class="text-xs font-mono text-nb-lime uppercase tracking-widest">BITÁCORA EN MOVIMIENTO // 08 CLIPS DE PROCESO</span>
+          <span class="text-[11px] text-nb-muted hidden sm:inline">Hacé clic en cualquier clip para previsualizar</span>
+        </div>
+
+        <div id="popup-videos-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+
+          <!-- Pop Video 1 -->
+          <div class="pop-video-card cursor-pointer group" data-delay="0" data-title="Clip 01 · Ideación & Universo">
+            <div class="rounded-3xl bg-nb-black border border-white/10 p-3 group-hover:border-nb-lime/60 transition shadow-lg">
+              <div class="media-frame aspect-[9/13] rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="w-10 h-10 rounded-full bg-nb-lime/20 border border-nb-lime text-nb-lime flex items-center justify-center mb-2 group-hover:bg-nb-lime group-hover:text-nb-black transition">▶</div>
+                <span class="text-xs font-medium text-white">Pop Video 01</span>
+                <span class="text-[10px] text-nb-muted mt-0.5">Bocetos y universo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pop Video 2 (Desfasado verticalmente en desktop) -->
+          <div class="pop-video-card md:mt-8 cursor-pointer group" data-delay="90" data-title="Clip 02 · Cultivo de Biomateriales">
+            <div class="rounded-3xl bg-nb-black border border-white/10 p-3 group-hover:border-nb-lime/60 transition shadow-lg">
+              <div class="media-frame aspect-[9/13] rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="w-10 h-10 rounded-full bg-nb-lime/20 border border-nb-lime text-nb-lime flex items-center justify-center mb-2 group-hover:bg-nb-lime group-hover:text-nb-black transition">▶</div>
+                <span class="text-xs font-medium text-white">Pop Video 02</span>
+                <span class="text-[10px] text-nb-muted mt-0.5">Pruebas bioplástico</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pop Video 3 -->
+          <div class="pop-video-card cursor-pointer group" data-delay="180" data-title="Clip 03 · Hardware & Sensores">
+            <div class="rounded-3xl bg-nb-black border border-white/10 p-3 group-hover:border-nb-lime/60 transition shadow-lg">
+              <div class="media-frame aspect-[9/13] rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="w-10 h-10 rounded-full bg-nb-lime/20 border border-nb-lime text-nb-lime flex items-center justify-center mb-2 group-hover:bg-nb-lime group-hover:text-nb-black transition">▶</div>
+                <span class="text-xs font-medium text-white">Pop Video 03</span>
+                <span class="text-[10px] text-nb-muted mt-0.5">Soldadura y placas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pop Video 4 (Desfasado) -->
+          <div class="pop-video-card md:mt-8 cursor-pointer group" data-delay="270" data-title="Clip 04 · Software & Proyección">
+            <div class="rounded-3xl bg-nb-black border border-white/10 p-3 group-hover:border-nb-lime/60 transition shadow-lg">
+              <div class="media-frame aspect-[9/13] rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="w-10 h-10 rounded-full bg-nb-lime/20 border border-nb-lime text-nb-lime flex items-center justify-center mb-2 group-hover:bg-nb-lime group-hover:text-nb-black transition">▶</div>
+                <span class="text-xs font-medium text-white">Pop Video 04</span>
+                <span class="text-[10px] text-nb-muted mt-0.5">Visuales reactivas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pop Video 5 -->
+          <div class="pop-video-card cursor-pointer group" data-delay="120" data-title="Clip 05 · Rodaje Tráiler & Late Night">
+            <div class="rounded-3xl bg-nb-black border border-white/10 p-3 group-hover:border-nb-lime/60 transition shadow-lg">
+              <div class="media-frame aspect-[9/13] rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="w-10 h-10 rounded-full bg-nb-lime/20 border border-nb-lime text-nb-lime flex items-center justify-center mb-2 group-hover:bg-nb-lime group-hover:text-nb-black transition">▶</div>
+                <span class="text-xs font-medium text-white">Pop Video 05</span>
+                <span class="text-[10px] text-nb-muted mt-0.5">Backstage rodaje</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pop Video 6 (Desfasado) -->
+          <div class="pop-video-card md:mt-8 cursor-pointer group" data-delay="210" data-title="Clip 06 · Guanteletes Bio-Wearables">
+            <div class="rounded-3xl bg-nb-black border border-white/10 p-3 group-hover:border-nb-lime/60 transition shadow-lg">
+              <div class="media-frame aspect-[9/13] rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="w-10 h-10 rounded-full bg-nb-lime/20 border border-nb-lime text-nb-lime flex items-center justify-center mb-2 group-hover:bg-nb-lime group-hover:text-nb-black transition">▶</div>
+                <span class="text-xs font-medium text-white">Pop Video 06</span>
+                <span class="text-[10px] text-nb-muted mt-0.5">Confección y musgo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pop Video 7 -->
+          <div class="pop-video-card cursor-pointer group" data-delay="300" data-title="Clip 07 · Armado Estructura 2x2m">
+            <div class="rounded-3xl bg-nb-black border border-white/10 p-3 group-hover:border-nb-lime/60 transition shadow-lg">
+              <div class="media-frame aspect-[9/13] rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="w-10 h-10 rounded-full bg-nb-lime/20 border border-nb-lime text-nb-lime flex items-center justify-center mb-2 group-hover:bg-nb-lime group-hover:text-nb-black transition">▶</div>
+                <span class="text-xs font-medium text-white">Pop Video 07</span>
+                <span class="text-[10px] text-nb-muted mt-0.5">Montaje escenográfico</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pop Video 8 (Desfasado) -->
+          <div class="pop-video-card md:mt-8 cursor-pointer group" data-delay="390" data-title="Clip 08 · Pruebas en Muestra">
+            <div class="rounded-3xl bg-nb-black border border-white/10 p-3 group-hover:border-nb-lime/60 transition shadow-lg">
+              <div class="media-frame aspect-[9/13] rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="w-10 h-10 rounded-full bg-nb-lime/20 border border-nb-lime text-nb-lime flex items-center justify-center mb-2 group-hover:bg-nb-lime group-hover:text-nb-black transition">▶</div>
+                <span class="text-xs font-medium text-white">Pop Video 08</span>
+                <span class="text-[10px] text-nb-muted mt-0.5">Equipo en acción</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Los 6 Integrantes en Grilla Mediana 3x2 -->
+      <div class="reveal-up">
+        <div class="mb-8">
+          <span class="text-xs font-mono text-nb-lime uppercase tracking-widest">INTEGRANTES // 06</span>
+          <h3 class="font-display text-xl sm:text-2xl text-white mt-1">Equipo Grupo Windou</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 1. Agostina Milla -->
+          <div class="spotlight-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="media-frame w-24 h-28 rounded-2xl shrink-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-[10px] font-medium text-white">Foto</span>
+                <span class="text-[9px] text-nb-muted">Agostina</span>
+              </div>
+              <div class="space-y-1.5">
+                <a href="https://www.instagram.com/agossmilla" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-mono text-nb-lime hover:underline">
+                  @agossmilla ↗
+                </a>
+                <h4 class="font-display text-sm sm:text-base text-white leading-snug">Agostina Milla</h4>
+                <p class="text-xs text-nb-muted leading-relaxed">
+                  Producción, Diseño Visual, Interacción, Escenografía, Redes
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Juliana Quines Streisys -->
+          <div class="spotlight-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="media-frame w-24 h-28 rounded-2xl shrink-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-[10px] font-medium text-white">Foto</span>
+                <span class="text-[9px] text-nb-muted">Juliana</span>
+              </div>
+              <div class="space-y-1.5">
+                <a href="https://www.instagram.com/empanumita" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-mono text-nb-lime hover:underline">
+                  @empanumita ↗
+                </a>
+                <h4 class="font-display text-sm sm:text-base text-white leading-snug">Juliana Quines Streisys</h4>
+                <p class="text-xs text-nb-muted leading-relaxed">
+                  Diseño Visual, Ilustración, Interacción, Escenografía, Redes, Sonido
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Fiorella Gavilán -->
+          <div class="spotlight-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="media-frame w-24 h-28 rounded-2xl shrink-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-[10px] font-medium text-white">Foto</span>
+                <span class="text-[9px] text-nb-muted">Fiorella</span>
+              </div>
+              <div class="space-y-1.5">
+                <a href="https://www.instagram.com/rella.gav" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-mono text-nb-lime hover:underline">
+                  @rella.gav ↗
+                </a>
+                <h4 class="font-display text-sm sm:text-base text-white leading-snug">Fiorella Gavilán</h4>
+                <p class="text-xs text-nb-muted leading-relaxed">
+                  Software, Diseño Visual, Interacción, Escenografía, Redes
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Fermín Oberti -->
+          <div class="spotlight-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="media-frame w-24 h-28 rounded-2xl shrink-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-[10px] font-medium text-white">Foto</span>
+                <span class="text-[9px] text-nb-muted">Fermín</span>
+              </div>
+              <div class="space-y-1.5">
+                <a href="https://www.instagram.com/obertifermin_" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-mono text-nb-lime hover:underline">
+                  @obertifermin_ ↗
+                </a>
+                <h4 class="font-display text-sm sm:text-base text-white leading-snug">Fermín Oberti</h4>
+                <p class="text-xs text-nb-muted leading-relaxed">
+                  Hardware, Software
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Viviana Quiñonez Lugones -->
+          <div class="spotlight-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="media-frame w-24 h-28 rounded-2xl shrink-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-[10px] font-medium text-white">Foto</span>
+                <span class="text-[9px] text-nb-muted">Viviana</span>
+              </div>
+              <div class="space-y-1.5">
+                <a href="https://www.instagram.com/viviana.quinonez.7" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-mono text-nb-lime hover:underline">
+                  @viviana.quinonez.7 ↗
+                </a>
+                <h4 class="font-display text-sm sm:text-base text-white leading-snug">Viviana Quiñonez Lugones</h4>
+                <p class="text-xs text-nb-muted leading-relaxed">
+                  Escenografía
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Estefanía Raffaelli -->
+          <div class="spotlight-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-start gap-4">
+              <div class="media-frame w-24 h-28 rounded-2xl shrink-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-[10px] font-medium text-white">Foto</span>
+                <span class="text-[9px] text-nb-muted">Estefanía</span>
+              </div>
+              <div class="space-y-1.5">
+                <a href="https://www.instagram.com/teffraff" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-mono text-nb-lime hover:underline">
+                  @teffraff ↗
+                </a>
+                <h4 class="font-display text-sm sm:text-base text-white leading-snug">Estefanía Raffaelli</h4>
+                <p class="text-xs text-nb-muted leading-relaxed">
+                  Escenografía
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER CINÉTICO (01:32 - 01:38 STYLE) ==================== -->
+  <footer class="relative pt-16 pb-12 bg-nb-obsidian overflow-hidden">
+    <!-- Resplandor ambiental inferior -->
+    <div class="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-nb-forest/20 to-transparent pointer-events-none"></div>
+
+    <!-- Banner Cinético Gigante -->
+    <div class="border-b border-white/10 pb-10 mb-12 overflow-hidden">
+      <div class="animate-marquee flex items-center gap-12">
+        <span class="font-display text-4xl sm:text-6xl md:text-7xl text-white tracking-tight">CONECTÁ CON EL CICLO</span>
+        <span class="font-display text-4xl sm:text-6xl md:text-7xl text-nb-lime">NEOBLOOM</span>
+        <span class="font-display text-4xl sm:text-6xl md:text-7xl text-white/30">GRUPO WINDOU</span>
+        <span class="font-display text-4xl sm:text-6xl md:text-7xl text-white tracking-tight">CONECTÁ CON EL CICLO</span>
+        <span class="font-display text-4xl sm:text-6xl md:text-7xl text-nb-lime">NEOBLOOM</span>
+        <span class="font-display text-4xl sm:text-6xl md:text-7xl text-white/30">GRUPO WINDOU</span>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Identidad -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-3.5 h-3.5 rounded-full bg-nb-lime shadow-lime-aura"></span>
+            <span class="font-display text-xl text-white">NeoBloom</span>
+          </div>
+          <p class="text-xs sm:text-sm text-nb-muted leading-relaxed max-w-sm">
+            Tecnología y regeneración. Proyecto integral realizado por <strong class="text-white">Grupo Windou</strong> para Taller 3 — Diseño Multimedial (FDA, UNLP).
+          </p>
+        </div>
+
+        <!-- Enlaces a las 3 cuentas oficiales -->
+        <div class="md:col-span-7 grid sm:grid-cols-3 gap-4">
+
+          <a href="https://www.instagram.com/neobloom.tdm3?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4 flex flex-col justify-between group">
+            <span class="text-[10px] font-mono text-nb-lime uppercase">IG UNIVERSO</span>
+            <div class="mt-3">
+              <span class="font-display text-xs text-white group-hover:text-nb-lime transition block">@neobloom.tdm3 ↗</span>
+              <span class="text-[11px] text-nb-muted mt-0.5 block">Archivo & lore oficial</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/comunidad_cobloom?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4 flex flex-col justify-between group">
+            <span class="text-[10px] font-mono text-nb-lime uppercase">IG COMUNIDAD</span>
+            <div class="mt-3">
+              <span class="font-display text-xs text-white group-hover:text-nb-lime transition block">@comunidad_cobloom ↗</span>
+              <span class="text-[11px] text-nb-muted mt-0.5 block">Reels, pistas & comunidad</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/windou.tdm3?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4 flex flex-col justify-between group">
+            <span class="text-[10px] font-mono text-nb-lime uppercase">IG WINDOU · EQUIPO</span>
+            <div class="mt-3">
+              <span class="font-display text-xs text-white group-hover:text-nb-lime transition block">@windou.tdm3 ↗</span>
+              <span class="text-[11px] text-nb-muted mt-0.5 block">Proceso & producción</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-nb-muted">
+        <div class="flex flex-wrap gap-5">
+          <a href="#inicio" class="hover:text-nb-lime transition">Inicio</a>
+          <a href="#manifiesto" class="hover:text-nb-lime transition">Manifiesto</a>
+          <a href="#transmedia" class="hover:text-nb-lime transition">Transmedia</a>
+          <a href="#biomateriales" class="hover:text-nb-lime transition">Biomateriales</a>
+          <a href="#instalacion" class="hover:text-nb-lime transition">Instalación</a>
+          <a href="#nosotros" class="hover:text-nb-lime transition">Nosotros</a>
+        </div>
+        <span>Grupo Windou · UNLP · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE PREVISUALIZACIÓN PARA POP VIDEOS ==================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-md rounded-4xl bg-nb-black border border-nb-lime/40 p-6 shadow-lime-aura">
+      <div class="flex items-center justify-between mb-4">
+        <span id="modal-video-title" class="font-display text-xs sm:text-sm text-nb-lime">Clip de Proceso</span>
+        <button id="close-modal" aria-label="Cerrar modal" class="w-8 h-8 rounded-full bg-white/10 text-white hover:bg-nb-lime hover:text-nb-black transition">✕</button>
+      </div>
+      <div class="media-frame aspect-[9/14] rounded-3xl flex flex-col items-center justify-center p-6 text-center">
+        <span class="font-display text-sm text-white mb-2">Reproductor de Clip Vertical</span>
+        <p class="text-xs text-nb-muted">
+          Reemplazá este contenedor por tu etiqueta <code class="text-nb-lime">&lt;video src="..." controls autoplay loop&gt;</code> para reproducir el clip del proceso.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVO ==================== -->
+  <script>
+    // 1. Partículas Bioluminiscentes en Hero Canvas
+    (function initParticles() {
+      const canvas = document.getElementById('bio-particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(48, Math.floor((width * height) / 24000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.8,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -Math.random() * 0.45 - 0.1,
+          alpha: Math.random() * 0.6 + 0.2,
+          isLime: Math.random() > 0.35
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) p.y = height + 10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.isLime
+            ? `rgba(159, 220, 86, ${p.alpha})`
+            : `rgba(255, 255, 255, ${p.alpha * 0.55})`;
+          ctx.shadowBlur = p.isLime ? 10 : 0;
+          ctx.shadowColor = '#9FDC56';
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', () => { resize(); createParticles(); });
+      resize();
+      createParticles();
+      draw();
+    })();
+
+    // 2. Spotlight reactivo al mouse en tarjetas
+    document.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 3. Menú móvil
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    mobileToggle.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    });
+
+    // 4. Datos y lógica interactiva para las 9 Piezas Transmedia
+    const transmediaPieces = [
+      {
+        num: '01',
+        tag: 'TERRITORIO FÍSICO · PIEZA 01',
+        title: 'Póster & Primer contacto',
+        desc: 'Póster intervenido con forma de enchufe que incorpora un sticker con el Instagram de NeoBloom y da inicio al recorrido por el universo.',
+        category: 'fisico',
+        span: 'lg:col-span-6',
+        mediaLabel: 'Foto Pieza 01 · Póster Enchufe + Sticker IG'
+      },
+      {
+        num: '02',
+        tag: 'DATO DIGITAL · PIEZA 02',
+        title: 'Flyer & Anticipo',
+        desc: 'Pieza digital que presenta la identidad de NeoBloom y anticipa un acontecimiento, dejando una pista para continuar la experiencia desde su descripción.',
+        category: 'digital',
+        span: 'lg:col-span-6',
+        mediaLabel: 'Foto Pieza 02 · Flyer Digital de Anticipo'
+      },
+      {
+        num: '03',
+        tag: 'SOPORTE DIGITAL · PIEZA 03',
+        title: 'Web & Exploración',
+        desc: 'Plataforma que reúne el manifiesto, el concepto y los biomateriales del universo. También permite interactuar con el sistema y acceder al minijuego.',
+        category: 'digital',
+        span: 'lg:col-span-4',
+        mediaLabel: 'Captura Pieza 03 · Plataforma Web NeoBloom'
+      },
+      {
+        num: '04',
+        tag: 'EXPERIENCIA LÚDICA · PIEZA 04',
+        title: 'Simulador & Síntesis',
+        desc: 'Minijuego biotecnológico en el que los usuarios regulan la bio-savia de distintos especímenes. Al completar el proceso, desbloquean las pistas para continuar el recorrido fuera de la pantalla.',
+        category: 'audiovisual',
+        span: 'lg:col-span-4',
+        mediaLabel: 'Captura Pieza 04 · Minijuego Bio-Savia'
+      },
+      {
+        num: '05',
+        tag: 'ESPACIO URBANO · PIEZA 05',
+        title: 'Coordenadas & Búsqueda',
+        desc: 'Las coordenadas y la imagen obtenidas en el juego guían a los usuarios hasta un punto específico de la facultad, donde continúa la experiencia.',
+        category: 'fisico',
+        span: 'lg:col-span-4',
+        mediaLabel: 'Foto Pieza 05 · Mapa & Coordenadas Facultad'
+      },
+      {
+        num: '06',
+        tag: 'OBJETO FÍSICO · PIEZA 06',
+        title: 'Módulo de Enlace & Descubrimiento',
+        desc: 'Un tubo intervenido funciona como el objeto de hallazgo en el espacio físico y contiene el siguiente paso para continuar la experiencia.',
+        category: 'fisico',
+        span: 'lg:col-span-6',
+        mediaLabel: 'Foto Pieza 06 · Tubo Intervenido en Espacio Físico'
+      },
+      {
+        num: '07',
+        tag: 'DATO DIGITAL · PIEZA 07',
+        title: 'QR & Tráiler',
+        desc: 'Al escanear el código del objeto, los usuarios acceden al tráiler de la performance de NeoBloom, descubriendo un adelanto de la experiencia audiovisual que continúa el recorrido.',
+        category: 'audiovisual',
+        span: 'lg:col-span-6',
+        mediaLabel: 'Foto Pieza 07 · Escaneo QR & Acceso Tráiler'
+      },
+      {
+        num: '08',
+        tag: 'DATO DIGITAL · PIEZA 08',
+        title: 'Tráiler & Co-Bloom',
+        desc: 'Avance audiovisual del programa especial La noche del Co-Bloom, que anticipa la experiencia, sus personajes y algunas de las actividades que forman parte del encuentro.',
+        category: 'audiovisual',
+        span: 'lg:col-span-5',
+        mediaLabel: 'Still Pieza 08 · Tráiler La Noche del Co-Bloom'
+      },
+      {
+        num: '09',
+        tag: 'DATO DIGITAL · PIEZA 09',
+        title: 'Entrevista',
+        desc: 'Programa especial que explora el universo NeoBloom a través de una entrevista, la presentación del equipamiento de cosecha, un desafío interactivo y la degustación de productos derivados de las bio-esporas.',
+        category: 'audiovisual',
+        span: 'lg:col-span-7',
+        mediaLabel: 'Still Pieza 09 · Programa Especial & Degustación'
+      }
+    ];
+
+    const stepSelector = document.getElementById('step-selector');
+    const featuredStage = document.getElementById('featured-piece-stage');
+    const bentoContainer = document.getElementById('transmedia-bento');
+    let activeStepIndex = 0;
+
+    function renderStage(index) {
+      activeStepIndex = index;
+      const p = transmediaPieces[index];
+
+      // Actualizar botones step
+      stepSelector.querySelectorAll('button').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-nb-lime text-nb-black shadow-lime-subtle transition';
+        } else {
+          btn.className = 'shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white/5 text-nb-muted hover:text-white border border-white/10 transition';
+        }
+      });
+
+      featuredStage.innerHTML = `
+        <div class="lg:col-span-6">
+          <div class="media-frame aspect-video rounded-3xl flex flex-col items-center justify-center p-6 text-center">
+            <span class="font-display text-xs sm:text-sm text-white">${p.mediaLabel}</span>
+            <span class="text-[11px] text-nb-muted mt-1">Reemplazar con foto o video de la Pieza ${p.num}</span>
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-nb-forest/50 border border-nb-lime/30 text-nb-lime font-mono text-[11px]">
+            ${p.tag}
+          </span>
+          <h4 class="font-display text-xl sm:text-2xl text-white">${p.title}</h4>
+          <p class="text-sm sm:text-base text-nb-muted leading-relaxed">${p.desc}</p>
+          <div class="flex items-center gap-3 pt-2">
+            <button onclick="renderStage(${(index - 1 + transmediaPieces.length) % transmediaPieces.length})" class="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-xs text-white hover:border-nb-lime transition">
+              ← Anterior
+            </button>
+            <button onclick="renderStage(${(index + 1) % transmediaPieces.length})" class="px-4 py-2 rounded-full bg-nb-lime text-nb-black font-semibold text-xs hover:brightness-110 transition">
+              Siguiente paso →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Construir píldoras 01..09
+    transmediaPieces.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.textContent = `${p.num} · ${p.title.split('&')[0].trim()}`;
+      btn.addEventListener('click', () => renderStage(idx));
+      stepSelector.appendChild(btn);
+    });
+
+    function renderBento(filter = 'all') {
+      const filtered = filter === 'all'
+        ? transmediaPieces
+        : transmediaPieces.filter(item => item.category === filter);
+
+      bentoContainer.innerHTML = filtered.map(p => `
+        <article class="spotlight-card ${filter === 'all' ? p.span : 'lg:col-span-6'} rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="media-frame aspect-[16/10] rounded-2xl mb-4 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-medium text-white">${p.mediaLabel}</span>
+              <span class="text-[10px] text-nb-muted mt-1">Espacio para imagen / captura</span>
+            </div>
+            <span class="text-[10px] font-mono tracking-wider text-nb-lime uppercase block mb-1.5">
+              ${p.tag}
+            </span>
+            <h3 class="font-display text-base text-white mb-2">${p.title}</h3>
+            <p class="text-xs sm:text-sm text-nb-muted leading-relaxed">${p.desc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-nb-muted hover:text-white border border-white/10 transition';
+        });
+        btn.className = 'filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nb-lime text-nb-black transition';
+        renderBento(btn.dataset.filter);
+      });
+    });
+
+    renderStage(0);
+    renderBento('all');
+
+    // 5. Helper para carruseles horizontales
+    function setupCarousel(containerId, prevId, nextId, dotsId = null) {
+      const container = document.getElementById(containerId);
+      const prev = document.getElementById(prevId);
+      const next = document.getElementById(nextId);
+      if (!container || !prev || !next) return;
+
+      const getStep = () => {
+        const first = container.firstElementChild;
+        return first ? first.offsetWidth + 20 : 300;
+      };
+
+      prev.addEventListener('click', () => container.scrollBy({ left: -getStep(), behavior: 'smooth' }));
+      next.addEventListener('click', () => container.scrollBy({ left: getStep(), behavior: 'smooth' }));
+
+      if (dotsId) {
+        const dotsContainer = document.getElementById(dotsId);
+        const items = Array.from(container.children);
+        items.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.className = `h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-7 bg-nb-lime' : 'w-2 bg-white/25'}`;
+          dot.addEventListener('click', () => container.scrollTo({ left: getStep() * i, behavior: 'smooth' }));
+          dotsContainer.appendChild(dot);
+        });
+
+        container.addEventListener('scroll', () => {
+          const idx = Math.min(items.length - 1, Math.max(0, Math.round(container.scrollLeft / getStep())));
+          Array.from(dotsContainer.children).forEach((dot, i) => {
+            dot.className = i === idx
+              ? 'h-2 w-7 rounded-full bg-nb-lime transition-all duration-300'
+              : 'h-2 w-2 rounded-full bg-white/25 transition-all duration-300';
+          });
+        });
+      }
+    }
+
+    setupCarousel('community-carousel', 'comm-prev', 'comm-next');
+    setupCarousel('bio-carousel', 'bio-prev', 'bio-next', 'bio-dots');
+    setupCarousel('inst-carousel', 'inst-prev', 'inst-next');
+
+    // 6. Scroll Reveal & Pop-Up Videos en Nosotros
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.classList.contains('pop-video-card')) {
+            const delay = parseInt(entry.target.dataset.delay || '0', 10);
+            setTimeout(() => entry.target.classList.add('popped'), delay);
+          } else {
+            entry.target.classList.add('is-visible');
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal-up, .pop-video-card').forEach(el => observer.observe(el));
+
+    // 7. Modal para previsualizar los 8 Pop Videos
+    const videoModal = document.getElementById('video-modal');
+    const modalTitle = document.getElementById('modal-video-title');
+    const closeModal = document.getElementById('close-modal');
+
+    document.querySelectorAll('.pop-video-card').forEach(card => {
+      card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.title || 'Clip de Proceso';
+        videoModal.classList.remove('hidden');
+        videoModal.classList.add('flex');
+      });
+    });
+
+    closeModal.addEventListener('click', () => {
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+    });
+
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) {
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+      }
+    });
+  </script>
+</body>
+</html>

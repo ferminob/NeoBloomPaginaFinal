@@ -1,5 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import preparationVideo from "../seccion3.2/preparacion.mp4?url";
+import installationVideo from "../seccion5/VIDEO MUESTRA.mp4?url";
+import backstageVideo from "../seccion6/backstage.mp4?url";
+import cablesVideo from "../seccion6/Cables_Sensores.mp4?url";
+import logoVideo from "../seccion6/logotipo.mov?url";
+import maquetasPt1Video from "../seccion6/maquetas_pt1.mp4?url";
+import maquetasPt2Video from "../seccion6/maquetas_pt2.mp4?url";
+import montageVideo from "../seccion6/Montaje.mp4?url";
 
 const A = `${import.meta.env.BASE_URL}assets`;
 const splineSceneUrl = "https://prod.spline.design/P3klksN04WxGM6pD/scene.splinecode";
@@ -116,21 +124,27 @@ const transmedia: {
 const communityReels = [
   {
     image: "community-backstage.jpg",
-    video: "community-backstage.mp4",
+    video: preparationVideo,
     title: "Preparando el equipamiento de recolección",
     label: "REEL — BACKSTAGE",
+    instagram:
+      "https://www.instagram.com/reel/DfAMF6COtkD/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA%3D%3D&avpt=MzRlODBiNWFlZA%3D%3D",
   },
   {
     image: "community-kit.jpg",
-    video: "community-kit.mp4",
+    video: `${A}/community-kit.mp4`,
     title: "Kit de supervivencia para el evento",
     label: "REEL — COMUNIDAD",
+    instagram:
+      "https://www.instagram.com/reel/DerS1wBun9e/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA%3D%3D&avpt=MzRlODBiNWFlZA%3D%3D",
   },
   {
     image: "community-humor.jpg",
-    video: "community-humor.mp4",
+    video: `${A}/community-humor.mp4`,
     title: "Humor en el universo NeoBloom",
     label: "REEL — HUMOR",
+    instagram:
+      "https://www.instagram.com/reel/De-lIc1OJeO/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA%3D%3D&avpt=MzRlODBiNWFlZA%3D%3D",
   },
 ];
 
@@ -218,15 +232,29 @@ const materials = [
   },
 ];
 
-const reels = [
-  ["fc899.png", "Backstage rodaje"],
-  ["cb20d.png", "Cables y sensores"],
-  ["57dda.png", "Estructura pt.1"],
-  ["19478.png", "Maquetas pt.1"],
-  ["ca9ca.png", "Estructura pt.2"],
-  ["d01d1.png", "Maquetas pt.2"],
-  ["2a107.png", "Logotipo"],
-  ["179e4.png", "Montaje"],
+const structureVideos = import.meta.glob<string>("../seccion6/estructura pt*.mp4", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+const reels: { image: string; title: string; video?: string }[] = [
+  { image: "fc899.png", title: "Backstage rodaje", video: backstageVideo },
+  { image: "cb20d.png", title: "Cables y sensores", video: cablesVideo },
+  {
+    image: "57dda.png",
+    title: "Estructura pt.1",
+    video: structureVideos["../seccion6/estructura pt1.mp4"],
+  },
+  { image: "19478.png", title: "Maquetas pt.1", video: maquetasPt1Video },
+  {
+    image: "ca9ca.png",
+    title: "Estructura pt.2",
+    video: structureVideos["../seccion6/estructura pt2.mp4"],
+  },
+  { image: "d01d1.png", title: "Maquetas pt.2", video: maquetasPt2Video },
+  { image: "2a107.png", title: "Logotipo", video: logoVideo },
+  { image: "179e4.png", title: "Montaje", video: montageVideo },
 ];
 
 const team = [
@@ -271,7 +299,7 @@ const team = [
     handle: "@viviana.quinonez.7",
   },
   {
-    name: "Estefania\nRafaelli",
+    name: "Estefania\nRaffaelli",
     roles: ["Escenografía"],
     image: "6ef8b.png",
     background: "d2bf6.png",
@@ -305,12 +333,14 @@ function InlineMedia({
   image,
   title,
   videoSrc,
+  externalHref,
   className = "",
   children,
 }: {
   image: string;
   title: string;
   videoSrc?: string;
+  externalHref?: string;
   className?: string;
   children?: ReactNode;
 }) {
@@ -554,22 +584,22 @@ function InlineMedia({
       <div
         ref={frameRef}
         className={`inline-media ${playing ? "playing" : ""} ${videoSrc ? "has-video" : ""} ${hovered && !playing && !playbackError ? "is-loading" : ""} ${expanded ? "is-expanded" : ""} ${className}`}
-        role={expanded ? "dialog" : videoSrc ? "button" : undefined}
+        role={expanded ? "dialog" : videoSrc && !externalHref ? "button" : undefined}
         aria-modal={expanded ? true : undefined}
         aria-label={
           expanded
             ? `Vista ampliada: ${title}`
-            : videoSrc
+            : videoSrc && !externalHref
               ? `Vista previa con sonido: ${title}`
               : undefined
         }
-        tabIndex={videoSrc ? 0 : undefined}
+        tabIndex={videoSrc && !externalHref ? 0 : undefined}
         onMouseEnter={videoSrc ? () => void startPreview() : undefined}
         onMouseLeave={videoSrc ? stopPreview : undefined}
         onFocus={videoSrc ? () => void startPreview() : undefined}
         onBlur={videoSrc ? stopPreview : undefined}
         onKeyDown={
-          videoSrc
+          videoSrc && !externalHref
             ? (event) => {
                 if (event.key !== "Enter" && event.key !== " ") return;
                 event.preventDefault();
@@ -577,7 +607,7 @@ function InlineMedia({
               }
             : undefined
         }
-        onClick={videoSrc ? () => void startPreview() : undefined}
+        onClick={videoSrc && !externalHref ? () => void startPreview() : undefined}
       >
         {videoSrc ? (
           <>
@@ -611,7 +641,7 @@ function InlineMedia({
               }}
               aria-label={title}
             >
-              <source src={`${A}/${videoSrc}`} type="video/mp4" />
+              <source src={videoSrc} />
             </video>
             <img className="video-poster" src={`${A}/${image}`} alt="" aria-hidden="true" />
           </>
@@ -647,6 +677,15 @@ function InlineMedia({
           <span className="media-error" role="status">
             {playbackError}
           </span>
+        )}
+        {externalHref && (
+          <a
+            className="media-link-overlay"
+            href={externalHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Abrir ${title} en Instagram`}
+          />
         )}
         <span className="media-progress" />
         {children}
@@ -739,9 +778,90 @@ export default function App() {
   const splineCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const splineInteractionRef = useRef<HTMLDivElement | null>(null);
   const materialsCarouselRef = useRef<HTMLDivElement | null>(null);
+  const heroParticlesRef = useRef<HTMLCanvasElement | null>(null);
+  const manifestoSwipeStartRef = useRef<number | null>(null);
   const materialsPerPageRef = useRef(3);
   const materialResumeTimeoutRef = useRef<number | null>(null);
   const [activeSection, setActiveSection] = useState<SectionId>("inicio");
+
+  useEffect(() => {
+    const canvas = heroParticlesRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+
+    let width = 0;
+    let height = 0;
+    let animationFrame = 0;
+    let particles: {
+      x: number;
+      y: number;
+      radius: number;
+      velocityX: number;
+      velocityY: number;
+      alpha: number;
+      isLime: boolean;
+    }[] = [];
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      width = bounds.width;
+      height = bounds.height;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      const count = Math.min(48, Math.floor((width * height) / 24000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 2.2 + 0.8,
+        velocityX: (Math.random() - 0.5) * 0.35,
+        velocityY: -Math.random() * 0.45 - 0.1,
+        alpha: Math.random() * 0.6 + 0.2,
+        isLime: Math.random() > 0.35,
+      }));
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      particles.forEach((particle) => {
+        if (!prefersReducedMotion) {
+          particle.x += particle.velocityX;
+          particle.y += particle.velocityY;
+          if (particle.y < -10) particle.y = height + 10;
+          if (particle.x < -10) particle.x = width + 10;
+          if (particle.x > width + 10) particle.x = -10;
+        }
+
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fillStyle = particle.isLime
+          ? `rgba(159, 220, 86, ${particle.alpha})`
+          : `rgba(255, 255, 255, ${particle.alpha * 0.55})`;
+        context.shadowBlur = particle.isLime ? 10 : 0;
+        context.shadowColor = "#9FDC56";
+        context.fill();
+      });
+      if (!prefersReducedMotion) animationFrame = window.requestAnimationFrame(draw);
+    };
+
+    resize();
+    draw();
+    window.addEventListener("resize", resize);
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  useEffect(() => {
+    manifestoPhotos.forEach(({ image }) => {
+      const preload = new Image();
+      preload.src = `${A}/${image}`;
+    });
+  }, []);
 
   useEffect(() => {
     const ids: SectionId[] = [
@@ -940,10 +1060,10 @@ export default function App() {
       if (dragging) {
         const deltaX = event.clientX - lastX;
         const deltaY = event.clientY - lastY;
-        model.rotation.y -= deltaX * 0.008;
+        model.rotation.y += deltaX * 0.008;
         model.rotation.x = Math.max(
           baseRotationX - 0.5,
-          Math.min(baseRotationX + 0.5, model.rotation.x + deltaY * 0.006),
+          Math.min(baseRotationX + 0.5, model.rotation.x - deltaY * 0.006),
         );
         lastX = event.clientX;
         lastY = event.clientY;
@@ -1116,6 +1236,7 @@ export default function App() {
       </header>
 
       <section id="inicio" className="hero">
+        <canvas ref={heroParticlesRef} className="hero-particles" aria-hidden="true" />
         <img className="particles" src={`${A}/c5fda.svg`} alt="" />
         <div className="hero-content" data-reveal>
           <div className="status-pill">
@@ -1176,8 +1297,43 @@ export default function App() {
                   src={`${A}/${manifestoPhotos[manifestoSlide].image}`}
                   alt={manifestoPhotos[manifestoSlide].alt}
                 />
+                <div
+                  className="manifesto-swipe-area"
+                  onPointerDown={(event) => {
+                    if (event.pointerType !== "touch") return;
+                    manifestoSwipeStartRef.current = event.clientX;
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                  }}
+                  onPointerUp={(event) => {
+                    const startX = manifestoSwipeStartRef.current;
+                    manifestoSwipeStartRef.current = null;
+                    if (startX === null || event.pointerType !== "touch") return;
+                    const deltaX = event.clientX - startX;
+                    if (Math.abs(deltaX) < 40) return;
+                    setManifestoSlide(
+                      (current) =>
+                        (current + (deltaX < 0 ? 1 : -1) + manifestoPhotos.length) %
+                        manifestoPhotos.length,
+                    );
+                  }}
+                  onPointerCancel={() => {
+                    manifestoSwipeStartRef.current = null;
+                  }}
+                  aria-hidden="true"
+                />
               </div>
               <div className="manifesto-carousel-controls">
+                <button
+                  className="manifesto-carousel-arrow"
+                  onClick={() =>
+                    setManifestoSlide(
+                      (current) => (current - 1 + manifestoPhotos.length) % manifestoPhotos.length,
+                    )
+                  }
+                  aria-label="Foto anterior"
+                >
+                  ←
+                </button>
                 <button
                   className="manifesto-carousel-arrow"
                   onClick={() =>
@@ -1303,6 +1459,19 @@ export default function App() {
                 <h3>{transmedia[transmediaIndex].title}</h3>
                 <p>{transmedia[transmediaIndex].text}</p>
                 {transmedia[transmediaIndex].detail && <p>{transmedia[transmediaIndex].detail}</p>}
+                {transmediaIndex > 0 && (
+                  <button
+                    className="circle-arrow circle-arrow--prev"
+                    onClick={() =>
+                      setTransmediaIndex(
+                        (transmediaIndex - 1 + transmedia.length) % transmedia.length,
+                      )
+                    }
+                    aria-label="Ver pieza anterior"
+                  >
+                    ←
+                  </button>
+                )}
                 <button
                   className="circle-arrow"
                   onClick={() => setTransmediaIndex((transmediaIndex + 1) % transmedia.length)}
@@ -1337,7 +1506,12 @@ export default function App() {
             <div className="community-cards">
               {communityReels.map((reel, index) => (
                 <article key={reel.video} data-reveal data-reveal-delay={String((index % 3) + 1)}>
-                  <InlineMedia image={reel.image} videoSrc={reel.video} title={reel.title} />
+                  <InlineMedia
+                    image={reel.image}
+                    videoSrc={reel.video}
+                    title={reel.title}
+                    externalHref={reel.instagram}
+                  />
                   <span className="community-card-label">{reel.label}</span>
                   <strong>{reel.title}</strong>
                 </article>
@@ -1455,7 +1629,7 @@ export default function App() {
             <div className="installation-featured">
               <InstallationVideo
                 title="Registro de la experiencia Co-Bloom"
-                source={`${A}/installation-video.mp4`}
+                source={installationVideo}
                 poster="59127.png"
               />
               <div className="installation-data">
@@ -1506,9 +1680,14 @@ export default function App() {
             biomateriales hasta el montaje final.
           </p>
           <div className="reel-grid" data-reveal data-reveal-delay="2">
-            {reels.map(([image, title], index) => (
-              <InlineMedia key={`${image}-${index}`} image={image} title={title}>
-                <strong>{title}</strong>
+            {reels.map((reel, index) => (
+              <InlineMedia
+                key={`${reel.image}-${index}`}
+                image={reel.image}
+                title={reel.title}
+                videoSrc={reel.video}
+              >
+                <strong>{reel.title}</strong>
               </InlineMedia>
             ))}
           </div>
@@ -1524,12 +1703,20 @@ export default function App() {
             {team.map((member, index) => (
               <article key={member.name} data-reveal data-reveal-delay={String((index % 3) + 1)}>
                 <div className="team-image">
-                  <img className="team-background" src={`${A}/${member.background}`} alt="" />
-                  <img
-                    className="team-person"
-                    src={`${A}/${member.image}`}
-                    alt={member.name.replace("\n", " ")}
-                  />
+                  <a
+                    className="team-photo-link"
+                    href={member.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Abrir Instagram de ${member.name.replace("\n", " ")}`}
+                  >
+                    <img className="team-background" src={`${A}/${member.background}`} alt="" />
+                    <img
+                      className="team-person"
+                      src={`${A}/${member.image}`}
+                      alt={member.name.replace("\n", " ")}
+                    />
+                  </a>
                 </div>
                 <div className="team-copy">
                   <h3>
