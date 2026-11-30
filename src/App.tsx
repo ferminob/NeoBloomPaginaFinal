@@ -335,6 +335,7 @@ function InlineMedia({
   videoSrc,
   externalHref,
   controls = false,
+  hoverPreviewWithControls = false,
   className = "",
   children,
 }: {
@@ -343,6 +344,7 @@ function InlineMedia({
   videoSrc?: string;
   externalHref?: string;
   controls?: boolean;
+  hoverPreviewWithControls?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -361,6 +363,8 @@ function InlineMedia({
   const [hovered, setHovered] = useState(false);
   const [playbackError, setPlaybackError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const canHover = window.matchMedia("(hover: hover)").matches;
+  const shouldPreviewOnHover = hoverPreviewWithControls && canHover;
 
   useEffect(
     () => () => {
@@ -513,7 +517,7 @@ function InlineMedia({
     previewActiveRef.current = true;
     setHovered(true);
     setPlaybackError(null);
-    video.muted = false;
+    video.muted = shouldPreviewOnHover;
     video.volume = 1;
     if (previewStartTimeoutRef.current !== null) {
       window.clearTimeout(previewStartTimeoutRef.current);
@@ -585,7 +589,7 @@ function InlineMedia({
         )}
       <div
         ref={frameRef}
-        className={`inline-media ${playing ? "playing" : ""} ${videoSrc ? "has-video" : ""} ${controls ? "has-controls" : ""} ${hovered && !playing && !playbackError ? "is-loading" : ""} ${expanded ? "is-expanded" : ""} ${className}`}
+        className={`inline-media ${playing ? "playing" : ""} ${videoSrc ? "has-video" : ""} ${controls ? "has-controls" : ""} ${shouldPreviewOnHover ? "hover-preview" : ""} ${hovered && !playing && !playbackError ? "is-loading" : ""} ${expanded ? "is-expanded" : ""} ${className}`}
         role={expanded ? "dialog" : videoSrc && !controls && !externalHref ? "button" : undefined}
         aria-modal={expanded ? true : undefined}
         aria-label={
@@ -596,10 +600,14 @@ function InlineMedia({
               : undefined
         }
         tabIndex={videoSrc && !controls && !externalHref ? 0 : undefined}
-        onMouseEnter={videoSrc && !controls ? () => void startPreview() : undefined}
-        onMouseLeave={videoSrc && !controls ? stopPreview : undefined}
-        onFocus={videoSrc && !controls ? () => void startPreview() : undefined}
-        onBlur={videoSrc && !controls ? stopPreview : undefined}
+        onMouseEnter={
+          videoSrc && (!controls || shouldPreviewOnHover) ? () => void startPreview() : undefined
+        }
+        onMouseLeave={videoSrc && (!controls || shouldPreviewOnHover) ? stopPreview : undefined}
+        onFocus={
+          videoSrc && (!controls || shouldPreviewOnHover) ? () => void startPreview() : undefined
+        }
+        onBlur={videoSrc && (!controls || shouldPreviewOnHover) ? stopPreview : undefined}
         onKeyDown={
           videoSrc && !controls && !externalHref
             ? (event) => {
@@ -618,7 +626,7 @@ function InlineMedia({
               poster={`${A}/${image}`}
               preload={controls ? "metadata" : "none"}
               playsInline
-              controls={controls}
+              controls={controls && (!shouldPreviewOnHover || hovered)}
               loop={!controls}
               muted={false}
               onPlaying={() => {
@@ -645,7 +653,7 @@ function InlineMedia({
             >
               <source src={videoSrc} />
             </video>
-            {!controls && (
+            {(!controls || (shouldPreviewOnHover && !playing)) && (
               <img className="video-poster" src={`${A}/${image}`} alt="" aria-hidden="true" />
             )}
           </>
@@ -1692,6 +1700,7 @@ export default function App() {
                 title={reel.title}
                 videoSrc={reel.video}
                 controls
+                hoverPreviewWithControls
               >
                 <strong>{reel.title}</strong>
               </InlineMedia>
